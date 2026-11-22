@@ -1,0 +1,524 @@
+﻿medicine,dosage_and_strength,therapeutic_alternatives,section_no,section,list_type,aware_group,is_class_representative,notes,page,raw_left
+Halothane,Inhalation.,,1.1.1,Inhalational medicines,complementary,,,,6,Halothane
+Isoflurane,Inhalation.,,1.1.1,Inhalational medicines,complementary,,,,6,Isoflurane
+Nitrous oxide,Inhalation.,,1.1.1,Inhalational medicines,complementary,,,,6,Nitrous oxide
+Oxygen,Inhalation (medical gas).,,1.1.1,Inhalational medicines,complementary,,,,6,Oxygen
+Ketamine,Injection: 50 mg (as hydrochloride)/ mL in | 10 mLvial. | Injection:01 mg (as hydrochloride)/ mL in 20 | mLvial.,,1.1.2,Injectable medicines,complementary,,,,6,Ketamine
+Propofol,Injection: 10 mg/ mL; 20 mg/ mL.,Thiopental,1.1.2,Injectable medicines,complementary,,,,6,Propofol / Therapeutic alternatives: / - Thiopental
+Lidocaine + Epinephrine (Adrenaline),Dental cartridge: 2% (hydrochloride) + | epinephrine 1:80 000. | Injection: 1%; 2% (hydrochloride or sulfate) | + epinephrine1:200 000 in vial.,,1.2,Local anesthetics,complementary,,,,6,Lidocaine + Epinephrine (Adrenaline)
+Ephedrine,"Injection: 30 mg (hydrochloride)/ mL in 1mL | ampoule. (For use in spinal anaesthesia during | delivery, to prevent hypotension).",,1.2,Local anesthetics,complementary,,,,6,Ephedrine
+Atropine,Injection: 1 mg (sulfate) in 1 mL ampoule.,,1.3,Preoperative medication and sedation for short-term procedures,complementary,,,,6,Atropine
+Midazolam,Injection: 1 mg/ mL. | Oral liquid: 2 mg/ mL . | Tablet: 7.5 mg; 15 mg.,,1.3,Preoperative medication and sedation for short-term procedures,complementary,,,,6,Midazolam
+Morphine,Injection: 10 mg (sulfate or hydrochloride) in | 1mL ampoule.,,1.3,Preoperative medication and sedation for short-term procedures,complementary,,,,6,Morphine
+Oxygen,Inhalation: For use in the management of | hypoxemia.,,1.4,Medical gases,complementary,,,,6,Oxygen
+Acetylsalicylic acid,Tablet: 100 mg to 500 mg.,,2.1,Non-opioids and non-steroidal anti-inflammatory medicines(NSAIMs),complementary,,,,7,Acetylsalicylic acid
+Ibuprofen,Oral liquid: 200 mg/5 mL. | Tablet: 200 mg; 400 mg; 600 mg. | Not in children less than 3 months,,2.1,Non-opioids and non-steroidal anti-inflammatory medicines(NSAIMs),complementary,,,,7,Ibuprofen
+Paracetamol,"Oral liquid: 120 mg/5 mL . | Suppository: 60 mg, 125 mg, 500 mg. | Tablet: 500 mg. | Injection:150 mg \amp 2ml , 375 mg\amp5ml | , 1000 mg \vial 100ml",,2.1,Non-opioids and non-steroidal anti-inflammatory medicines(NSAIMs),complementary,,,,7,Paracetamol
+Tramadol,"Tablet : 50 mg , 100 mg .",,2.2,Opioid analgesics,complementary,,,,7,Tramadol
+Fentanyl,Injection: 0.05 mg\mL,,2.2,Opioid analgesics,complementary,,,,7,Fentanyl
+Morphine,Injection: 10 mg (morphine hydrochloride or | morphine sulfate) in 1mL ampoule.,,2.2,Opioid analgesics,complementary,,,,7,Morphine
+Pethidine,Injection: 50mg (hydrochloride) in mL | ampoule,,2.2,Opioid analgesics,complementary,,,,7,Pethidine
+Amitriptyline,Tablet: 10 mg; 25 mg; 75 mg.,,2.3,Medicines for other common symptoms in palliative care,complementary,,,,7,Amitriptyline
+Promethazine,"Tablet : 25 mg | Injection: 25 mg \amp1mL , 50 mg\amp 1mL | , 50 mg \amp 2mL",,2.3,Medicines for other common symptoms in palliative care,complementary,,,,7,Promethazine
+Cetirizine,Tablet : 10 mg . | oral liquid: 5mg\5mL,,2.3,Medicines for other common symptoms in palliative care,complementary,,,,7,Cetirizine
+Dexamethasone,Injection: 4 mg/ mL in 1 mLampoule (as | disodium phosphate salt). | Oral liquid: 2 mg/5 mL. | Tablet: 2 mg ; 4 mg.,,2.3,Medicines for other common symptoms in palliative care,complementary,,,,7,Dexamethasone
+Diazepam,Injection: 5 mg/ mL. | Oral liquid: 2 mg/5 mL. | Tablet: 5 mg; 10 mg.,,2.3,Medicines for other common symptoms in palliative care,complementary,,,,7,Diazepam
+Senna,"Tablet : 7.5 mg , 15 mg , 25 mg .",,2.3,Medicines for other common symptoms in palliative care,complementary,,,,7,Senna
+Fluoxetine,Solid oral dosage form: 20 mg (as | hydrochloride). | Use in children > 8 years.,,2.3,Medicines for other common symptoms in palliative care,complementary,,,,7,Fluoxetine
+Haloperidol,Injection: 5 mg in 1- mL ampoule. | Oral liquid: 2 mg/ mL. | Solid oral dosage form: 0.5 mg; 2mg; 5 mg.,,2.3,Medicines for other common symptoms in palliative care,complementary,,,,7,Haloperidol
+Hyoscine butylbromide,Injection: 20 mg/ mL.,,2.3,Medicines for other common symptoms in palliative care,complementary,,,,7,Hyoscine butylbromide
+Lactulose,Oral liquid: 3.1-3.7 g/5 mL.,,2.3,Medicines for other common symptoms in palliative care,complementary,,,,7,Lactulose
+Loperamide,Solid oral dosage form: 2 mg.,,2.3,Medicines for other common symptoms in palliative care,complementary,,,,7,Loperamide
+Metoclopramide,Injection: 5 mg (hydrochloride)/mL in 2mL | ampoule. | Oral liquid: 5 mg/5 mL. | Solid oral form: 10 mg (hydrochloride).,,2.3,Medicines for other common symptoms in palliative care,complementary,,,,7,Metoclopramide
+Midazolam,Injection: 1 mg/ mL; 5 mg/ mL. | Solid oral dosage form: 7.5 mg; 15mg. | Oral liquid: 2mg/ mL .,,2.3,Medicines for other common symptoms in palliative care,complementary,,,,7,Midazolam
+Ondansetron,Injection: 2 mg base/ mL in 2 mLampoule | (as hydrochloride). | Oral liquid: 4 mg base/5 mL. | Solid oral dosage form: Eq 4 mg base; Eq 8 | mg base | > 1 month,Granistron,2.3,Medicines for other common symptoms in palliative care,complementary,,,,8,Ondansetron / Therapeutic alternatives: / - Granistron
+Dexamethasone,Injection: 4 mg/ mL in 1 mLampoule (as | disodium phosphate salt).,,2.3,"3. ANTIALLERGICS AND MEDICINES USED IN
+ANAPHYLAXIS",complementary,,,,8,Dexamethasone
+Epinephrine (adrenaline),Injection: 1 mg (as hydrochloride or | hydrogen tartrate) in 1 mLampoule.,,2.3,"3. ANTIALLERGICS AND MEDICINES USED IN
+ANAPHYLAXIS",complementary,,,,8,Epinephrine (adrenaline)
+Hydrocortisone,Powder for injection: 100 mg (as sodium | succinate) in vial.,,2.3,"3. ANTIALLERGICS AND MEDICINES USED IN
+ANAPHYLAXIS",complementary,,,,8,Hydrocortisone
+Loratadine,Oral liquid: 1 mg/ mL. | Tablet: 10 mg.,Cetirizine; Fexofenadine,2.3,"3. ANTIALLERGICS AND MEDICINES USED IN
+ANAPHYLAXIS",complementary,,,,8,Loratadine / Therapeutic alternatives: / - Cetirizine / - Fexofenadine
+Prednisolone,Oral liquid: 5 mg/ mL | Tablet: 5 mg;20mg.,Prednisone,2.3,"3. ANTIALLERGICS AND MEDICINES USED IN
+ANAPHYLAXIS",complementary,,,,8,Prednisolone / Therapeutic alternatives: / - Prednisone
+Chlorpheniramine,"tablet : 2 mg , 4 mg . | oral liquid : 2 mg\5ml . | Injection: 10 mg \ amp 1 ml .",,2.3,"3. ANTIALLERGICS AND MEDICINES USED IN
+ANAPHYLAXIS",complementary,,,,8,Chlorpheniramine
+Charcoal activated,powder,,4.1,Non-specific,complementary,,,,8,Charcoal activated
+Acetylcysteine,Injection: 200 mg/mL in 10 mL ampoule. | Oral liquid: 10% [c]; 20% [c].,,4.2,Specific,complementary,,,,8,Acetylcysteine
+Atropin,Injection: 1 mg (sulfate) in 1 mL ampoule.,,4.2,Specific,complementary,,,,8,Atropin
+Calcium gluconate,Injection: 100 mg/mL in 10 mL ampoule,,4.2,Specific,complementary,,,,8,Calcium gluconate
+Naloxon,Injection: 400 micrograms (hydrochloride) | in 1 mL ampoule,,4.2,Specific,complementary,,,,8,Naloxon
+Penicilamine,Solid oral dosage form: 250 mg.,,4.2,Specific,complementary,,,,8,Penicilamine
+Neostigmine,Injection: 2.5 MG,,4.2,Specific,complementary,,,,8,Neostigmine
+Pralidoxime,Injection: 200 MG,,4.2,Specific,complementary,,,,8,Pralidoxime
+Protamine sulfate,Injection: 10 MG,,4.2,Specific,complementary,,,,8,Protamine sulfate
+Vit k1,Injection: 10 MG,,4.2,Specific,complementary,,,,8,Vit k1
+Flumazenil,Injection: 100 MCG,,4.2,Specific,complementary,,,,8,Flumazenil
+Deferoxamine,Powder for Injection: 500 mg (mesilate) in | vial,,4.2,Specific,complementary,,,,8,Deferoxamine
+Na Ca Edetate,Injection: 200 mg/mL in 5 mL ampoule.,,4.2,Specific,complementary,,,,8,Na Ca Edetate
+Carbamazepine,"Tablet: 100 mg, 200 mg | Oral liquid: 100 mg/5 mL",,5,ANTICONVULSANTS/ ANTIEPILEPTICS,complementary,,,,9,Carbamazepine
+Lamotrigine,"Tablet: 25 mg,50 mg,100 mg,200 mg | Chewable tablet: 2,5mg, 25 mg, 50mg,100 | mg ,200 mg",,5,ANTICONVULSANTS/ ANTIEPILEPTICS,complementary,,,,9,Lamotrigine
+Lorazepam,Injection: 2 mg/ml in 1 ml ampoule | Injection: 4 mg/ml in 1 ml ampoule.,,5,ANTICONVULSANTS/ ANTIEPILEPTICS,complementary,,,,9,Lorazepam
+Midazolam solution for oromucosal administration is not available.,ampoule*: 1 mg/ml; 10 mg/ml.,,5,ANTICONVULSANTS/ ANTIEPILEPTICS,complementary,,,For buccal administration when,9,Midazolam / *For buccal administration when / solution for oromucosal administration / is not available.
+Phenobarbital,Injection: 200 mg\ml | Oral liquid: 15 mg\5 ml | Tablet: 15 mg to 100 mg,,5,ANTICONVULSANTS/ ANTIEPILEPTICS,complementary,,,,9,Phenobarbital
+Phenytoin,"Injection: 50 mg\ml | Oral liquid: 25 mg to 30 mg \5 ml Solid | Oral dosage form: 25mg, 50mg,100 mg",,5,ANTICONVULSANTS/ ANTIEPILEPTICS,complementary,,,,9,Phenytoin
+Albendazole,Tablet : 400 mg.,,6.1.1,Intestinal anthelminthics,complementary,,,,9,Albendazole
+Ivermectin,Tablet: 3 mg.,,6.1.1,Intestinal anthelminthics,complementary,,,,9,Ivermectin
+Levamisole,Tablet: 50 mg (as hydrochloride).,,6.1.1,Intestinal anthelminthics,complementary,,,,9,Levamisole
+Mebendazole,Tablet :500 mg.,,6.1.1,Intestinal anthelminthics,complementary,,,,9,Mebendazole
+Niclosamide,Tablet : 500 mg.,,6.1.1,Intestinal anthelminthics,complementary,,,,9,Niclosamide
+Praziquantel,Tablet: 600 mg.,,6.1.1,Intestinal anthelminthics,complementary,,,,9,Praziquantel
+Pyrantel,Oral liquid: 50 mg (as embonate or | pamoate)/ mL. | Tablet (chewable): 250 mg (as embonate or | pamoate). | Tablet: 125 mg,,6.1.1,Intestinal anthelminthics,complementary,,,,9,Pyrantel
+Albendazole,Tablet : 400 mg.,,6.1.2,Antifilarials,complementary,,,,9,Albendazole
+Ivermectin,Tablet :3 mg.,,6.1.2,Antifilarials,complementary,,,,9,Ivermectin
+Praziquantel,Tablet: 600 mg.,,6.1.3,Antischistosomals and other antitrematode medicines,complementary,,,,9,Praziquantel
+Triclabendazole,Tablet: 250 mg.,,6.1.3,Antischistosomals and other antitrematode medicines,complementary,,,,9,Triclabendazole
+Albendazole,Tablet :400 mg,,6.1.4,Cysticidal medicines,complementary,,,,9,Albendazole
+Praziquantel,Tablet :600 mg,,6.1.4,Cysticidal medicines,complementary,,,,9,Praziquantel
+Mebendazole,Tablet :500 mg,,6.1.4,Cysticidal medicines,complementary,,,,9,Mebendazole
+Amikacin,"Injection: 500mg, 250 mg (as sulfate)/mL in | 2mL vial",,6.2.1,Access group antibiotics,complementary,RESERVE,,,11,Amikacin
+Amoxicillin,"Powder for oral liquid: 125mg /5 mL, 250 | mg /5 mL(as trihydrate)/ | Solid oral dosage form: 250 mg; 500 mg (as | trihydrate). | Powder for injection: 250 mg; 500 mg; 1 g | (as sodium) in vial.",,6.2.1,Access group antibiotics,complementary,RESERVE,,,11,Amoxicillin
+Amoxicillin + Clavulanic acid,Oral liquid: 125 mg amoxicillin + 31.25 mg | clavulanic acid/5 mL AND 250 mg | amoxicillin + 62.5 mg clavulanic acid/5 mL | Tablet: 500 mg (as trihydrate) + 125 mg (as | potassium salt). | Powder for injection: 500 mg (as sodium) + | 100 mg (as potassium salt); 1000mg (as | sodium) + 200 mg (as potassium salt) in vial.,,6.2.1,Access group antibiotics,complementary,RESERVE,,,11,Amoxicillin + Clavulanic acid
+Ampicillin,Powder for injection: 500 mg; 1 g (as sodium | salt) in vial.,,6.2.1,Access group antibiotics,complementary,RESERVE,,,11,Ampicillin
+Benzathine benzylpenicillin,"Powder for injection: | 900 mg benzylpenicillin (= 1.2 million IU) in | 5mL vial, | 1.44 g benzylpenicillin (= 2.4 million IU) in | 5mL vial.",,6.2.1,Access group antibiotics,complementary,RESERVE,,,11,Benzathine benzylpenicillin
+Benzylpenicillin,Powder for injection: 600 mg (= 1 million | IU); 3 g (= 5 million IU) (sodium or | potassium salt) in vial.,,6.2.1,Access group antibiotics,complementary,RESERVE,,,11,Benzylpenicillin
+Cefalexin,"Powder for reconstitution with water: 125 | mg/5 mL; 250 mg/5 mL (anhydrous). | Solid oral dosage form: 250 mg,500 mg (as | monohydrate).",,6.2.1,Access group antibiotics,complementary,RESERVE,,,11,Cefalexin
+Cefazolin,Powder for injection: 1g(as sodium salt) /vial. | Use in children >1 month.,,6.2.1,Access group antibiotics,complementary,RESERVE,,,11,Cefazolin
+Clindamycin,Capsule: 150 mg (as hydrochloride). | Injection: 150 mg (as phosphate)/ mL. | Oral liquid: 75 mg/5 mL (as palmitate) [c].,,6.2.1,Access group antibiotics,complementary,RESERVE,,,11,Clindamycin
+Cloxacillin*,"Capsule: 500 mg; 1 g (as sodium salt). | Powder for injection: 500 mg (as sodium salt) | in vial. | Powder for oral liquid: 125 mg (as sodium | salt)/5 mL. | *cloxacillin, dicloxacillin and flucloxacillin are | preferred for oral administration due to better | bioavailability.",,6.2.1,Access group antibiotics,complementary,RESERVE,,,11,Cloxacillin*
+Doxycycline,"Solid oral dosage form: 50 mg , 100 mg | ,75mg ,150 mg (as hyclate). | Use in children <8 years only for life- | threatening infections when no alternative | exists.",,6.2.1,Access group antibiotics,complementary,RESERVE,,,12,Doxycycline
+Gentamicin,Injection: 10 mg; 40 mg (as sulfate)/ mL in | 2mLvial.,,6.2.1,Access group antibiotics,complementary,RESERVE,,,12,Gentamicin
+Metronidazole,Injection: 500 mg in 100 mLvial. | Oral liquid: 200 mg (as benzoate)/5 mL. | Suppository: 500 mg; 1 g. | Tablet: 200 mg to 500 mg.,,6.2.1,Access group antibiotics,complementary,RESERVE,,,12,Metronidazole
+Nitrofurantoin,Oral liquid: 25 mg/5 mL [c]. | Tablet: 100 mg.,,6.2.1,Access group antibiotics,complementary,RESERVE,,,12,Nitrofurantoin
+Phenoxymethylpenicillin,Powder for oral liquid: 250 mg (as potassium | salt)/5 mL. | Tablet: 250 mg (as potassium salt).,,6.2.1,Access group antibiotics,complementary,RESERVE,,,12,Phenoxymethylpenicillin
+Procaine benzylpenicillin*,"Powder for injection: 1 g (=1 million IU); 3 g | (=3 million IU) in vial. | * Procaine benzylpenicillin is not | recommended as first-line treatment for | neonatal sepsis except in settings with high | neonatal mortality, when given by trained | health workers in cases where hospital care is | not achievable",,6.2.1,Access group antibiotics,complementary,RESERVE,,,12,Procaine benzylpenicillin*
+Spectinomycin,Powder for injection: 2g/vial (as | hydrochloride.,,6.2.1,Access group antibiotics,complementary,RESERVE,,,12,Spectinomycin
+Sulfamethoxazole + Trimethoprim*,Injection: 80 mg + 16 mg/ mL in 5 mL | ampoule | Injection:80 mg + 16 mg/ mL in 10 mL | ampoule. | Oral liquid: 200 mg + 40 mg/5 mL. | Tablet: 100 mg + 20 mg; 400 mg + 80 mg; | 800 mg + 160 mg. | *single agent trimethoprim may be an | alternative for lower urinary tract infection.,,6.2.1,Access group antibiotics,complementary,RESERVE,,,12,Sulfamethoxazole + Trimethoprim*
+azithromycin*,Capsule: 250 mg; 500 mg (anhydrous). | Oral liquid: 200 mg/5 mL. | * also listed for single-dose treatment of | trachoma and yaws.,,6.2.2,Watch group antibiotics,complementary,RESERVE,,,13,azithromycin*
+cefixime,Capsule or tablet: 200 mg; 400 mg (as | trihydrate). | Powder for oral liquid: 100 mg /5 mL [c],,6.2.2,Watch group antibiotics,complementary,RESERVE,,,13,cefixime
+cefotaxime*,Powder for injection: 250 mg per vial (as | sodium salt) | * 3rd generation cephalosporin of choice for | use in hospitalized neonates.,,6.2.2,Watch group antibiotics,complementary,RESERVE,,,13,cefotaxime*
+Ceftriaxone*,Powder for injection: 250 mg; 1 g (as sodium | salt) in vial. | * Do not administer with calcium and avoid in | infants with hyperbilirubinaemia. | >41 weeks corrected gestational age,,6.2.2,Watch group antibiotics,complementary,RESERVE,,,13,Ceftriaxone*
+Cefuroxime,"Powder for injection: 250 mg, 750 mg, 1.5 g | (as sodium salt) in vial",,6.2.2,Watch group antibiotics,complementary,RESERVE,,,13,Cefuroxime
+Ciprofloxacin,"Oral liquid: 250 mg/5 mL (anhydrous) [c]. | Solution for IV infusion: 2 mg/ mL (as | hyclate) [c]. | Tablet: 250 mg,500 mg, 750 mg (as | hydrochloride).",,6.2.2,Watch group antibiotics,complementary,RESERVE,,,13,Ciprofloxacin
+Clarithromycin,"Solid oral dosage form: 1000 mg,500 mg. | Powder for oral liquid: 125 mg/5 mL; | 250mg/5 mL.",Spiramycin,6.2.2,Watch group antibiotics,complementary,RESERVE,,,13,Clarithromycin / Therapeutic alternatives: / - Spiramycin
+Piperacillin,"Powder for injection: 1g ,2g ,3 g (as sodium | salt) in vial",,6.2.2,Watch group antibiotics,complementary,RESERVE,,,13,Piperacillin
+Vancomycin,Capsule: 125 mg; 250 mg (as hydrochloride).,,6.2.2,Watch group antibiotics,complementary,RESERVE,,,13,Vancomycin
+Ceftazidime,Powder for injection: 250 mg or 1 g (as | pentahydrate) in vial.,,6.2.2,Watch group antibiotics,complementary,RESERVE,,,13,Ceftazidime
+Vancomycin,Powder for injection: 250 mg (as | hydrochloride) in vial.,,6.2.2,Watch group antibiotics,complementary,RESERVE,,,13,Vancomycin
+Ceftazidime,"Powder for injection: 500 mg, 1 g, 2 g.",,6.2.3,Reserve group antibiotics,complementary,RESERVE,,,14,Ceftazidime
+Fosfomycin,Powder for injection: 2 g; 4 g (as sodium) in | vial,,6.2.3,Reserve group antibiotics,complementary,RESERVE,,,14,Fosfomycin
+Linezolid,Injection for intravenous administration: 2 | mg/ mL in 300 mL bag. | Powder for oral liquid: 100 mg/5 mL. | Tablet: 400 mg; 600 mg,,6.2.3,Reserve group antibiotics,complementary,RESERVE,,,14,Linezolid
+Gentamicin,Injection: 40 mg/ Ml (2ml),,6.2.3,Reserve group antibiotics,complementary,RESERVE,,,14,Gentamicin
+Polymyxin B,"Powder for injection: 500,000 I.U. in vial",,6.2.3,Reserve group antibiotics,complementary,RESERVE,,,14,Polymyxin B
+6.2.4 Antileprosy medicines.,,,6.2.3,Reserve group antibiotics,complementary,RESERVE,,,14,6.2.4 Antileprosy medicines.
+Dapsone,Tablet: 25 mg; 50 mg; 100 mg.,,6.2.3,Reserve group antibiotics,complementary,RESERVE,,,14,Dapsone
+Rifampicin,Solid oral dosage form: 150 mg; 300 mg,,6.2.3,Reserve group antibiotics,complementary,RESERVE,,,14,Rifampicin
+Ethambutol + Isoniazid + Pyrazinamide +Rifampicin,Tablet: 275 mg + 75 mg + 400 mg + 150 mg.,,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,14,Ethambutol + Isoniazid + / Pyrazinamide +Rifampicin
+Ethambutol + Isoniazid + Rifampicin,Tablet: 275 mg + 75 mg + 150 mg.,,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,14,Ethambutol + Isoniazid + Rifampicin
+Isoniazid,Oral liquid: 50 mg/5 mL [c] | Tablet: 100 mg to 300 mg. | Tablet: 50 mg. | Tablet (dispersible): 100 mg [c],,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,14,Isoniazid
+isoniazid + pyrazinamide + rifampicin,Tablet: 75 mg + 400 mg + 150 mg. | Tablet (dispersible):50mg+150mg+75mg,,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,14,isoniazid + pyrazinamide + rifampicin
+Isoniazid + Rifampicin,Tablet: 75 mg + 150 mg; 150 mg +300 mg. | Tablet (dispersible): 50 mg + 75 mg [c].,,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,14,Isoniazid + Rifampicin
+Pyrazinamide,Oral liquid: 30 mg/ mL [c]. | Tablet: 400 mg. | Tablet (dispersible): 150 mg. | Tablet: 150 mg.,,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,14,Pyrazinamide
+Rifampicin,Oral liquid: 20 mg/ mL [c]. | Solid oral dosage form: 150 mg; 300 mg.,,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,14,Rifampicin
+Moxifloxacin,Tablet: 400 mg.,,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,14,Moxifloxacin
+Amikacin,Powder for injection: 100 mg; 500 mg; 1 g (as | sulfate) in vial.,,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,14,Amikacin
+Amoxicillin + Clavulanic acid* meropenem or imipenem+cilastatin,Oral liquid: 125 mg amoxicillin + 31.25 mg | clavulanic acid/5 mL; 250 mg amoxicillin + | 62.5 mg clavulanic acid/5 mL [c]. | Tablet: 500 mg (as trihydrate) + 125 mg (as | potassium salt).,,6.2.5,Antituberculosis medicines,complementary,RESERVE,,for use only in combination with,14,Amoxicillin + Clavulanic acid* / *for use only in combination with / meropenem or / imipenem+cilastatin
+Pyrazinamide,Tablet: 400 mg.,,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,15,Pyrazinamide
+Dapsone,Tablet: 25 mg; 50 mg; 100 mg.,,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,15,Dapsone
+Cycloserine Terizidone,Solid oral dosage form: 125 mg [c]; 250mg.,,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,15,Cycloserine / Therapeutic alternatives: / Terizidone
+Ethionamide Protionamide,Tablet: 125 mg; 250 mg. | Tablet (dispersible): 125 mg [c],,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,15,Ethionamide / Therapeutic alternatives: / Protionamide
+Levofloxacin,Tablet: 250mg; 500 mg; 750 mg. | Tablet (dispersible): 100 mg [c],,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,15,Levofloxacin
+Linezolid,Injection for intravenous: 2 mg/ mL in | 300mL bag. | Powder for oral liquid: 100 mg/5 mL. | Tablet: 400 mg; 600 mg. | Tablet (dispersible): 150 mg [c],,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,15,Linezolid
+Meropenem* alternatiave,Powder for injection: 500 mg (as trihydrate); | 1 g (as trihydrate) in vial,,6.2.5,Antituberculosis medicines,complementary,RESERVE,,imipenem+cilastatin may be an,15,Meropenem* / *imipenem+cilastatin may be an / alternatiave
+Moxifloxacin,Tablet: 400 mg. | Tablet (dispersible): 100 mg [c],,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,15,Moxifloxacin
+Streptomycin [c],Powder for injection:1g (as sulfate) in vial.,,6.2.5,Antituberculosis medicines,complementary,RESERVE,,,15,Streptomycin [c]
+Amphotericin B,Powder for injection: 50 mg in vial (as | sodium deoxycholate or liposomal complex).,,6.3,Antifungal medicines,complementary,RESERVE,,,15,Amphotericin B
+Clotrimazole,Vaginal cream: 1%; 10%. | Vaginal tablet: 100 mg; 500 mg.,,6.3,Antifungal medicines,complementary,RESERVE,,,15,Clotrimazole
+Fluconazole,Capsule: 50 mg. Injection: 2 mg/ mL in vial. | Oral liquid: 50 mg/5 mL.,,6.3,Antifungal medicines,complementary,RESERVE,,,15,Fluconazole
+Flucytosine,Capsule: 250 mg. | Infusion: 2.5 g in 250 mL.,,6.3,Antifungal medicines,complementary,RESERVE,,,15,Flucytosine
+Griseofulvin,Oral liquid: 125 mg/5 mL [c]. | Solid oral dosage form: 125 mg; 250 mg.,,6.3,Antifungal medicines,complementary,RESERVE,,,15,Griseofulvin
+Itraconazole,Capsule: 100 mg. | Oral liquid: 10 mg/mL.,,6.3,Antifungal medicines,complementary,RESERVE,,,15,Itraconazole
+Nystatin,Oral liquid: 50 mg/5 mL [c]; 100 000 IU/mL | Pessary: 100 000 IU. | Tablet: 100 000 IU; 500 000 IU.,,6.3,Antifungal medicines,complementary,RESERVE,,,15,Nystatin
+Voriconazole,Tablet: 50 mg; 200 mg | Powder for injection: 200 mg in vial | Powder for oral liquid: 40 mg/mL,,6.3,Antifungal medicines,complementary,RESERVE,,,15,Voriconazole
+Potassium iodide,Saturated solution.,,6.3,Antifungal medicines,complementary,RESERVE,,,15,Potassium iodide
+Aciclovir,Oral liquid: 200 mg/5 mL [c]. | Powder for injection: 250 mg (as sodium salt) | in ampoule | Injection: 250 mg in ampoule. | Tablet: 200 mg.,,6.4.1,Antiherpes medicines,complementary,RESERVE,,,16,Aciclovir
+Lamivudine (3TC),Oral liquid: 25 mg/5 mL [c]. | Tablet: 150 mg.,,6.4.2.1,Nucleoside/Nucleotide reverse transcriptase inhibitors,complementary,RESERVE,,,16,Lamivudine (3TC)
+Tenofovir disoproxil fumarate (TDF),Tablet: 300 mg (tenofovir disoproxil fumarate | equivalent to 245 mg tenofovir disoproxil). | also indicated for pre-exposure prophylaxis.,,6.4.2.1,Nucleoside/Nucleotide reverse transcriptase inhibitors,complementary,RESERVE,,,16,Tenofovir disoproxil fumarate (TDF)
+Zidovudine (ZDV or AZT),Capsule: 250 mg. | Oral liquid: 50 mg/5 mL. | Solution for IV infusion injection: 10 mg/mL | in 20 mLvial. | Tablet: 300 mg.,,6.4.2.1,Nucleoside/Nucleotide reverse transcriptase inhibitors,complementary,RESERVE,,,16,Zidovudine (ZDV or AZT)
+Ribavirin* haemorrhagic fevers,Solid oral dosage form: 200 mg; 400 mg; | 600mg.,,6.4.3,Other antivirals,complementary,RESERVE,,For the treatment of viral,16,Ribavirin* / * For the treatment of viral / haemorrhagic fevers
+Entecavir,Tablet: 0.5 mg; 1 mg,,6.4.4.1.1,Nucleoside/Nucleotide reverse transcriptase inhibitors,complementary,RESERVE,,,17,Entecavir
+Tenofovir disoproxil fumarate (TDF),Tablet: 300 mg (tenofovir disoproxil fumarate | equivalent to 245 mg tenofovir disoproxil).,,6.4.4.1.1,Nucleoside/Nucleotide reverse transcriptase inhibitors,complementary,RESERVE,,,17,Tenofovir disoproxil fumarate (TDF)
+Daclatasvir,Tablet: 30 mg; 60 mg (as hydrochloride),,6.4.4.2.1,□ Pangenotypic direct-acting antiviral combinations,complementary,RESERVE,,,17,Daclatasvir
+Sofosbuvir,Tablet: 400 mg,,6.4.4.2.1,□ Pangenotypic direct-acting antiviral combinations,complementary,RESERVE,,,17,Sofosbuvir
+Ledipasvir + Sofosbuvir,Tablet: 90 mg + 400 mg,,6.4.4.2.2,Non-pangenotypic direct-acting antiviral combinations,complementary,RESERVE,,,17,Ledipasvir + Sofosbuvir
+Ribavirin,Solid oral dosage form: 200 mg; 400 mg; | 600mg.,,6.4.4.2.3,Other antivirals for hepatitis C,complementary,RESERVE,,,17,Ribavirin
+Diloxanide,Tablet: 500 mg (furoate). | Use in children >25 kg.,,6.5.1,Antiamoebic and antigiardiasis medicines,complementary,RESERVE,,,17,Diloxanide
+Metronidazole,Injection: 500 mg in 100 mLvial. | Oral liquid: 200 mg (as benzoate)/5 mL. | Tablet: 200 mg to 500 mg.,,6.5.1,Antiamoebic and antigiardiasis medicines,complementary,RESERVE,,,17,Metronidazole
+Paromomycin,Solution for intramuscular injection: 750mg | of paromomycin base (as the sulfate).,,6.5.2,Antileishmaniasis medicines,complementary,RESERVE,,,17,Paromomycin
+Artemether + Lumefantrine*,Tablet: 20 mg + 120 mg. | Tablet (dispersible): 20 mg + 120 mg [c]. | * Not recommended in the first trimester of | pregnancy or in children below 5 kg.,,6.5.3.1,For curative treatment,complementary,RESERVE,,,17,Artemether + Lumefantrine*
+Chloroquine*,Oral liquid: 80 mg (as phosphate or sulfate)/5 | mL. | Tablet: 250 mg; 500 mg (as phosphate or | sulfate). | * For use only for the treatment of P.vivax | infection.,,6.5.3.1,For curative treatment,complementary,RESERVE,,,17,Chloroquine*
+Doxycycline*,Capsule: 100 mg (as hydrochloride or | hyclate).,,6.5.3.1,For curative treatment,complementary,RESERVE,,,17,Doxycycline*
+Chloroquine*,"Oral liquid: 80 mg (as phosphate or sulfate) | /5mL. | Tablet: 500 mg (as phosphate or sulfate). | * For use only in central American regions, for | P.vivax infections.",,6.5.3.2,For chemoprevention,complementary,RESERVE,,,18,Chloroquine*
+Doxycycline,Solid oral dosage form: 100 mg (as | hydrochloride or hyclate). | Use in children >8 years,,6.5.3.2,For chemoprevention,complementary,RESERVE,,,18,Doxycycline
+Sulfadoxine + Pyrimethamine,Tablet: 500 mg + 25 mg.,,6.5.3.2,For chemoprevention,complementary,RESERVE,,,18,Sulfadoxine + Pyrimethamine
+Sulfamethoxazole + Trimethoprim,Oral liquid: 200 mg + 40 mg/5 mL [c]. | Tablet: 400 mg + 80 mg [c]; 800 mg + 160mg,,6.5.4,Antipneumocystosis and antitoxoplasmosis medicines,complementary,RESERVE,,,18,Sulfamethoxazole + Trimethoprim
+Ivermectin,Tablet :3 mg,,6.6,Medicines for ectoparasitic infections,complementary,RESERVE,,,18,Ivermectin
+Acetylsalicylic acid,"Tablet: 300 mg,500 mg",,7.1,For treatment of acute attack,complementary,RESERVE,,,18,Acetylsalicylic acid
+Ibuprofen [c],Tablet: 200 mg; 400 mg.,,7.1,For treatment of acute attack,complementary,RESERVE,,,18,Ibuprofen [c]
+Paracetamol,Oral liquid: 120 mg/5 mL [c]; 125mg/5mL | Tablet: 300 mg to 500 mg.,,7.1,For treatment of acute attack,complementary,RESERVE,,,18,Paracetamol
+Propranolol,"Tablet:20 mg, 40 mg (hydrochloride)",,7.2,For prophylaxis,complementary,RESERVE,,,18,Propranolol
+Adalimumab,Injection: 40 mg/0.8 mL; 40 mg/0.4 mL,etanercept; infliximab,8.1,Immunomodulators for non-malignant disease,complementary,RESERVE,,,18,Adalimumab / Therapeutic alternatives: / - etanercept / - infliximab
+Azathioprine,Tablet: 50 mg.,,8.1,Immunomodulators for non-malignant disease,complementary,RESERVE,,,18,Azathioprine
+Ciclosporin,Capsule: 25 mg,,8.1,Immunomodulators for non-malignant disease,complementary,RESERVE,,,18,Ciclosporin
+Tacrolimus,Capsule (immediate-release): 0.5 mg; 0.75 | mg; 1 mg; 2 mg; 5 mg.,,8.1,Immunomodulators for non-malignant disease,complementary,RESERVE,,,18,Tacrolimus
+Asparaginase,Powder for injection: 10 000 IU in vial | − Acute lymphoblastic leukaemia.,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,18,Asparaginase
+Bendamustine,Injection: 45 mg/0.5 mL; 180 mg/2 mL. | − Chronic lymphocytic leukaemia | − Follicular lymphoma,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,18,Bendamustine
+Bleomycin,Powder for injection: 15 mg (as sulfate) in | vial | − Hodgkin lymphoma | − Kaposi sarcoma | − Ovarian germ cell tumour | − Testicular germ cell tumour,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,19,Bleomycin
+Calcium folinate,Injection: 3 mg/mL in 10 mL ampoule. | 50mg -100mg . | Tablet: 5 mg; 15 mg; 25 mg. | − Burkitt lymphoma | − Early stage colon cancer | − Early stage rectal cancer | − Gestational trophoblastic neoplasia | − Metastatic colorectal cancer | − Osteosarcoma,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,19,Calcium folinate
+Capecitabine,Tablet: 150 mg; 500 mg. | − Early stage colon cancer | − Early stage rectal cancer | − Metastatic breast cancer | − Metastatic colorectal cancer,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,19,Capecitabine
+Carboplatin,Injection: 50 mg/5 mL; 150 mg/15 mL; 450 | mg/45 mL; 600 mg/60 mL. | − Cervical cancer | − Early stage breast cancer | − Epithelial ovarian cancer | − Head and neck cancer (as a radio-sensitizer) | − Low-grade glioma | − Nasopharyngeal cancer | − Nephroblastoma (Wilms tumour) | − Non-small cell lung cancer | − Osteosarcoma | − Ovarian germ cell tumour | − Retinoblastoma | − Testicular germ cell tumour,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,19,Carboplatin
+Chlorambucil,Tablet: 2 mg. | − Chronic lymphocytic leukaemia,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,19,Chlorambucil
+Cisplatin,Injection: 10 mg/10 mL; 20 mg/20 mL; 50 | mg/50 mL; 100 mg/100 mL. | − Cervical cancer | − Head and neck cancer (as a radio-sensitizer) | − Low-grade glioma | − Nasopharyngeal cancer (as a radiosensitizer) | − Non-small cell lung cancer | − Osteosarcoma | − Ovarian germ cell tumour | − Testicular germ cell tumour,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,19,Cisplatin
+Cyclophosphamide,"Powder for injection: 500 mg; 1 g; 2 g in | vial. | Tablet: 25 mg, 50 mg. | − Acute lymphoblastic leukaemia | − Burkitt lymphoma | − Chronic lymphocytic leukaemia | − Diffuse large B-cell lymphoma | − Early stage breast cancer | − Ewing sarcoma | − Follicular lymphoma | − Gestational trophoblastic neoplasia | − Hodgkin lymphoma | − Low-grade glioma | − Metastatic breast cancer | − Multiple myeloma | − Nephroblastoma (Wilms tumour) | − Rhabdomyosarcoma",,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,20,Cyclophosphamide
+Cytarabine,Powder for injection: 100 mg in vial | − Acute lymphoblastic leukaemia | − Acute myeloid leukaemia | − Acute promyelocytic leukaemia | − Burkitt lymphoma.,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,20,Cytarabine
+Dacarbazine,"Powder for injection: 100 mg, 200mg in vial | − Hodgkin lymphoma",,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,20,Dacarbazine
+Dactinomycin,Powder for injection: 500 micrograms in | vial. | − Ewing sarcoma | − Gestational trophoblastic neoplasia | − Nephroblastoma (Wilms tumour) | − Rhabdomyosarcoma,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,20,Dactinomycin
+Daunorubicin,Powder for injection: 20 mg (hydrochloride) | in vial. | − Acute lymphoblastic leukaemia | − Acute myeloid leukaemia | − Acute promyelocytic leukaemia,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,20,Daunorubicin
+Docetaxel,Injection: 20 mg/mL; 40 mg/mL. | − Early stage breast cancer | − Metastatic breast cancer | − Metastatic prostate cancer,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,20,Docetaxel
+Doxorubicin,Powder for injection: 10 mg; 50 mg | (hydrochloride) in vial. | − Acute lymphoblastic leukaemia | − Burkitt lymphoma | − Diffuse large B-cell lymphoma | − Early stage breast cancer | − Ewing sarcoma | − Follicular lymphoma | − Hodgkin lymphoma | − Kaposi sarcoma | − Metastatic breast cancer | − Multiple myeloma | − Nephroblastoma (Wilms tumour) | − Osteosarcoma,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,20,Doxorubicin
+Etoposide,"Capsule: 50 mg, 100 mg. | Injection: 20 mg/mL in 5 mL ampoule. | − Acute lymphoblastic leukaemia | − Acute myeloid leukaemia | − Burkitt lymphoma | − Ewing sarcoma | − Gestational trophoblastic neoplasia | − Hodgkin lymphoma | − Nephroblastoma (Wilms tumour) | − Non-small cell lung cancer | − Osteosarcoma | − Ovarian germ cell tumour | − Retinoblastoma | − Testicular germ cell tumour",,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,21,Etoposide
+Fludarabine,Powder for injection: 50 mg (phosphate) in | vial. | − Chronic lymphocytic leukaemia,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,21,Fludarabine
+Fluorouracil,Injection: 50 mg/mL in 5 mL ampoule. | − Early stage breast cancer | − Early stage colon cancer | − Early stage rectal cancer | − Metastatic colorectal cancer | − Nasopharyngeal cancer,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,21,Fluorouracil
+Gemcitabine,Powder for injection: 200 mg; 1 g in vial. | − Epithelial ovarian cancer | − Non-small cell lung cancer,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,21,Gemcitabine
+Ifosfamide,Powder for injection: 500 mg; 1 g; 2 g in | vial. | − Burkitt lymphoma | − Ewing sarcoma | − Nephroblastoma (Wilms tumour) | − Ovarian germ cell tumour | − Osteosarcoma | − Rhabdomyosarcoma | − Testicular germ cell tumour,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,21,Ifosfamide
+Irinotecan,Injection: 40 mg/2 mL in 2 mL vial; 100 | mg/5 mL in 5 mL vial; 500 mg/25 mL in 25 | mL vial. | − Metastatic colorectal cancer | − Nephroblastoma (Wilms tumour) | − Rhabdomyosarcoma,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,21,Irinotecan
+Melphalan,Tablet: 2 mg | Powder for injection: 50 mg in vial | − Multiple myeloma,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,21,Melphalan
+Mercaptopurine,Tablet: 50 mg. | − Acute lymphoblastic leukaemia | − Acute promyelocytic leukaemia.,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,21,Mercaptopurine
+Methotrexate,Powder for injection: 50 mg (as sodium salt) | in vial. | Injection : 500mg | Tablet: 2.5 mg (as sodium salt). | − Acute lymphoblastic leukaemia | − Acute promyelocytic leukaemia | − Burkitt lymphoma | − Early stage breast cancer | − Gestational trophoblastic neoplasia | − Osteosarcoma,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,22,Methotrexate
+Oxaliplatin,Injection: 50 mg/10 mL in 10 mL vial; 100 | mg/20 mL in 20 mL vial; 200mg/40mL in 40 | mL vial | Powder for injection: 50 mg; 100 mg in vial. | − Early stage colon cancer | − Metastatic colorectal cancer,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,22,Oxaliplatin
+Paclitaxel,Injection: 6 mg/mL in vial. | − Cervical cancer | − Epithelial ovarian cancer | − Early stage breast cancer | − Metastatic breast cancer | − Kaposi sarcoma | − Nasopharyngeal cancer | − Non-small cell lung cancer | − Ovarian germ cell tumour,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,22,Paclitaxel
+Pegaspargase,"Injection: 3,750 units/5 mL in vial. | − Acute lymphoblastic leukaemia",,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,22,Pegaspargase
+Procarbazine [c],Capsule: 50 mg (as hydrochloride). | − Hodgkin lymphoma,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,22,Procarbazine [c]
+Vinblastine,Injection: 10 mg/10 mL (sulfate) in vial. | Powder for injection: 10 mg (sulfate) in vial. | − Hodgkin lymphoma | − Kaposi sarcoma | − Low-grade glioma | − Ovarian germ cell tumour | − Testicular germ cell tumour,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,22,Vinblastine
+Vincristine,Injection: 1 mg/mL (sulfate); 2 mg/2 mL | (sulfate) in vial. | Powder for injection: 1 mg; 5 mg (sulfate) in | vial. | − Acute lymphoblastic leukaemia | − Burkitt lymphoma | − Diffuse large B-cell lymphoma | − Ewing sarcoma | − Follicular lymphoma | − Gestational trophoblastic neoplasia | − Hodgkin lymphoma | − Kaposi sarcoma | − Low-grade glioma | − Nephroblastoma (Wilms tumour) | − Retinoblastoma | − Rhabdomyosarcoma,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,22,Vincristine
+Vinorelbine,Capsule: 20 mg; 30 mg; 80 mg. | Injection: 10 mg/mL in 1 mL vial; 50 mg/5 | mL in 5 mL vial. | − Non-small cell lung cancer | − Metastatic breast cancer | − Rhabdomyosarcoma,,8.2.1,Cytotoxic medicines,complementary,RESERVE,,,23,Vinorelbine
+All-trans retinoid acid (ATRA),Capsule: 10 mg. | − Acute promyelocytic leukaemia.,,8.2.2,Targeted therapies,complementary,RESERVE,,,23,All-trans retinoid acid (ATRA)
+Bortezomib,Powder for injection: 3.5 mg in vial. | − Multiple myeloma,,8.2.2,Targeted therapies,complementary,RESERVE,,,23,Bortezomib
+Dasatinib,Tablet: 20 mg; 50 mg; 70 mg; 80 mg; 100 | mg; 140 mg. | − Imatinib-resistant chronic myeloid leukaemia,,8.2.2,Targeted therapies,complementary,RESERVE,,,23,Dasatinib
+Everolimus,Tablet: 2.5 mg; 5 mg; 7.5 mg; 10 mg. | Tablet (dispersible): 2 mg; 3 mg; 5 mg. | − Subependymal giant cell astrocytoma,,8.2.2,Targeted therapies,complementary,RESERVE,,,23,Everolimus
+Ibrutinib,Capsule: 140 mg. | − Relapsed/refractory chronic lymphocytic | leukaemia,,8.2.2,Targeted therapies,complementary,RESERVE,,,23,Ibrutinib
+Imatinib,Solid oral dosage form: 100 mg; 400 mg. | − Chronic myeloid leukaemia | − Gastrointestinal stromal tumour | − Philadelphia chromosome positive acute | lymphoblastic leukaemia,,8.2.2,Targeted therapies,complementary,RESERVE,,,23,Imatinib
+Nilotinib,Capsule: 150 mg; 200 mg. | − Imatinib-resistant chronic myeloid leukaemia,,8.2.2,Targeted therapies,complementary,RESERVE,,,23,Nilotinib
+Rituximab,Injection (intravenous): 100 mg/10 mL in | 10 mL vial; 500 mg/50 mL in 50 mL vial. | − Diffuse large B-cell lymphoma | − Chronic lymphocytic leukaemia | − Follicular lymphoma,,8.2.2,Targeted therapies,complementary,RESERVE,,,23,Rituximab
+Trastuzumab,Powder for injection: 60 mg; 150 mg; 440 | mg in vial. | − Early stage HER2 positive breast cancer | − Metastatic HER2 positive breast cancer,,8.2.2,Targeted therapies,complementary,RESERVE,,,23,Trastuzumab
+Filgrastim,Injection: 120 micrograms/0.2 mL; 300 | micrograms/0.5 mL; 480 micrograms/0.8 mL | in pre-filled syringe. | Injection: 300 micrograms/mL in 1 mL vial; | 480 micrograms/1.6 mL in 1.6 mL vial. | − Primary prophylaxis in patients at high risk for | developing febrile neutropenia associated with | myelotoxic chemotherapy. | − Secondary prophylaxis for patients who have | experienced neutropenia following prior | myelotoxic chemotherapy | − To facilitate administration of dose dense | chemotherapy regimens,,8.2.3,Immunomodulators,complementary,RESERVE,,,24,Filgrastim
+Lenalidomide,Capsule: 25 mg | Tablet : 10mg-50mg | − Multiple myeloma,,8.2.3,Immunomodulators,complementary,RESERVE,,,24,Lenalidomide
+Thalidomide,Capsule: 50 mg. | − Multiple myeloma,,8.2.3,Immunomodulators,complementary,RESERVE,,,24,Thalidomide
+Abiraterone,Tablet: 250 mg; 500 mg. | − Metastatic castration-resistant prostate cancer,enzalutamide,8.2.4,Hormones and antihormones,complementary,RESERVE,,,24,Abiraterone / Therapeutic alternatives: / - enzalutamide
+Anastrozole,Tablet: 1 mg. | − Early stage breast cancer | − Metastatic breast cancer,,8.2.4,Hormones and antihormones,complementary,RESERVE,,,24,Anastrozole
+Bicalutamide,Tablet: 50 mg. | − Metastatic prostate cancer,flutamide; nilutamide,8.2.4,Hormones and antihormones,complementary,RESERVE,,,24,Bicalutamide / Therapeutic alternatives: / - flutamide / - nilutamide
+Dexamethasone,Injection: 4 mg/mL (as disodium phosphate | salt) in 1 mL ampoule. | Oral liquid: 2 mg/5 mL [c]. | Tablet: 2 mg [c]; 4 mg. | − Acute lymphoblastic leukaemia | − Burkitt lymphoma | − Multiple myeloma,,8.2.4,Hormones and antihormones,complementary,RESERVE,,,24,Dexamethasone
+Hydrocortisone,Powder for injection: 100 mg (as sodium | succinate) in vial. | − Acute lymphoblastic leukaemia | − Burkitt lymphoma,,8.2.4,Hormones and antihormones,complementary,RESERVE,,,24,Hydrocortisone
+Leuprorelin,Injection: 7.5 mg; 22.5 mg in pre-filled | syringe. | − Early stage breast cancer | − Metastatic prostate cancer.,goserelin; triptorelin,8.2.4,Hormones and antihormones,complementary,RESERVE,,,24,Leuprorelin / Therapeutic alternatives: / - goserelin / - triptorelin
+Methylprednisolone [c],Injection: 40 mg/mL (as sodium succinate) in | 1 mL single-dose vial and 5 mL multi-dose | vials; 80 mg/mL (as sodium succinate) in 1 | mL single-dose vial. | − Acute lymphoblastic leukamia | − Burkitt lymphoma,,8.2.4,Hormones and antihormones,complementary,RESERVE,,,25,Methylprednisolone [c]
+Prednisolone,Oral liquid: 5 mg/mL [c]. | Tablet: 5 mg; 25 mg. | − Acute lymphoblastic leukaemia | − Burkitt lymphoma | − Chronic lymphocytic leukaemia | − Diffuse large B-cell lymphoma | − Follicular lymphoma | − Hodgkin lymphoma | − Metastatic castration-resitsant prostate cancer | − Multiple myeloma,prednisone,8.2.4,Hormones and antihormones,complementary,RESERVE,,,25,Prednisolone / Therapeutic alternatives: / - prednisone
+Tamoxifen,Tablet: 10 mg; 20 mg (as citrate). | − Early stage breast cancer | − Metastatic breast cancer,,8.2.4,Hormones and antihormones,complementary,RESERVE,,,25,Tamoxifen
+Allopurinol [c],Tablet: 100 mg; 300 mg. | − Tumour lysis syndrome,,8.2.5,Supportive medicines,complementary,RESERVE,,,25,Allopurinol [c]
+Mesna,Injection: 100 mg/mL in 4 mL and 10 mL | ampoules. | Tablet: 400 mg; 600 mg. | − Burkitt lymphoma | − Ewing sarcoma | − Nephroblastoma (Wilms tumour) | − Ovarian germ cell tumour | − Osteosarcoma | − Rhabdomyosarcoma | − Testicular germ cell tumour,,8.2.5,Supportive medicines,complementary,RESERVE,,,25,Mesna
+Zoledronic acid,Concentrate solution for infusion: 4 mg/5 | mL in 5 mL vial. | Solution for infusion: 4 mg/100 mL in 100 | mL bottle. | − Malignancy-related bone disease,,8.2.5,Supportive medicines,complementary,RESERVE,,,25,Zoledronic acid
+Benzhexol,"Tablet: 2 mg, 5 mg",,9,ANTIPARKINSONISM MEDICINES,complementary,RESERVE,,,26,Benzhexol
+Levodopa + carbidopa,"Tablet: 100 mg+25mg, 250 mg+25mg",,9,ANTIPARKINSONISM MEDICINES,complementary,RESERVE,,,26,Levodopa + carbidopa
+Ferrous salt,Oral liquid: equivalent to 25 mg iron (as | sulfate)/ mL. | Tablet: equivalent to 60 mg iron.,,10.1,Antianaemia Medicines,complementary,RESERVE,,,26,Ferrous salt
+Ferrous salt + Folic acid,Tablet: equivalent to 60 mg iron + 400 | micrograms folic acid | (nutritional supplement for use during | pregnancy).,,10.1,Antianaemia Medicines,complementary,RESERVE,,,26,Ferrous salt + Folic acid
+Folic acid,"Tablet: 1mg, 5 mg, 400 micrograms* | *periconceptual use for prevention of first | occurrence of neural tube defects",,10.1,Antianaemia Medicines,complementary,RESERVE,,,26,Folic acid
+Mecobalamin,Injection : 500 mcg,,10.1,Antianaemia Medicines,complementary,RESERVE,,,26,Mecobalamin
+Erythropoiesis-stimulating agents,Injection: pre-filled syringe | 1000IU/ 0.5 mL; 2000IU/ 0.5 mL; | 3000IU/0.3 mL; 4000IU/ 0.4mL; | 5000IU/0.5 mL; 6000IU/ 0.6 mL; | 8000IU/0.8mL; 10000IU/ 1 mL; | 20000IU/0.5 mL; 40000IU/ 1 mL,,10.1,Antianaemia Medicines,complementary,RESERVE,,,26,Erythropoiesis-stimulating agents
+Rivaroxaban,"Tablet : 2.5mg , 10mg , 15mg , 20mg",,10.2,Medicines affecting coagulation,complementary,RESERVE,,,26,Rivaroxaban
+Enoxaparin,Injection: | ampoule or pre-filled syringe 20mg/0.2 mL; | 40 mg/0.4 mL; 60mg/0.6 mL; 80mg/0.8mL; | 100mg/1mL; 120mg/0.8mL; 150mg/1mL,,10.2,Medicines affecting coagulation,complementary,RESERVE,,,26,Enoxaparin
+Heparin sodium,Injection: 1000 IU/ mL; 5000 IU/ mL; | 20000IU/ mL in 1 mL ampoule.,,10.2,Medicines affecting coagulation,complementary,RESERVE,,,26,Heparin sodium
+Phytomenadione (vit k1),Injection: 1 mg/ mL; 10 mg/ mL in ampoule. | Tablet: 5 mg.,,10.2,Medicines affecting coagulation,complementary,RESERVE,,,26,Phytomenadione (vit k1)
+Protamine sulfate,Injection: 10 mg/ mL in 5mL ampoule.,,10.2,Medicines affecting coagulation,complementary,RESERVE,,,26,Protamine sulfate
+Tranexamic acid,Injection: 100 mg/ mL in 10mL ampoule.,,10.2,Medicines affecting coagulation,complementary,RESERVE,,,26,Tranexamic acid
+Warfarin,Tablet: 1mg; 2mg; 5mg (sodium salt).,,10.2,Medicines affecting coagulation,complementary,RESERVE,,,26,Warfarin
+Desmopressin,Injection: | 4 micrograms/ mL (as acetate) in 1mL | ampoule. | Nasal spray: 10 micrograms (as acetate)/dose,,10.2,Medicines affecting coagulation,complementary,RESERVE,,,26,Desmopressin
+Heparin sodium,Injection: 1000 IU/ mL; 5000 IU/ mL in 1mL | ampoule.,,10.2,Medicines affecting coagulation,complementary,RESERVE,,,26,Heparin sodium
+Protamine sulfate,Injection: 10 mg/mL in 5 mL ampoule.,,10.2,Medicines affecting coagulation,complementary,RESERVE,,,26,Protamine sulfate
+Warfarin,Tablet: 0.5 mg; 1 mg; 2 mg; 5 mg (sodium | salt).,,10.2,Medicines affecting coagulation,complementary,RESERVE,,,26,Warfarin
+Deferoxamine,Powder for injection: 500 mg(mesilate)/vial.,,10.3,Other medicines for hemoglobinopathies,complementary,RESERVE,,,27,Deferoxamine
+Hydroxycarbamide,Solid oral dosage form: 200mg; 500mg; 1g.,,10.3,Other medicines for hemoglobinopathies,complementary,RESERVE,,,27,Hydroxycarbamide
+Fresh-frozen plasma,,,11.1,Blood and blood components,complementary,RESERVE,,,27,Fresh-frozen plasma
+Platelets,,,11.1,Blood and blood components,complementary,RESERVE,,,27,Platelets
+Red blood cells,,,11.1,Blood and blood components,complementary,RESERVE,,,27,Red blood cells
+Whole blood,,,11.1,Blood and blood components,complementary,RESERVE,,,27,Whole blood
+Albumin,Injection : 20 % vial,,11.1,Blood and blood components,complementary,RESERVE,,,27,Albumin
+Anti-D immunoglobulin,Injection: 250 micrograms in single-dose | vial.,,11.2.1,Human immunoglobulins,complementary,RESERVE,,,27,Anti-D immunoglobulin
+Anti-rabies immunoglobulin,Injection: 150 IU/ mL in vial.,,11.2.1,Human immunoglobulins,complementary,RESERVE,,,27,Anti-rabies immunoglobulin
+Anti-tetanus immunoglobulin,Injection: 500 IU in vial.,,11.2.1,Human immunoglobulins,complementary,RESERVE,,,27,Anti-tetanus immunoglobulin
+Human Hepatitis B Immunoglobulin,Injection : 100 IU / 0.5ml,,11.2.1,Human immunoglobulins,complementary,RESERVE,,,27,Human Hepatitis B Immunoglobulin
+Normal immunoglobulin,Intramuscular administration: 16% protein | solution. | Intravenous administration: 5%; 10% | protein solution. | Subcutaneous administration: 15%; 16% | protein solution.,,11.2.1,Human immunoglobulins,complementary,RESERVE,,,27,Normal immunoglobulin
+Coagulation factor VIII,Powder for injection: 500 IU/vial.,,11.2.2,Blood coagulation factors,complementary,RESERVE,,,27,Coagulation factor VIII
+Coagulation factor IX,"Powder for injection: 500 IU/vial, | 1000IU/vial.",,11.2.2,Blood coagulation factors,complementary,RESERVE,,,27,Coagulation factor IX
+Glyceryl trinitrate,Tablet (sublingual): 500 mcg,,12.1,Antianginal medicines,complementary,RESERVE,,,27,Glyceryl trinitrate
+Isosorbid dinitrate,Tablet (sublingual): 5 mg,,12.1,Antianginal medicines,complementary,RESERVE,,,27,Isosorbid dinitrate
+Verapamil,"Tablet: 40 mg, 80 mg (hydrochloride)",,12.1,Antianginal medicines,complementary,RESERVE,,,27,Verapamil
+Digoxin,Injection: 250 mcg / mL in 2mL ampoule. | Oral liquid: 50 mcg / mL. | Tablet: 62.5 mcg; 250 mcg.,,12.2,Antiarrhythmic medicines,complementary,RESERVE,,,27,Digoxin
+Dobutamine,Injection: 250mg,,12.2,Antiarrhythmic medicines,complementary,RESERVE,,,27,Dobutamine
+Epinephrine (Adrenaline),Injection: 100 micrograms/ mL (as acid | tartrate or hydrochloride) in 10mL ampoule.,,12.2,Antiarrhythmic medicines,complementary,RESERVE,,,27,Epinephrine (Adrenaline)
+Lidocaine,Injection: 20 mg (hydrochloride)/ mL in 5 | mLampoule.,,12.2,Antiarrhythmic medicines,complementary,RESERVE,,,27,Lidocaine
+Norepinephrine,Injection: 2mg/ml,,12.2,Antiarrhythmic medicines,complementary,RESERVE,,,28,Norepinephrine
+Verapamil,Injection: 2.5 mg (hydrochloride)/ mL in | 2mL ampoule. | Tablet: 40 mg; 80 mg (hydrochloride).,,12.2,Antiarrhythmic medicines,complementary,RESERVE,,,28,Verapamil
+Enalapril,Tablet: 2.5 mg; 5 mg (as hydrogen maleate).,,12.3,Anihypertensive medicines,complementary,RESERVE,,,28,Enalapril
+Hydralazine,Powder for injection: 20 mg (hydrochloride) | in ampoule. | Tablet: 25 mg; 50 mg (hydrochloride).,,12.3,Anihypertensive medicines,complementary,RESERVE,,,28,Hydralazine
+Hydrochlorothiazide,Oral liquid: 50 mg/5 mL. | Solid oral dosage form: 12.5 mg; 25mg.,,12.3,Anihypertensive medicines,complementary,RESERVE,,,28,Hydrochlorothiazide
+Methyldopa,Tablet: 250 mg,,12.3,Anihypertensive medicines,complementary,RESERVE,,,28,Methyldopa
+ipine,Tablet: 40 mg + 5 mg; 80 mg + 5 mg; 80 mg | + 10 mg,,12.3,Anihypertensive medicines,complementary,RESERVE,,,28,ipine
+Digoxin,Injection: 250 micrograms/ mL in 2mL | ampoule. | Oral liquid: 50 micrograms/ mL. | Tablet: 62.5 micrograms; 250 micrograms,,12.4,Medicines used in heart failure,complementary,RESERVE,,,28,Digoxin
+Enalapril,Tablet: 2.5 mg; 5 mg (as hydrogen maleate).,,12.4,Medicines used in heart failure,complementary,RESERVE,,,28,Enalapril
+Furosemide,Injection: 10 mg/ mL in 2 mL ampoule. | Oral liquid: 20 mg/5 mL | Tablet: 40 mg.,,12.4,Medicines used in heart failure,complementary,RESERVE,,,28,Furosemide
+Hydrochlorothiazide,Oral liquid: 50 mg/5 mL. | Solid oral dosage form: 25 mg.,,12.4,Medicines used in heart failure,complementary,RESERVE,,,28,Hydrochlorothiazide
+Spironolactone,Tablet: 25 mg.,,12.4,Medicines used in heart failure,complementary,RESERVE,,,28,Spironolactone
+Dopamine,Injection: 40 mg/ mL (hydrochloride) in 5 | mL vial.,,12.4,Medicines used in heart failure,complementary,RESERVE,,,28,Dopamine
+Acetylsalicylic acid,Tablet:100 mg,,12.5.1,Anti-platelet medicines,complementary,RESERVE,,,28,Acetylsalicylic acid
+Clopidogrel,Tablet: 75 mg; 300 mg,,12.5.1,Anti-platelet medicines,complementary,RESERVE,,,29,Clopidogrel
+Ticagrelor,"Tablet: 60, 90mg",,12.5.1,Anti-platelet medicines,complementary,RESERVE,,,29,Ticagrelor
+Alteplase,Powder for injection: 10 mg; 20 mg; 50 mg | in vial,,12.5.2,Thrombolytic medicines,complementary,RESERVE,,,29,Alteplase
+Streptokinase,Powder for injection: 1.5 million IU in vial,,12.5.2,Thrombolytic medicines,complementary,RESERVE,,,29,Streptokinase
+Miconazole,Cream / ointment: 2% (nitrate).,,13.1,Antifungal medicines,complementary,RESERVE,,,29,Miconazole
+Selenium sulfate,detergent-based suspension: 2%,,13.1,Antifungal medicines,complementary,RESERVE,,,29,Selenium sulfate
+Terbinafine,Cream / ointment:1% (hydrochloride),,13.1,Antifungal medicines,complementary,RESERVE,,,29,Terbinafine
+Mupirocin,Cream: 2% (as calcium). | Ointment: 2%,,13.2,Anti-infective medicines,complementary,RESERVE,,,29,Mupirocin
+K permanganate,Aqueous solution: 1:10 000.,,13.2,Anti-infective medicines,complementary,RESERVE,,,29,K permanganate
+Silver sulfadiazine,Cream: 1%. | Use in children > 2 months.,,13.2,Anti-infective medicines,complementary,RESERVE,,,29,Silver sulfadiazine
+Fusidic acid,Cream: 2%,,13.2,Anti-infective medicines,complementary,RESERVE,,,29,Fusidic acid
+Hydrocortisone preferred in neonates,Cream / ointment:0.1% (as valerate).,,13.3,Anti-inflammatory and antipruritic medicines,complementary,RESERVE,,,29,Hydrocortisone preferred in neonates
+Calamine,Lotion,,13.3,Anti-inflammatory and antipruritic medicines,complementary,RESERVE,,,29,Calamine
+Hydrocortisone,Cream or ointment: 1% (acetate).,,13.3,Anti-inflammatory and antipruritic medicines,complementary,RESERVE,,,29,Hydrocortisone
+Benzoyl peroxide,Cream / lotion: 5%.,,13.4,Medicines affecting skin differentiation and proliferation,complementary,RESERVE,,,29,Benzoyl peroxide
+Coal tar,Solution: 5%,,13.4,Medicines affecting skin differentiation and proliferation,complementary,RESERVE,,,29,Coal tar
+Fluorouracil,Ointment: 5%.,,13.4,Medicines affecting skin differentiation and proliferation,complementary,RESERVE,,,29,Fluorouracil
+Salicylic acid,Solution: 5%,,13.4,Medicines affecting skin differentiation and proliferation,complementary,RESERVE,,,29,Salicylic acid
+Urea,Cream / ointment: 5%; 10%.,,13.4,Medicines affecting skin differentiation and proliferation,complementary,RESERVE,,,29,Urea
+Permethrin,Cream: 5%. | Lotion: 1%,,13.5,Scabicides and pediculicides,complementary,RESERVE,,,29,Permethrin
+Crotamiton,Cream: 5%,,13.5,Scabicides and pediculicides,complementary,RESERVE,,,29,Crotamiton
+Fluorescein,Eye drops: 1% (sodium salt).,,14.1,Ophthalmic medicines,complementary,RESERVE,,,29,Fluorescein
+Barium sulfate,Aqueous suspension.,,14. 2,Radiocontrast media,complementary,RESERVE,,,29,Barium sulfate
+Iohexol,Injection: 140 mg to 350 mg iodine/mL in 5 | mL; 10 mL; 20 mL ampoules.,,14. 2,Radiocontrast media,complementary,RESERVE,,,29,Iohexol
+Chlorhexidine,Solution: 5%(digluconate),,15.1,Antiseptics,complementary,RESERVE,,,30,Chlorhexidine
+Ethanol,Solution: 70% (denatured),,15.1,Antiseptics,complementary,RESERVE,,,30,Ethanol
+Povidone iodine,Solution :10% | (equivalent to 1% available iodine).,,15.1,Antiseptics,complementary,RESERVE,,,30,Povidone iodine
+Alcohol based hand rub,Solution: containing ethanol 80%V/V. | Solution: containing isopropyl alcohol 75% | V/V.,,15.2,Disinfectants,complementary,RESERVE,,,30,Alcohol based hand rub
+Chlorine base compound,Liquid: (0.1% available chlorine) for | solution.,,15.2,Disinfectants,complementary,RESERVE,,,30,Chlorine base compound
+Chloroxylenol,Solution : 4.8%,,15.2,Disinfectants,complementary,RESERVE,,,30,Chloroxylenol
+Glutaral,Solution : 2%,,15.2,Disinfectants,complementary,RESERVE,,,30,Glutaral
+Furosemide,Injection: 10 mg/mL in 2mL ampoule. | Tablet: 10mg; 20mg ; 40 mg ; 500 mg,,16,DIURETICS,complementary,RESERVE,,,30,Furosemide
+Hydrochlorothiazide,Solid oral dosage form: 25 mg,,16,DIURETICS,complementary,RESERVE,,,30,Hydrochlorothiazide
+Mannitol,"Injectable solution: 10%, 20%",,16,DIURETICS,complementary,RESERVE,,,30,Mannitol
+Spironolactone,Tablet: 25 mg,,16,DIURETICS,complementary,RESERVE,,,30,Spironolactone
+pancreatic enzymes,"Age-appropriate formulations and doses | including lipase, protease and amylase.",,17,GASTROINTESTINAL MEDICINES,complementary,RESERVE,,,30,pancreatic enzymes
+Dexamethasone,Injection: 4 mg/ mL in 1 mLampoule (as | disodium phosphate salt). | Oral liquid: 0.5 mg/5 mL; 2 mg/5 mL. | Solid oral dosage form: 0.5 mg; 0.75 mg; | 1.5 mg; 4 mg.,,17.2,Antiemetic medicines,complementary,RESERVE,,,30,Dexamethasone
+Metoclopramide,Injection: 5 mg (hydrochloride)/ mL in 2mL | ampoule. | Oral liquid: 5 mg/5 mL. | Tablet: 10 mg (hydrochloride).,,17.2,Antiemetic medicines,complementary,RESERVE,,,30,Metoclopramide
+Ondansetron,Injection: 2 mg base/ mL in 2 mLampoule | (as hydrochloride). | Oral liquid: 4 mg base/5 mL. | Solid oral dosage form: Eq 4 mg base; Eq 8 | mg base; Eq 24 mg | Use in children > 1 month,Granisetron,17.2,Antiemetic medicines,complementary,RESERVE,,,30,Ondansetron / Therapeutic alternatives: / - Granisetron
+Aprepitant,Capsule: 80 mg; 125 mg; 165 mg,,17.2,Antiemetic medicines,complementary,RESERVE,,,30,Aprepitant
+Sulfasalazine,Tablet: 500mg | Suppository: 500 mg,mesalazine,17.3,Anti-inflammatory medicines,complementary,RESERVE,,,31,Sulfasalazine / Therapeutic alternatives: / - mesalazine
+Hydrocortisone,Tablet: 10 mg. | Injection: 50 mg; 100 mg.,,17.3,Anti-inflammatory medicines,complementary,RESERVE,,,31,Hydrocortisone
+Prednisolone,Tablet: 20 mg,,17.3,Anti-inflammatory medicines,complementary,RESERVE,,,31,Prednisolone
+Oral rehydration salts,"Powder for dilution | in 200mL/500mL/1L. | glucose: 75 mEq | sodium: 75 mEq or mmol/L | chloride: 65 mEq or mmol/L | potassium: 20 mEq or mmol/L | citrate: 10 mmol/L | osmolarity: 245 mOsm/L | glucose: 13.5 g/L | sodium chloride: 2.6 g/L | potassium chloride: 1.5 g/L | trisodium citrate dihydrate*: 2.9 g/L | *trisodium citrate dihydrate may be replaced | by sodium hydrogen carbonate (sodium | bicarbonate) 2.5 g/L. However, as the | stability of this latter formulation is very | poor under tropical conditions, it is | recommended only when manufactured for | immediate use.",,17.5.1,Oral rehydration,complementary,RESERVE,,,31,Oral rehydration salts
+Zinc sulfate*,Solid oral dosage form: 20 mg | Oral liquid: 55 mg base/5 mL. | *In acute diarrhoea zinc sulfate should be | used as an adjunct to oral rehydration salts,,17.5.2,Medicines for diarrhoea,complementary,RESERVE,,,31,Zinc sulfate*
+Fludrocortisone,Tablet: 100 micrograms (acetate).,,18.1,Adrenal hormones and synthetic substitutes,complementary,RESERVE,,,32,Fludrocortisone
+Hydrocortisone,Tablet: 5 mg; 10 mg; 20 mg.,,18.1,Adrenal hormones and synthetic substitutes,complementary,RESERVE,,,32,Hydrocortisone
+Testosterone,Injection: 200 mg (enanthate) in 1 mL | ampoule.,,18. 2,Androgens,complementary,RESERVE,,,32,Testosterone
+Medroxyprogesterone acetate,Tablet: 5 mg.,Norethisterone,18.4,Progestogens,complementary,RESERVE,,,32,Medroxyprogesterone acetate / Therapeutic alternatives: / - Norethisterone
+Insulin injection (soluble),Injection: 40 IU/ mL in 10 mLvial; 100 IU/ | mL in 10 mLvial.,,18.5.1,Insulins,complementary,RESERVE,,,32,Insulin injection (soluble)
+Iintermediate-acting insulin,Injection: 40 IU/ mL in 10 mLvial; 100 IU/ | mL in 10 mLvial (as compound insulin zinc | suspension or isophane insulin).,,18.5.1,Insulins,complementary,RESERVE,,,32,Iintermediate-acting insulin
+Long-acting insulin analogues,Injection: 100 IU/ mL in 3 mL cartridge or | pre-filled pen,,18.5.1,Insulins,complementary,RESERVE,,,32,Long-acting insulin analogues
+Empagliflozin,"Tablet: 10 mg, 25 mg",,18.5.2,Oral hypoglycemic agents,complementary,RESERVE,,,32,Empagliflozin
+Gliclazide,Solid oral dosage form: (controlled-release | tablets) 30 mg; 60 mg; 80 mg.,,18.5.2,Oral hypoglycemic agents,complementary,RESERVE,,,32,Gliclazide
+Metformin,Tablet: 500 mg (hydrochloride).,,18.5.2,Oral hypoglycemic agents,complementary,RESERVE,,,32,Metformin
+Metformin,Tablet: 500 mg (hydrochloride).,,18.5.2,Oral hypoglycemic agents,complementary,RESERVE,,,32,Metformin
+Glucagon,Injection: 1 mg/ mL.,,18.6,Medicines for hypoglycaemia,complementary,RESERVE,,,32,Glucagon
+Levothyroxine,Tablet: 25 micrograms; 50 micrograms; 100 | micrograms (sodium salt).,,18.7,Thyroid hormones and antithyroid medicines,complementary,RESERVE,,,32,Levothyroxine
+Potassium iodide,Oral liquid:1320 mg base/5 mL.,,18.7,Thyroid hormones and antithyroid medicines,complementary,RESERVE,,,32,Potassium iodide
+Methimazole,"Tablet: 5mg, 10mg, 20mg.",,18.7,Thyroid hormones and antithyroid medicines,complementary,RESERVE,,,32,Methimazole
+Propylthiouracil,Tablet: 50 mg.,,18.7,Thyroid hormones and antithyroid medicines,complementary,RESERVE,,,32,Propylthiouracil
+Lugol's solution,Oral liquid: about 130 mg total iodine/ mL,,18.7,Thyroid hormones and antithyroid medicines,complementary,RESERVE,,,32,Lugol's solution
+Methimazole,"Tablet: 5mg, 10mg, 20mg.",,18.7,Thyroid hormones and antithyroid medicines,complementary,RESERVE,,,32,Methimazole
+Potassium iodide,Oral liquid:1320 mg base/5 mL.,,18.7,Thyroid hormones and antithyroid medicines,complementary,RESERVE,,,32,Potassium iodide
+Propylthiouracil,Tablet: 50 mg.,,18.7,Thyroid hormones and antithyroid medicines,complementary,RESERVE,,,32,Propylthiouracil
+"Tuberculin, purified protein derivative (PPD)",Injection,,19.1,Diagnostic agents,complementary,RESERVE,,,33,"Tuberculin, purified protein derivative / (PPD)"
+Anti-rabies virus monoclonal antibodies,"Injection: | 40 IU/mL in 1.25 mL, 2.5 mL vial; | 100IU/mL in 2.5 mL vial (human). | Injection: | 300 IU/mL in 10 mL vial; 600 IU/mL in | 1mL, 2.5 mL and 5 mL vial (murine).",,19.2,"Sera, immunoglobulins and monoclonal antibodies",complementary,RESERVE,,,33,Anti-rabies virus monoclonal / antibodies
+Anti-venom immunoglobulin,Injection,,19.2,"Sera, immunoglobulins and monoclonal antibodies",complementary,RESERVE,,,33,Anti-venom immunoglobulin
+Diphtheria antitoxin,Injection: 10 000 IU; 20 000 IU in vial.,,19.2,"Sera, immunoglobulins and monoclonal antibodies",complementary,RESERVE,,,33,Diphtheria antitoxin
+Equine rabies immunoglobulin,Injection: 150 IU/mL; 200 IU/mL; | 300IU/mL; 400 IU/mL in vial.,,19.2,"Sera, immunoglobulins and monoclonal antibodies",complementary,RESERVE,,,33,Equine rabies immunoglobulin
+Black widow antivenom,Injection,,19.2,"Sera, immunoglobulins and monoclonal antibodies",complementary,RESERVE,,,33,Black widow antivenom
+Scorpion anti venom,Injection,,19.2,"Sera, immunoglobulins and monoclonal antibodies",complementary,RESERVE,,,33,Scorpion anti venom
+Snake anti-venom,Injection,,19.2,"Sera, immunoglobulins and monoclonal antibodies",complementary,RESERVE,,,33,Snake anti-venom
+Gelly-Fish antitoxin,Injection,,19.2,"Sera, immunoglobulins and monoclonal antibodies",complementary,RESERVE,,,33,Gelly-Fish antitoxin
+Botulinum antitoxin,Injection,,19.2,"Sera, immunoglobulins and monoclonal antibodies",complementary,RESERVE,,,33,Botulinum antitoxin
+BCG vaccine,,,19.3.1,National immunization program,complementary,RESERVE,,,33,BCG vaccine
+Diphtheria vaccine + Tetanus vaccine (DT),,,19.3.1,National immunization program,complementary,RESERVE,,,33,Diphtheria vaccine + Tetanus vaccine / (DT)
+Diphtheria vaccine + Tetanus vaccine (Td),,,19.3.1,National immunization program,complementary,RESERVE,,,33,Diphtheria vaccine + Tetanus vaccine / (Td)
+Hepatitis B vaccine,,,19.3.1,National immunization program,complementary,RESERVE,,,33,Hepatitis B vaccine
+Measles vaccine + Mumps vaccine + Rubella vaccine (MMR),,,19.3.1,National immunization program,complementary,RESERVE,,,33,Measles vaccine + Mumps vaccine + / Rubella vaccine (MMR)
+Poliomyelitis vaccine (bOPV) types 1&3,,,19.3.1,National immunization program,complementary,RESERVE,,,33,Poliomyelitis vaccine (bOPV) types / 1&3
+Poliomyelitis vaccine (IPV),,,19.3.1,National immunization program,complementary,RESERVE,,,33,Poliomyelitis vaccine (IPV)
+Vitamin A,,,19.3.1,National immunization program,complementary,RESERVE,,,33,Vitamin A
+Cholera vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,33,Cholera vaccine
+Covid-19 Vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,33,Covid-19 Vaccine
+Dengue vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,33,Dengue vaccine
+Diphtheria vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,33,Diphtheria vaccine
+Haemophilus influenzae type b vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,33,Haemophilus influenzae type b / vaccine
+Hepatitis A vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,33,Hepatitis A vaccine
+Human papilloma virus (HPV) vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,33,Human papilloma virus (HPV) vaccine
+Influenza vaccine (seasonal),,,19.3.2,For specific group of individuals,complementary,RESERVE,,,33,Influenza vaccine (seasonal)
+Measles vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,34,Measles vaccine
+Meningococcal meningitis vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,34,Meningococcal meningitis vaccine
+Meningococcal meningitis vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,34,Meningococcal meningitis vaccine
+Mumps vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,34,Mumps vaccine
+Pertussis vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,34,Pertussis vaccine
+Pneumococcal vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,34,Pneumococcal vaccine
+Rabies vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,34,Rabies vaccine
+Rotavirus vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,34,Rotavirus vaccine
+Rubella vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,34,Rubella vaccine
+Tetanus vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,34,Tetanus vaccine
+Tick-borne encephalitis vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,34,Tick-borne encephalitis vaccine
+Typhoid vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,34,Typhoid vaccine
+Varicella vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,34,Varicella vaccine
+Yellow fever vaccine,,,19.3.2,For specific group of individuals,complementary,RESERVE,,,34,Yellow fever vaccine
+Atracurium,Injection: 10 mg/ mL (besylate).,,19.3.2,"20. MUSCLE RELAXANTS (PERIPHERALLY-ACTING) AND
+CHOLINESTERASE INHIBITORS",complementary,RESERVE,,,34,Atracurium
+Neostigmine,Injection: 500 mcg/mL in 1mL ampoule | 2.5mg/mL in 1mL ampoule (methylsulfate). | Tablet: 15 mg (bromide).,,19.3.2,"20. MUSCLE RELAXANTS (PERIPHERALLY-ACTING) AND
+CHOLINESTERASE INHIBITORS",complementary,RESERVE,,,34,Neostigmine
+Pyridostigmine,Injection: 1 mg in 1 mL ampoule. | Tablet: 60 mg (bromide).,,19.3.2,"20. MUSCLE RELAXANTS (PERIPHERALLY-ACTING) AND
+CHOLINESTERASE INHIBITORS",complementary,RESERVE,,,34,Pyridostigmine
+Aciclovir,Ointment: 3% W/W.,,21.1,Anti-infective agents,complementary,RESERVE,,,34,Aciclovir
+Azithromycin,Solution (eye drops): 1.5%.,,21.1,Anti-infective agents,complementary,RESERVE,,,34,Azithromycin
+Erythromycin,Ointment: 0.5%,,21.1,Anti-infective agents,complementary,RESERVE,,,34,Erythromycin
+Gentamicin,Solution (eye drops): 0.3% (sulfate).,Tobramycin,21.1,Anti-infective agents,complementary,RESERVE,,,34,Gentamicin / Therapeutic alternatives: / - Tobramycin
+Natamycin,Suspension: (eye drops): 5%,,21.1,Anti-infective agents,complementary,RESERVE,,,34,Natamycin
+Ofloxacin,Solution (eye drops): 0.3%.,,21.1,Anti-infective agents,complementary,RESERVE,,,34,Ofloxacin
+Tetracycline,Eye ointment: 1% (hydrochloride).,,21.1,Anti-infective agents,complementary,RESERVE,,,34,Tetracycline
+Acetazolamide,Tablet: 250 mg,,21.4,Miotics and antiglucoma medicines,complementary,RESERVE,,,34,Acetazolamide
+Latanoprost,Solution (eye drops): latanoprost | 50mcg/mL,,21.4,Miotics and antiglucoma medicines,complementary,RESERVE,,,34,Latanoprost
+Atropine,"Eye drops, 0.5%, 1% (sulfate) | Use in children > 3 months.",,21.5,Mydriatics,complementary,RESERVE,,,35,Atropine
+Epinephrine (Adrenaline),Solution (eye drops): 2% (as | hydrochloride).,,21.5,Mydriatics,complementary,RESERVE,,,35,Epinephrine (Adrenaline)
+Bevacizumab,injection : 25 mg\ml,,21.6,Anti-vascular endothelial growth factor ( VEGF ) preparations,complementary,RESERVE,,,35,Bevacizumab
+Ethinylestradiol + Levonorgestrel,Tablet: 30 mcg + 150 mcg.,,22.1.1,Oral hormonal contraceptives,complementary,RESERVE,,,35,Ethinylestradiol + Levonorgestrel
+Ethinylestradiol + Norethisterone,Tablet: 35 mcg + 1 mg.,,22.1.1,Oral hormonal contraceptives,complementary,RESERVE,,,35,Ethinylestradiol + Norethisterone
+levonorgestrel,Tablet: 30 mcg; 750 mcg (pack of two); 1.5 | mg.,,22.1.1,Oral hormonal contraceptives,complementary,RESERVE,,,35,levonorgestrel
+ulipristal,Tablet: 30 mg (as acetate),,22.1.1,Oral hormonal contraceptives,complementary,RESERVE,,,35,ulipristal
+Medroxyprogesterone acetate,Injection (intramuscular): 150 mg mL in 1 | mL vial. | Injection (subcutaneous): 104 mg/0.65mL | in pre-filled syringe or | single-dose injection delivery system,,22.1.2,Injectable hormonal contraceptives,complementary,RESERVE,,,35,Medroxyprogesterone acetate
+Norethisterone enantate,Oily solution: 200 mg/mL in 1 mL ampoule,,22.1.2,Injectable hormonal contraceptives,complementary,RESERVE,,,35,Norethisterone enantate
+Copper-containing device,,,22.1.3,Intrauterine devices,complementary,RESERVE,,,35,Copper-containing device
+Levonorgestrel-releasing intrauterine system,Intrauterine system: with reservoir | containing 52 mg of levonorestrel,,22.1.3,Intrauterine devices,complementary,RESERVE,,,35,Levonorgestrel-releasing intrauterine / system
+Condoms,,,22.1.4,Barrier methods,complementary,RESERVE,,,35,Condoms
+Diaphragms,,,22.1.4,Barrier methods,complementary,RESERVE,,,35,Diaphragms
+Levonorgestrel-releasing implant,Two-rod levonorgestrel-releasing implant: | each rod containing 75 mg | of levonorgestrel (150 mg total).,,22.1.5,Implantable contraceptives,complementary,RESERVE,,,35,Levonorgestrel-releasing implant
+Ethinylestradiol + Etonogestrel,Vaginal ring: containing 2.7 mg + 11.7 mg,,22.1.6,Intravaginal contraceptives,complementary,RESERVE,,,35,Ethinylestradiol + Etonogestrel
+Progesterone vaginal ring*,Progesterone-releasing vaginal ring: | containing 2.074 g of micronized | progesterone. | *For use in women actively breastfeeding at | least 4 times per day,,22.1.6,Intravaginal contraceptives,complementary,RESERVE,,,35,Progesterone vaginal ring*
+Clomifene,Tablet: 50 mg (citrate).,,22.2,Ovulation inducers,complementary,RESERVE,,,35,Clomifene
+Carbetocin,Injection (heat stable): 100micrograms/mL,,22.3,Uterotonics,complementary,RESERVE,,,36,Carbetocin
+Misoprostol,Vaginal tablet: 25 micrograms.* | * Only for use for induction of labour where | appropriate facilities are available.,,22.3,Uterotonics,complementary,RESERVE,,,36,Misoprostol
+Oxytocin,Injection: 10 IU in 1 mL.,,22.3,Uterotonics,complementary,RESERVE,,,36,Oxytocin
+Nifedipine,Immediate-release capsule: 10 mg.,,22.4,Antioxytocics (tocolytics),complementary,RESERVE,,,36,Nifedipine
+Dexamethasone,Injection: 4 mg/ mL dexamethasone | phosphate (as disodium salt),,22.5,Other medicines administered to the mother,complementary,RESERVE,,,36,Dexamethasone
+Tranexamic acid,Tablets : 650 mg,,22.5,Other medicines administered to the mother,complementary,RESERVE,,,36,Tranexamic acid
+Chlorhexidine,Solution or gel: 7.1% (digluconate) | delivering 4% chlorhexidine,,22.6,Medicines administered to the neonate,complementary,RESERVE,,,36,Chlorhexidine
+Ibuprofen,Solution for injection: 4 mg/ mL.,,22.6,Medicines administered to the neonate,complementary,RESERVE,,,36,Ibuprofen
+Prostaglandin E,Solution for injection: | Prostaglandin E1: 0.5 mg/ mL in alcohol. | Prostaglandin E 2: 1 mg/ mL.,,22.6,Medicines administered to the neonate,complementary,RESERVE,,,36,Prostaglandin E
+Surfactant,Suspension for intratracheal instillation: | 25 mg/ mL or 80 mg/ mL.,,22.6,Medicines administered to the neonate,complementary,RESERVE,,,36,Surfactant
+Intraperitoneal dialysis solution (of appropriate composition),Parenteral solution,,23,PERITONEAL DIALYSIS SOLUTION,complementary,RESERVE,,,36,Intraperitoneal dialysis solution (of / appropriate composition)
+Risperidone,Solid oral dosage form: 0.25 mg to 6.0mg.,,24.1,Medicines used in psychotic disorders,complementary,RESERVE,,,36,Risperidone
+Chlorpromazine [c],Injection: 25 mg (hydrochloride)/ mL in 2 | mL ampoule. | Oral liquid: 25 mg (hydrochloride)/5mL. | Tablet: 10 mg; 25 mg; 50 mg; 100 mg | (hydrochloride).,,24.1,Medicines used in psychotic disorders,complementary,RESERVE,,,36,Chlorpromazine [c]
+Clozapine,Solid oral dosage form: 25 to 200 mg.,,24.1,Medicines used in psychotic disorders,complementary,RESERVE,,,36,Clozapine
+Haloperidol [c],Injection: 5 mg in ampoule. | Oral liquid: 2 mg/ mL. | Solid oral dosage form: 0.5mg; 2mg; 5mg.,,24.1,Medicines used in psychotic disorders,complementary,RESERVE,,,36,Haloperidol [c]
+Carbamazepine,Tablet: 100 mg; 200 mg. | Oral liquid: 100 mg/5 mL,,24.2.2,Medicines used in bipolar disorders,complementary,RESERVE,,,37,Carbamazepine
+Lithium carbonate,Solid oral dosage form: 300 mg,,24.2.2,Medicines used in bipolar disorders,complementary,RESERVE,,,37,Lithium carbonate
+Valproic acid (sodium valproate),Tablet (enteric-coated): 200 mg; 500 mg | (sodium valproate). | Oral liquid: 100 mg/5 mL,,24.2.2,Medicines used in bipolar disorders,complementary,RESERVE,,,37,Valproic acid (sodium valproate)
+Diazepam,Tablet: 2 mg; 5 mg. | Injection: 10 mg in ampoule,,24.3,Medicines for anxiety disorders,complementary,RESERVE,,,37,Diazepam
+Clomipramine,Capsule: 10 mg; 25 mg (hydrochloride).,,24.4,Medicines used for obsessive compulsive disorders,complementary,RESERVE,,,37,Clomipramine
+Bupropion,Tablet (Sustained Release): 150mg | (hydrochloride),,24.5,Medicines for disorders due to psychoactive substance use,complementary,RESERVE,,,37,Bupropion
+Budesonide,Inhalation (aerosol): | 100 mcg per dose | 200 mcg per dose,Beclometasone; Ciclesonide; Fluticasone; Mometasone,25,MEDICINES ACTING ON THE RESPIRATORY TRACT,complementary,RESERVE,,,37,Budesonide / Therapeutic alternatives: / - Beclometasone / - Ciclesonide / - Fluticasone / - Mometasone
+Budesonide + Formoterol,Dry powder inhaler: | 100 mcg + 6 mcg per dose | 200 mcg + 6 mcg per dose,Beclometasone + Formoterol; Fluticasone + Formoterol,25,MEDICINES ACTING ON THE RESPIRATORY TRACT,complementary,RESERVE,,,37,Budesonide + Formoterol / Therapeutic alternatives: / - Beclometasone + Formoterol / - Fluticasone + Formoterol
+Epinephrine (adrenaline),Injection: 1 mg (as hydrochloride or | hydrogen tartrate) in mL ampoule,,25,MEDICINES ACTING ON THE RESPIRATORY TRACT,complementary,RESERVE,,,37,Epinephrine (adrenaline)
+Ipratropium bromide,Inhalation (aerosol): 17 mcg /metered dose | (from the mouthpiece),,25,MEDICINES ACTING ON THE RESPIRATORY TRACT,complementary,RESERVE,,,37,Ipratropium bromide
+Salbutamol,"Tablet: 2mg, 4mg (as sulfate); | Inhalation (aerosol): | 100 micrograms (as sulfate) per dose. | Injection: 50 micrograms/mL (as sulfate) in | 5 mL ampoule. | Metered dose inhaler (aerosol): | 100 micrograms (as sulfate) per dose. | Respirator solution for use in nebulizers: 5 | mg/mL (as sulfate).",Terbutaline,25,MEDICINES ACTING ON THE RESPIRATORY TRACT,complementary,RESERVE,,,37,Salbutamol / Therapeutic alternatives: / - Terbutaline
+Oral rehydration salts,See section 17.5.1,,26.1,Oral,complementary,RESERVE,,,38,Oral rehydration salts
+Potassium chloride,Powder for solution,,26.1,Oral,complementary,RESERVE,,,38,Potassium chloride
+Glucose,"Injectable solution: 5% isotonic. 10%, 30%, | 50% hypertonic",,26.2,Parenteral,complementary,RESERVE,,,38,Glucose
+Glucose + sodium chloride,Injectaable solution : 5% glucose +0.9% | sodium chloride,,26.2,Parenteral,complementary,RESERVE,,,38,Glucose + sodium chloride
+Potassium chloride,"Injectable solution for dilution: 7.5%, | 10%, 15%",,26.2,Parenteral,complementary,RESERVE,,,38,Potassium chloride
+Sodium chloride,Injectable solution: 0.9% isotonic,,26.2,Parenteral,complementary,RESERVE,,,38,Sodium chloride
+Sodium bicarbonate,Injectable solution: 8.4%,,26.2,Parenteral,complementary,RESERVE,,,38,Sodium bicarbonate
+Compound solution of sodium lactate,injectable solution,,26.2,Parenteral,complementary,RESERVE,,,38,Compound solution of sodium lactate
+Water for injection,Injection : 5mL ampoule,,26.3,Miscellaneous,complementary,RESERVE,,,38,Water for injection
+Ascorbic acid,Tablet: 500 mg | Effervescent Tablets: 500 mg,,27,VITAMINS AND MINERALS,complementary,RESERVE,,,38,Ascorbic acid
+Calcium,"Tablet: 500 mg, 1500 mg (elemental)",,27,VITAMINS AND MINERALS,complementary,RESERVE,,,38,Calcium
+Colecalciferol [c],"Oral liquid: 400 IU/mL. | Solid oral dosage form: 1000 IU, 5000 IU, | 10000 IU...",Ergocalciferol,27,VITAMINS AND MINERALS,complementary,RESERVE,,,38,Colecalciferol [c] / Therapeutic alternatives: / - Ergocalciferol
+Ergocalciferol,Oral liquid: 250mcg/ mL (10000IU/mL). | Solid oral dosage form: 1.25mg (50000IU).,Colecalciferol,27,VITAMINS AND MINERALS,complementary,RESERVE,,,38,Ergocalciferol / Therapeutic alternatives: / - Colecalciferol
+Iodine,Capsule: 190 mg. | Iodized oil: 1 mL (480 mg iodine); 0.5 mL | (240 mg iodine) in ampoule (oral or | injectable); 0.57 mL (308 mg iodine) in | dispenser bottle.,,27,VITAMINS AND MINERALS,complementary,RESERVE,,,38,Iodine
+Nicotinamide,Tablet : 50 mg,,27,VITAMINS AND MINERALS,complementary,RESERVE,,,38,Nicotinamide
+Pyridoxine,"Tablet: 25 mg ,100 mg (hydrochloride).",,27,VITAMINS AND MINERALS,complementary,RESERVE,,,38,Pyridoxine
+Retinol,Solid oral dosage form: 50 000 IU (as | palmitate),,27,VITAMINS AND MINERALS,complementary,RESERVE,,,38,Retinol
+Riboflavin.,"Tablet: 5 mg, 100mg",,27,VITAMINS AND MINERALS,complementary,RESERVE,,,38,Riboflavin.
+Sodium floride,In any appropriate formulation,,27,VITAMINS AND MINERALS,complementary,RESERVE,,,38,Sodium floride
+Thiamine,Tablet :100 mg (hydrochloride),,27,VITAMINS AND MINERALS,complementary,RESERVE,,,38,Thiamine
+Zinc,Solid oral dosage form : 50 mg,,27,VITAMINS AND MINERALS,complementary,RESERVE,,,38,Zinc
+Calcium gluconate,Injection : 100 mg/mL in 10 mL ampoule,,27,VITAMINS AND MINERALS,complementary,RESERVE,,,38,Calcium gluconate
+Acetic acid [c],"Topical: 2%, in alcohol.",,28,"EAR, NOSE AND THROAT MEDICINES",complementary,RESERVE,,,39,Acetic acid [c]
+Budesonide [c],"Nasal spray: 32 mcg/dose, 64 mcg/dose.",,28,"EAR, NOSE AND THROAT MEDICINES",complementary,RESERVE,,,39,Budesonide [c]
+Ciprofloxacin [c],Ophtalmic Solution (drops): 0.3% (as | hydrochloride). | Ophtalmic Ointment: 0.3% (as | hydrochloride).,Ofloxacin,28,"EAR, NOSE AND THROAT MEDICINES",complementary,RESERVE,,,39,Ciprofloxacin [c] / Therapeutic alternatives: / - Ofloxacin
+Xylometazoline [c],Nasal spray: 1%. | Use in children1< 3 months.,,28,"EAR, NOSE AND THROAT MEDICINES",complementary,RESERVE,,,39,Xylometazoline [c]
+Allopurinol,Tablet: 100 mg.,,29.1,Medicines used to treat gout,complementary,RESERVE,,,39,Allopurinol
+Hydroxychloroquine,Solid oral dosage form: 200 mg (as sulfate).,,29.2,Disease-modifying anti-rheumatic drugs (DMARDs),complementary,RESERVE,,,39,Hydroxychloroquine
+Chloroquine diphosphate,"Tablet :250 mg , 500 mg",,29.2,Disease-modifying anti-rheumatic drugs (DMARDs),complementary,RESERVE,,,39,Chloroquine diphosphate
+Azathioprine,Tablet: 50 mg.,,29.2,Disease-modifying anti-rheumatic drugs (DMARDs),complementary,RESERVE,,,39,Azathioprine
+Methotrexate,Tablet: 2.5 mg (as sodium salt).,,29.2,Disease-modifying anti-rheumatic drugs (DMARDs),complementary,RESERVE,,,39,Methotrexate
+Penicillamine,Solid oral dosage form: 250 mg,,29.2,Disease-modifying anti-rheumatic drugs (DMARDs),complementary,RESERVE,,,39,Penicillamine
+Sulfasalazine,Tablet: 500 mg.,,29.2,Disease-modifying anti-rheumatic drugs (DMARDs),complementary,RESERVE,,,39,Sulfasalazine
+Acetylsalicylic acid,Tablet: 100 mg to 500 mg.,,29.3,Juvenile joint diseases,complementary,RESERVE,,,39,Acetylsalicylic acid
+Floride,"Paste, cream or gel: containing between | 1000 and 1500 ppm fluoride (any type). | In other appropriate topical formulations.",,30,DENTAL PREPARATIONS,complementary,RESERVE,,,39,Floride
+Atropine,> 3 months,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,40,Atropine
+Benzyl benzoate,>2 years,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,40,Benzyl benzoate
+Betamethasone topical preparations,hydrocortisone preferred in neonates,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,40,Betamethasone topical preparations
+Cefazolin,> 1 month,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,40,Cefazolin
+Ceftriaxone,> 41 weeks corrected gestational age,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,40,Ceftriaxone
+Diloxanide,> 5 kg,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,40,Diloxanide
+Doxycycline,> 8 years (except for serious infections | e.g. cholera),,30,DENTAL PREPARATIONS,complementary,RESERVE,,,40,Doxycycline
+Fluoxetine,> 8 years,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,40,Fluoxetine
+Ibuprofen,> 3 months (except IV form for patent | ductus arteriosus),,30,DENTAL PREPARATIONS,complementary,RESERVE,,,40,Ibuprofen
+Metoclopramide,Not in neonates,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,40,Metoclopramide
+Ondansetron,> 1 month,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,40,Ondansetron
+Silver sulfadiazine,> 2 months,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,40,Silver sulfadiazine
+Tetracaine,Not in preterm neonates,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,40,Tetracaine
+Xylometazoline,> 3 months,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,40,Xylometazoline
+1,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,1
+2,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,2
+3,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,3
+4,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,4
+5,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,5
+6,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,6
+7,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,7
+8,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,8
+9,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,9
+10,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,10
+11,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,11
+12,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,12
+13,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,13
+14,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,14
+15,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,15
+16,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,16
+17,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,17
+18,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,18
+19,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,19
+20,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,20
+21,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,21
+22,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,22
+23,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,23
+24,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,24
+25,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,25
+26,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,26
+27,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,27
+28,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,28
+29,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,29
+30,,,30,DENTAL PREPARATIONS,complementary,RESERVE,,,41,30
