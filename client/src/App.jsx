@@ -26,6 +26,8 @@ import "./styles/app.css";
 // الصفحة التعريفية تُحمَّل وحدها عند فتحها: حركاتها (GSAP مع ScrollTrigger)
 // لا تدخل حزمة التطبيق التي يحمّلها المستخدم كل يوم.
 const Landing = lazy(() => import("./pages/Landing"));
+// صفحة عيد ميلاد بيسان: رابط خفي، تُحمَّل وحدها ولا تدخل حزمة التطبيق
+const Bisan = lazy(() => import("./pages/Bisan"));
 
 const loggedIn = () => Boolean(localStorage.getItem("token"));
 
@@ -80,6 +82,7 @@ const router = createBrowserRouter(
       <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/welcome" element={<Suspense fallback={null}><Landing /></Suspense>} />
       <Route path="/share/:token" element={<DoctorView />} />
+      <Route path="/bisan" element={<Suspense fallback={null}><Bisan /></Suspense>} />
 
       {/* صفحات داخل الهيكل */}
       <Route element={<Protected><Layout /></Protected>}>
