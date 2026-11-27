@@ -15,13 +15,13 @@ import Logo from "../components/Logo";
 const CONTENT = {
   name: "بيسان",
   doses: [
-    { title: "الجرعة الأولى", text: "مع إنك مدريدية بس بتستاهلي ⚽🤍\nكل عام وإنتِ بخير", photo: null },
-    { title: "الجرعة الثانية", text: "ما تنسي تشعلي الشمعة فوق محاضرات الداتا المتقدمة 🕯️📚", photo: null },
-    { title: "الجرعة الثالثة", text: "المشروع كان مجرد صدفة…\nبس أحلى صدفة، لأنها عرّفتنا على شخص لطيف كتير 🤍", photo: null },
-    { title: "الجرعة الرابعة", text: "منتمنّالك سنة مليانة سعادة ولطافة… متلك تماماً ✨\nويكون مشروعنا أحلى مشروع بالدفعة 🏆", photo: null },
+    { title: "الجرعة الأولى", text: "مع انك مدريدية بس بتستاهلي\nكل عام وانتي بخير", photo: null },
+    { title: "الجرعة الثانية", text: "ما تنسي تشعلي الشمعة فوق محاضرات الداتا المتقدمة 😂", photo: null },
+    { title: "الجرعة الثالثة", text: "المشروع كان صدفة بس احلى صدفة لانها عرفتنا على شخص لطيف كثير", photo: null },
+    { title: "الجرعة الرابعة", text: "منتمنى سنة مليانة سعادة ولطافة مثلك تماما\nويكون مشروعنا افضل مشروع بالدفعة", photo: null },
   ],
-  letter: "بيسان،\nشكراً لأنك بتخلّي أصعب أيام المشروع أخف، وأطول المحاضرات أحلى.\nسنة حلوة متلك، وكل أمنياتك تتحقق… حتى لو ريال مدريد ضلّ يربح 😄\nكل عام وإنتِ بخير 🎂",
-  signature: "فريق المشروع: وسيم ودارين",
+  letter: "بيسان\nشكرا لانك بتخلي اصعب ايام المشروع اخف واطول المحاضرات احلى\nسنة حلوة مثلك وان شاء الله كل امنياتك تتحقق حتى لو ضل ريال مدريد يربح 😄\nكل عام وانتي بخير 🎂",
+  signature: "فريق المشروع\nوسيم ودارين",
 };
 
 const photoUrl = (file) => `${import.meta.env.BASE_URL}bisan/${file}`;
@@ -126,7 +126,7 @@ export default function Bisan() {
               </div>
               <div className="bg-sage-50 dark:bg-forest-800/40 rounded-xl p-3">
                 <dt className="text-forest-700/60 text-xs">التكرار</dt>
-                <dd className="font-bold text-forest-900">كل يوم، وأكثر اليوم</dd>
+                <dd className="font-bold text-forest-900">كل يوم واليوم اكثر</dd>
               </div>
             </dl>
 
@@ -168,7 +168,7 @@ export default function Bisan() {
               <h2 className="text-2xl font-extrabold text-forest-950">كل عام وأنتِ بخير يا {CONTENT.name}</h2>
             </div>
             <p className="text-lg leading-loose text-forest-900 mt-6 whitespace-pre-line">{CONTENT.letter}</p>
-            <p className="mt-6 text-left font-bold text-forest-700 flex items-center justify-end gap-1.5">
+            <p className="mt-6 text-left font-bold text-forest-700 flex items-center justify-end gap-1.5 whitespace-pre-line">
               {CONTENT.signature} <Heart className="w-4 h-4 fill-pink-400 text-pink-400" />
             </p>
             <button onClick={() => { setStep(-1); }} className="btn-secondary w-full mt-7 text-sm">
