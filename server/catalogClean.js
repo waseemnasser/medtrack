@@ -130,6 +130,79 @@ function buildArabicFor(rows) {
     return new Map([...votes].map(([k, m]) => [k, [...m].sort((a, b) => b[1] - a[1])[0][0]]));
 }
 
+// صفوف يراها المستخدم مكرّرة لأن الشكل كُتب بصيغتين للمنتج نفسه
+// (data/audit/_merge_log.csv). الحبابة «محلول» أو «بودرة» أو «حبابات» حين
+// يقول العيار «/AMP.»: قاعدة عامة. أما الشكل الفارغ فلا يُدمج إلا في هذه
+// الحالات المراجَعة، لأن صفاً بلا شكل قد يكون منتجاً آخر بالعيار نفسه
+// (DEXAMETHASONE AVENZOR: أقراص وشراب بعيار واحد في المصدر).
+const AMP_STRENGTH = /\/\s*AMP\.?$/i;
+const AMP_FORMS = new Set(["محلول", "بودرة", "حبابات"]);
+const EMPTY_FORM_MERGES = [
+    ["ASPIRIN IBN ROSHED", "162 MG/CTD TAB."],
+    ["TILACIP", "1000 MG/CTD TAB."],
+    ["TILACIP", "500 MG/CTD TAB."],
+    ["SOLFER", "0.2 G/1 ML."],
+    ["POWERGEL", "25 MG/G."],
+    ["MINI ZAFEN", "0.1 MG/DOSE."],
+    ["GLUCOMET", "500 MG/CTD TAB."],
+    ["GLYNUVIA PLUS", "1000MG+50MG/CTD TAB."],
+    ["FLUOROMED DROP", "2.52 MG/ML."],
+];
+const emptyFormMerge = new Set(EMPTY_FORM_MERGES.map(([b, s]) => `${b}|${s}`));
+
+/** أيّ صفوف المجموعة (الاسم والمادة والعيار نفسها) منتج واحد؟ يُرجع الشكل الذي يبقى، أو null */
+function nearDuplicateForm(group) {
+    if (group.length < 2) return null;
+    const { brand_name, strength } = group[0];
+    const amp = AMP_STRENGTH.test(strength || "");
+    const forms = group.map((r) => (r.form || "").trim());
+    const filled = [...new Set(forms.filter(Boolean))];
+    if (filled.length === 0) return null;
+    if (forms.includes("") && !emptyFormMerge.has(`${brand_name}|${strength}`)) return null;
+    if (filled.length === 1) return forms.includes("") ? filled[0] : null; // صفوف متطابقة: الدمج التام يكفيها
+    if (amp && filled.every((f) => AMP_FORMS.has(f))) return "حبابات";
+    return null;
+}
+
+/**
+ * يدمج الصفوف المكرّرة ويُرجع عدد المحذوف. أدوية المستخدمين تُحوَّل إلى الصف
+ * الباقي قبل الحذف، فلا يضيع دواء محفوظ.
+ */
+async function mergeDuplicates(client) {
+    let merged = 0;
+    const mergeInto = async (keep, drop) => {
+        await client.query("UPDATE medications SET catalog_id = $1 WHERE catalog_id = ANY($2::int[])", [keep, drop]);
+        await client.query("DELETE FROM medicines_catalog WHERE id = ANY($1::int[])", [drop]);
+        merged += drop.length;
+    };
+    // ١. صفوف متطابقة تماماً بعد التنظيف (العلبة والشريط للدواء نفسه): يبقى الأقدم
+    const dupes = (await client.query(
+        `SELECT min(id) AS keep, array_agg(id) AS ids FROM medicines_catalog
+         GROUP BY brand_name, coalesce(active_ingredient,''), coalesce(strength,''), coalesce(form,'')
+         HAVING count(*) > 1`
+    )).rows;
+    for (const d of dupes) await mergeInto(d.keep, d.ids.filter((id) => id !== d.keep));
+
+    // ٢. المنتج نفسه بصيغتَي شكل: يبقى صف بالشكل المختار (الأقدم منها)
+    const rows = (await client.query(
+        "SELECT id, brand_name, coalesce(active_ingredient,'') AS ing, strength, form FROM medicines_catalog ORDER BY id"
+    )).rows;
+    const groups = new Map();
+    for (const r of rows) {
+        const key = `${r.brand_name}|${r.ing}|${r.strength || ""}`;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(r);
+    }
+    for (const group of groups.values()) {
+        const form = nearDuplicateForm(group);
+        if (!form) continue;
+        const keep = (group.find((r) => r.form === form) || group[0]).id;
+        await client.query("UPDATE medicines_catalog SET form = $1 WHERE id = $2", [form, keep]);
+        await mergeInto(keep, group.map((r) => r.id).filter((id) => id !== keep));
+    }
+    return merged;
+}
+
 async function applyCatalogClean(pool) {
     const rows = (await pool.query("SELECT id, brand_name, name_ar, active_ingredient, strength, form FROM medicines_catalog")).rows;
     // جولتان: الأولى تصلح الكلمات المكسورة، فتصير أسماء المواد بالعربية معروفة
@@ -161,19 +234,7 @@ async function applyCatalogClean(pool) {
             `UPDATE medications SET strength = NULLIF(regexp_replace(strength, ${BROKEN}, ''), '') WHERE strength ~ ${BROKEN}`
         );
         renamed += blanked.rowCount;
-        // بعد التنظيف تتطابق بعض الصفوف تماماً (العلبة والشريط للدواء نفسه):
-        // نُبقي الأقدم ونحوّل إليه أدوية المستخدمين قبل حذف الباقي
-        const dupes = (await client.query(
-            `SELECT min(id) AS keep, array_agg(id) AS ids FROM medicines_catalog
-             GROUP BY brand_name, coalesce(active_ingredient,''), coalesce(strength,''), coalesce(form,'')
-             HAVING count(*) > 1`
-        )).rows;
-        for (const d of dupes) {
-            const drop = d.ids.filter((id) => id !== d.keep);
-            await client.query("UPDATE medications SET catalog_id = $1 WHERE catalog_id = ANY($2::int[])", [d.keep, drop]);
-            await client.query("DELETE FROM medicines_catalog WHERE id = ANY($1::int[])", [drop]);
-            merged += drop.length;
-        }
+        merged = await mergeDuplicates(client);
         await client.query("COMMIT");
     } catch (err) {
         await client.query("ROLLBACK");
@@ -185,4 +246,4 @@ async function applyCatalogClean(pool) {
     return { renamed, merged };
 }
 
-module.exports = { applyCatalogClean, cleanBrand, cleanIngredientText, buildArabicFor };
+module.exports = { applyCatalogClean, mergeDuplicates, nearDuplicateForm, cleanBrand, cleanIngredientText, buildArabicFor };

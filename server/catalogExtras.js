@@ -8,6 +8,8 @@
 // لإضافة دواء: سطر جديد في EXTRAS، ثم ارفع INGREDIENTS_VERSION في
 // ingredients.js ليُعاد ربط الكتالوغ بالمواد الفعّالة (أساس فحص الحساسية).
 
+const { mergeDuplicates } = require("./catalogClean");
+
 // [الاسم، المادة الفعّالة كما يكتبها الكتالوغ، العيار، الشكل، الاسم العربي]
 const EXTRAS = [
     // فيتامين د3 وحده (كوليكالسيفيرول): كان موجوداً فقط مع الكالسيوم
@@ -21,11 +23,55 @@ const EXTRAS = [
 
 // تصحيحات صفوف المصدر: { id: { عمود: [القيمة الخاطئة، الصحيحة] } }.
 // لا نكتب إلا إن كانت القيمة ما تزال الخاطئة، فلا نمحو تعديلاً لاحقاً.
+// القيمة الخاطئة "" تطابق الخانة الفارغة وNULL معاً.
 const FIXES = {
     487: { name_ar: ["فيتامين ك أزيا", "فيتامين سي أزيا"] },            // VITAMIN C ASIA — «ك» تعني فيتامين K
     488: { name_ar: ["فيتامين ك أولتراميديكا", "فيتامين سي أولتراميديكا"] },
     6068: { form: ["كريم", "قطرة"] },                                   // VALPROVITAL DROP 200 MG/ML
+
+    // ---- من تدقيق الكتالوغ (data/audit/_fix_log.csv) ----
+    // أعمدة مُزاحة في المصدر: كلمة الشكل («BILAYER»، «R.CTD») وقعت مكان المادة،
+    // والمادة التصقت باسم العلامة. فحص الحساسية كان يعرف موادها من ROW_FIXES
+    // في ingredients.js؛ هنا يصير المعروض للمستخدم صحيحاً أيضاً.
+    1: { active_ingredient: ["=20.000 I.U", "ERGOCALCIFEROL"] },        // NEW ERGOVIT VITAMIN D2: العيار كان في خانة المادة
+    782: { active_ingredient: ["BILAYER", "GUAIFENESIN"], form: ["", "أقراص مديدة التحرر"] },
+    783: { active_ingredient: ["BILAYER", "DEXTROMETHORPHAN HBR+GUAIFENESIN"], form: ["", "أقراص مديدة التحرر"] },
+    854: {
+        brand_name: ["IBUPROFEN+FAMOTIDINE ASIAPROFEN", "ASIAPROFEN"],
+        name_ar: ["إبوبروفين+فاموتيدين أزيابروفين", "أزيابروفين"],
+        active_ingredient: ["BITAB", "IBUPROFEN+FAMOTIDINE"],
+        form: ["", "أقراص ملبسة"],
+    },
+    2326: {
+        brand_name: ["BISACODYL BISACODYL OSHAR", "BISACODYL OSHAR"],
+        name_ar: ["بيزاكوديل بيزاكوديل أوشار", "بيزاكوديل أوشار"],
+        active_ingredient: ["ENTERIC", "BISACODYL"],
+        form: ["", "أقراص ملبسة معوية"],
+    },
+    // GLIFOLONG: سبعة صفوف باسمين؛ بعد التوحيد يتطابق 5529 و5530 مع 5527 و5528 فيُدمجان
+    ...rows([5524, 5525, 5526, 5527, 5528], () => glifolong("GLIFOLONG DAPAGLIFLOZIN +METFORMIN", "غليفولونغ داباغليفلوزين +ميتفورمين")),
+    ...rows([5529, 5530], () => glifolong("METFORMIN+DAPAGLIFLOZIN GLIFOLONG", "ميتفورمين+داباغليفلوزين غليفولونغ")),
+    5531: {
+        brand_name: ["ALMADOXINE DOXYLAMINE SUCCINATE+VIT.B6", "ALMADOXINE"],
+        name_ar: ["ألمادوكسين دوكسيلامين سوكينات+فيت.ب6", "ألمادوكسين"],
+        active_ingredient: ["", "DOXYLAMINE SUCCINATE+VITAMIN B6"],
+        form: ["", "أقراص مديدة التحرر"],
+    },
+    // الشكل كان في بادئة المادة («G.CAP.»، «R.TAB.»، «DROP») فضاع حين حُذفت البادئة
+    2243: { form: ["", "قطرة"] },
+    ...rows([2744, 2745, 2746, 2747, 2748, 2749, 2750, 2751, 2753, 2754, 2755, 2756], () => ({ form: ["", "محافظ هلامية"] })),
+    ...rows([5532, 5533, 5535, 5536, 5538, 5539, 5542, 5543, 5544, 5546, 5547, 5548], () => ({ form: ["", "أقراص مديدة التحرر"] })),
 };
+
+function rows(ids, make) { return Object.fromEntries(ids.map((id) => [id, make()])); }
+function glifolong(brand, nameAr) {
+    return {
+        brand_name: [brand, "GLIFOLONG"],
+        name_ar: [nameAr, "غليفولونغ"],
+        active_ingredient: ["", "METFORMIN+DAPAGLIFLOZIN"],
+        form: ["", "أقراص مديدة التحرر"],
+    };
+}
 
 async function applyCatalogExtras(pool) {
     const client = await pool.connect();
@@ -50,11 +96,14 @@ async function applyCatalogExtras(pool) {
             for (const [col, [wrong, right]] of Object.entries(cols)) {
                 // col من القائمة أعلاه فقط، لا من المستخدم
                 await client.query(
-                    `UPDATE medicines_catalog SET ${col} = $1 WHERE id = $2 AND ${col} = $3`,
+                    `UPDATE medicines_catalog SET ${col} = $1 WHERE id = $2 AND coalesce(${col}, '') = $3`,
                     [right, Number(id), wrong]
                 );
             }
         }
+        // التصحيحات قد تجعل صفين متطابقين (GLIFOLONG أعلاه)
+        const merged = await mergeDuplicates(client);
+        if (merged) console.log(`[catalog] دُمج ${merged} صفاً بعد التصحيحات`);
         await client.query("COMMIT");
     } catch (err) {
         await client.query("ROLLBACK");

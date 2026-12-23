@@ -7,7 +7,7 @@ const { test, after, describe } = require("node:test");
 const assert = require("node:assert/strict");
 const pool = require("../db");
 const migrate = require("../migrate");
-const { cleanBrand, cleanIngredientText } = require("../catalogClean");
+const { cleanBrand, cleanIngredientText, nearDuplicateForm } = require("../catalogClean");
 const { searchCatalog } = require("../catalogSearch");
 
 describe("catalog name cleaning (no database)", () => {
@@ -64,6 +64,27 @@ describe("catalog name cleaning (no database)", () => {
         assert.equal(cleanIngredientText("G.CAP CALCIUM SALTS+VITAMIN D3"), "CALCIUM SALTS+VITAMIN D3");
         assert.equal(cleanIngredientText("I.M.INJ. PHYTOMENADIONE VIT.K1"), "PHYTOMENADIONE VITAMIN K1");
         assert.equal(cleanIngredientText("PARACETAMOL"), "PARACETAMOL");
+    });
+});
+
+describe("near-duplicate catalog rows (no database)", () => {
+    const g = (brand_name, strength, ...forms) => forms.map((form, i) => ({ id: i + 1, brand_name, strength, form }));
+
+    test("an ampoule written as solution and as ampoule is one product", () => {
+        assert.equal(nearDuplicateForm(g("FRUMIX", "20 MG/AMP.", "محلول", "حبابات")), "حبابات");
+        assert.equal(nearDuplicateForm(g("LARFINE", "10 MG/AMP.", "بودرة", "حبابات")), "حبابات");
+    });
+    test("solution and ampoule are different products when the strength is not per ampoule", () => {
+        assert.equal(nearDuplicateForm(g("X", "2.5 MG/ML.", "محلول", "حبابات")), null);
+    });
+    test("an empty form merges only in the reviewed cases", () => {
+        assert.equal(nearDuplicateForm(g("TILACIP", "500 MG/CTD TAB.", "", "أقراص ملبسة")), "أقراص ملبسة");
+        // tablets and a per-5-mL row with no form in the source: maybe a syrup, so kept apart
+        assert.equal(nearDuplicateForm(g("DEXAMETHASONE AVENZOR", "0.5 MG/5 ML.", "أقراص", "")), null);
+    });
+    test("different real forms stay apart", () => {
+        assert.equal(nearDuplicateForm(g("X", "500 MG/TAB.", "أقراص", "محافظ")), null);
+        assert.equal(nearDuplicateForm(g("X", "500 MG/TAB.", "أقراص")), null);
     });
 });
 
