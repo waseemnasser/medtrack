@@ -441,7 +441,8 @@ export default function MedicationForm() {
                         </Field>
                         <Field label="الشكل" htmlFor="form">
                             <select id="form" name="form" value={form.form} onChange={change} className="input-field">
-                                {FORMS.map((f) => <option key={f} value={f}>{f}</option>)}
+                                {/* شكل من الكتالوغ خارج القائمة («حبابات») يظهر كما هو بدل أن يبدو «أقراص» */}
+                                {(form.form && !FORMS.includes(form.form) ? [form.form, ...FORMS] : FORMS).map((f) => <option key={f} value={f}>{f}</option>)}
                             </select>
                         </Field>
                         <Field label="تعليمات الاستخدام" htmlFor="instructions">
