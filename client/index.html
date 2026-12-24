@@ -10,7 +10,15 @@
     <meta name="theme-color" content="#0B1F1E" media="(prefers-color-scheme: dark)">
     <!-- يطبّق المظهر والوضع المريح المحفوظين قبل رسم الصفحة،
          حتى لا تومض بيضاء في الوضع الداكن ولا تقفز الأحجام -->
+    <!-- GitHub Pages لا يسمح بترويسات، فما يمكن منها هنا: لا يُرسل عنوان الصفحة
+         (وفيه رابط الاستعادة أحياناً) إلى أي موقع آخر -->
+    <meta name="referrer" content="no-referrer" />
     <script>
+        // لا تُعرض الصفحة داخل إطار موقع آخر (clickjacking): تخرج منه، أو تبقى فارغة
+        if (window.top !== window.self) {
+            document.documentElement.style.display = "none";
+            try { window.top.location = window.location.href; } catch (e) { }
+        }
         try {
             var t = localStorage.getItem("theme");
             if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
