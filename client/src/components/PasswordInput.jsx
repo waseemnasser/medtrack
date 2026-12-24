@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
+import { MAX_PASSWORD } from "../utils/password";
 
 /**
  * حقل كلمة مرور مع زر «إظهار».
@@ -11,7 +12,7 @@ export default function PasswordInput({ id, className = "input-field", ...props 
 
     return (
         <div className="relative">
-            <input id={id} type={show ? "text" : "password"} className={`${className} !pl-12`} {...props} />
+            <input id={id} type={show ? "text" : "password"} className={`${className} !pl-12`} maxLength={MAX_PASSWORD} {...props} />
             <button
                 type="button"
                 className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-lg text-forest-700/60 hover:text-forest-700 hover:bg-sage-50"
