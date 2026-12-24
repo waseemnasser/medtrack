@@ -43,24 +43,44 @@ function config() {
     url.searchParams.delete("sslmode");
     return {
         connectionString: url.toString(),
-        ssl: local ? false : { rejectUnauthorized: false },
+        ssl: local ? false : tls(),
     };
 }
 
-const pool = new Pool(config());
+// الاتصال بالقاعدة المستضافة مشفّر دائماً. ومع شهادة Supabase في DATABASE_CA
+// (Database Settings ← SSL Configuration ← Download certificate، نص الملف كاملاً)
+// يتحقق أيضاً أن الطرف الآخر هو Supabase فعلاً لا وسيط ينتحل صفته
+function tls() {
+    // على Render تُلصق الشهادة سطراً واحداً أحياناً: «\n» المكتوبة تعود سطراً جديداً
+    const ca = process.env.DATABASE_CA?.replace(/\\n/g, "\n").trim();
+    return ca ? { ca, rejectUnauthorized: true } : { rejectUnauthorized: false };
+}
+
+const pool = new Pool({
+    ...config(),
+    max: 10,                          // وسيط Supabase يحدّ عدد الاتصالات
+    connectionTimeoutMillis: 10000,   // القاعدة لا تردّ: خطأ بعد ١٠ ثوانٍ بدل انتظار بلا نهاية
+    idleTimeoutMillis: 30000,
+});
 
 // خوادم الاستضافة تعمل بتوقيت غرينتش، والجرعات والمواعيد محفوظة بالتوقيت المحلي.
 // TZ (مثلاً Asia/Damascus) يضبط ساعة Node وساعة قاعدة البيانات معاً،
 // وإلا وصلت التذكيرات متأخرة أو مبكرة بفارق التوقيت.
 // ومسار الجداول public صراحةً: وسيط Supabase يعيد استعمال الاتصالات،
 // فإعداد تركه برنامج آخر على الاتصال قد يخفي جداولنا
-if (process.env.DATABASE_URL || process.env.TZ) {
-    pool.on("connect", (client) => {
-        client.query("SELECT set_config('search_path', 'public', false)").catch(() => { });
-        if (process.env.TZ) {
-            client.query("SELECT set_config('TimeZone', $1, false)", [process.env.TZ]).catch(() => { });
-        }
-    });
-}
+pool.on("connect", (client) => {
+    // استعلام واحد لكل الإعدادات:
+    //  - لا استعلام يحجز القاعدة أكثر من ٣٠ ثانية، ولا معاملة متروكة تقفل صفوفاً
+    //  - مسار الجداول public صراحةً (وسيط Supabase يعيد استعمال الاتصالات)
+    //  - TZ إن وُجد، فتتفق ساعة القاعدة مع ساعة Node
+    const tz = process.env.TZ || null;
+    client.query(
+        `SELECT set_config('statement_timeout', '30s', false),
+                set_config('idle_in_transaction_session_timeout', '60s', false),
+                set_config('search_path', 'public', false)` +
+        (tz ? ", set_config('TimeZone', $1, false)" : ""),
+        tz ? [tz] : []
+    ).catch(() => { });
+});
 
 module.exports = pool;
