@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DupfvTuB0xraxSESqwX6wYYKuybzJtd+1364T4nGth8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://nabd-api-ss24.onrender.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wKsIqhYdK9ng5VgNwvIJpG5GvEnO29Dynse36r0AqO0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://nabd-api-ss24.onrender.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     <link rel="icon" type="image/svg+xml" href="/medtrack/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>نبض — متابعة أدوية العائلة</title>
@@ -11,7 +11,15 @@
     <meta name="theme-color" content="#0B1F1E" media="(prefers-color-scheme: dark)">
     <!-- يطبّق المظهر والوضع المريح المحفوظين قبل رسم الصفحة،
          حتى لا تومض بيضاء في الوضع الداكن ولا تقفز الأحجام -->
+    <!-- GitHub Pages لا يسمح بترويسات، فما يمكن منها هنا: لا يُرسل عنوان الصفحة
+         (وفيه رابط الاستعادة أحياناً) إلى أي موقع آخر -->
+    <meta name="referrer" content="no-referrer" />
     <script>
+        // لا تُعرض الصفحة داخل إطار موقع آخر (clickjacking): تخرج منه، أو تبقى فارغة
+        if (window.top !== window.self) {
+            document.documentElement.style.display = "none";
+            try { window.top.location = window.location.href; } catch (e) { }
+        }
         try {
             var t = localStorage.getItem("theme");
             if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
@@ -28,7 +36,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="نبض" />
-  <script type="module" crossorigin src="/medtrack/assets/index-DrIyaLNx.js"></script>
+  <script type="module" crossorigin src="/medtrack/assets/index-Mo6HzTet.js"></script>
   <link rel="stylesheet" crossorigin href="/medtrack/assets/index-YDvxXGS5.css">
 </head>
 
