@@ -2,6 +2,7 @@ const express = require("express");
 const pool = require("./db");
 const { applySecurity } = require("./security");
 require("dotenv").config();
+require("./env").assertEnv();
 
 const app = express();
 
