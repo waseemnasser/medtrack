@@ -56,7 +56,7 @@ const one = async (sql, params) => (await pool.query(sql, params)).rows[0];
         (SELECT count(*) FROM share_links WHERE expires_at < now())::int AS share_links,
         (SELECT count(*) FROM password_resets WHERE expires_at < now())::int AS password_resets,
         (SELECT count(*) FROM email_codes WHERE expires_at < now())::int AS email_codes,
-        (SELECT count(*) FROM notifications WHERE created_at < now() - interval '90 days')::int AS notifications`);
+        (SELECT count(*) FROM notifications WHERE created_at < now() - interval '60 days')::int AS notifications`);
     const staleList = Object.entries(stale).filter(([, n]) => n > 0);
     check(staleList.length === 0, "لا بيانات منتهية متروكة", staleList.map(([k, n]) => `${k} ${n}`).join("، "));
 
