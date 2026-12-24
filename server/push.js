@@ -4,6 +4,7 @@ const pool = require("./db");
 const { findRefills } = require("./supply");
 const { courses } = require("./course");
 const { signDoseAction } = require("./doseConfirm");
+const { purgeExpired } = require("./cleanup");
 
 webpush.setVapidDetails(
     process.env.VAPID_SUBJECT || "mailto:admin@example.com",
@@ -137,6 +138,9 @@ function startScheduler() {
 
     // ومعها: كورسات في خطر التوقف (فاتت آخر جرعتين) أو في يومها الأخير
     cron.schedule("0 10 * * *", sendCourseReminders);
+
+    // كل ليلة ٣:٠٠: حذف ما انتهى (cleanup.js)
+    cron.schedule("0 3 * * *", () => purgeExpired(pool).catch((err) => console.error("[cleanup]", err.message)));
 
     console.log("[push] المجدول يعمل — الجرعات والمواعيد كل دقيقة، والأدوية التي تنفد والكورسات يومياً ١٠:٠٠");
 }

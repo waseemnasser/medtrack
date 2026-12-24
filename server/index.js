@@ -50,6 +50,7 @@ module.exports = app;   // الاختبارات تشغّل التطبيق بنف
 
 // تحديثات قاعدة البيانات أولاً، ثم المجدول والخادم — عند التشغيل المباشر فقط
 if (require.main === module) require("./migrate")()
+    .then(() => require("./cleanup").purgeExpired(pool))
     .then(() => {
         require("./push").startScheduler();
         // الاستضافة تحدد المنفذ بنفسها (PORT)، ومحلياً ٥٠٠٠
