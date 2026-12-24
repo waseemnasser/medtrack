@@ -350,6 +350,7 @@ export default function MedicationForm() {
                             <input
                                 id="med-name"
                                 name="name"
+                                maxLength={120}
                                 value={form.name}
                                 onChange={onNameChange}
                                 placeholder="مثال: باراسيتامول"
@@ -437,7 +438,7 @@ export default function MedicationForm() {
                         <Field label="العيار" htmlFor="strength" required={!fromCatalog}
                             hint={fromCatalog ? undefined : <>رقم ثم وحدة: <bdi dir="ltr">500 mg</bdi> أو 5 ملغ أو <bdi dir="ltr">250 mg/5 ml</bdi></>}>
                             {/* dir=auto: «100 mg» يُعرض كما كُتب، و«5 ملغ» من اليمين */}
-                            <input id="strength" name="strength" dir="auto" value={form.strength} onChange={change} placeholder="500 mg" className="input-field" />
+                            <input id="strength" name="strength" maxLength={60} dir="auto" value={form.strength} onChange={change} placeholder="500 mg" className="input-field" />
                         </Field>
                         <Field label="الشكل" htmlFor="form">
                             <select id="form" name="form" value={form.form} onChange={change} className="input-field">
@@ -446,7 +447,7 @@ export default function MedicationForm() {
                             </select>
                         </Field>
                         <Field label="تعليمات الاستخدام" htmlFor="instructions">
-                            <input id="instructions" name="instructions" value={form.instructions} onChange={change} placeholder="مثال: بعد الفطور" className="input-field" />
+                            <input id="instructions" name="instructions" maxLength={500} value={form.instructions} onChange={change} placeholder="مثال: بعد الفطور" className="input-field" />
                         </Field>
                         <Field label="تاريخ البدء" htmlFor="start_date">
                             <input id="start_date" type="date" name="start_date" value={form.start_date} onChange={change}

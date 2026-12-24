@@ -63,6 +63,7 @@ export default function Register() {
             <input
               id="name"
               autoComplete="name"
+              maxLength={120}
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
@@ -77,6 +78,7 @@ export default function Register() {
             <input
               id="email"
               type="email"
+              maxLength={254}
               dir="ltr"
               autoComplete="email"
               placeholder="name@example.com"

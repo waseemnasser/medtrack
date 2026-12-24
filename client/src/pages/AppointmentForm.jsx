@@ -125,7 +125,7 @@ export default function AppointmentForm() {
                     </Field>
 
                     <Field label="عنوان الموعد" htmlFor="title" required>
-                        <input id="title" name="title" value={form.title} onChange={change}
+                        <input id="title" name="title" value={form.title} onChange={change} maxLength={150}
                             placeholder="مثال: مراجعة طبيب القلب" className="input-field" />
                     </Field>
                 </div>
@@ -140,15 +140,15 @@ export default function AppointmentForm() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Field label="اسم الطبيب" htmlFor="doctor_name">
-                        <input id="doctor_name" name="doctor_name" value={form.doctor_name} onChange={change} className="input-field" />
+                        <input id="doctor_name" name="doctor_name" maxLength={100} value={form.doctor_name} onChange={change} className="input-field" />
                     </Field>
                     <Field label="المكان" htmlFor="location">
-                        <input id="location" name="location" value={form.location} onChange={change} className="input-field" />
+                        <input id="location" name="location" maxLength={200} value={form.location} onChange={change} className="input-field" />
                     </Field>
                 </div>
 
                 <Field label="ملاحظات" htmlFor="notes">
-                    <textarea id="notes" name="notes" value={form.notes} onChange={change} rows={3}
+                    <textarea id="notes" name="notes" maxLength={1000} value={form.notes} onChange={change} rows={3}
                         placeholder="مثال: أخذ آخر تحليل معي" className="input-field" />
                 </Field>
 

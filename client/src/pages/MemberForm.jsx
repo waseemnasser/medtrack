@@ -141,7 +141,7 @@ export default function MemberForm() {
             <form className="card p-6 space-y-5" onSubmit={submit} noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Field label="الاسم" htmlFor="name" required>
-                        <input id="name" name="name" value={form.name} onChange={change}
+                        <input id="name" name="name" value={form.name} onChange={change} maxLength={120}
                             placeholder="مثال: أحمد، سارة، أنا" className="input-field" />
                     </Field>
 
@@ -152,7 +152,7 @@ export default function MemberForm() {
                 </div>
 
                 <Field label="الأمراض المزمنة" htmlFor="chronic_conditions">
-                    <input id="chronic_conditions" name="chronic_conditions" value={form.chronic_conditions}
+                    <input id="chronic_conditions" name="chronic_conditions" value={form.chronic_conditions} maxLength={500}
                         onChange={change} placeholder="مثال: ضغط، سكري" className="input-field" />
                 </Field>
 
