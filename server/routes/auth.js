@@ -258,6 +258,51 @@ router.post("/reset-password", async (req, res) => {
     }
 });
 
+// «الخروج من كل الأجهزة»: كل توكن صدر لهذا الحساب يسقط فوراً (يحمل إصدار
+// الجلسة pv، middleware/auth.js)، حتى توكن نُسخ من جهاز ما. ولا تبقى أجهزة
+// مربوطة بالتذكيرات: إشعاراتها فيها أسماء أدوية
+router.post("/logout-all", auth, async (req, res) => {
+    try {
+        await pool.query("UPDATE users SET password_version = password_version + 1 WHERE id = $1", [req.userId]);
+        await pool.query("DELETE FROM push_subscriptions WHERE user_id = $1", [req.userId]);
+        res.json({ ok: true });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// حذف الحساب نهائياً، بكلمة المرور: الجلسة وحدها (جهاز مفتوح، توكن مسروق) لا تكفي.
+// القاعدة تحذف معه كل ما يخصّه (ON DELETE CASCADE): الأفراد، الأدوية، الجرعات،
+// المواعيد، الحساسية، جهات الطوارئ، روابط المشاركة، الأجهزة، الإشعارات
+router.delete("/account", auth, async (req, res) => {
+    const password = req.body.password;
+    if (!password) return res.status(400).json({ error: "اكتب كلمة المرور لتأكيد الحذف" });
+    try {
+        const r = await pool.query("SELECT name, email, password_hash FROM users WHERE id = $1", [req.userId]);
+        const user = r.rows[0];
+        if (!user) return res.status(404).json({ error: "الحساب غير موجود" });
+        if (!(await bcrypt.compare(String(password), user.password_hash)))
+            return res.status(400).json({ error: "كلمة المرور غير صحيحة" });
+
+        await pool.query("DELETE FROM users WHERE id = $1", [req.userId]);
+        res.json({ ok: true });
+
+        // تنبيه لصاحب البريد: إن لم يكن هو من حذف، يعرف فوراً
+        sendMail({
+            to: user.email,
+            subject: "حُذف حسابك في نبض",
+            text: `مرحباً ${user.name}،\n\nحُذف حسابك في نبض وكل بياناته نهائياً بناءً على طلبك.\n\nإن لم تكن أنت من طلب ذلك، أنشئ حساباً جديداً وغيّر كلمة مرور بريدك.`,
+            html: `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.8;color:#0b3b37">
+<p>مرحباً ${escapeHtml(user.name)}،</p>
+<p>حُذف حسابك في نبض وكل بياناته نهائياً بناءً على طلبك.</p>
+<p style="font-size:13px;color:#557">إن لم تكن أنت من طلب ذلك، أنشئ حساباً جديداً وغيّر كلمة مرور بريدك.</p>
+</div>`,
+        }).catch((err) => console.error("[auth] delete-account mail:", err.message));
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }

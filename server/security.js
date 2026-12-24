@@ -162,7 +162,7 @@ function applySecurity(app) {
     app.use(["/api/auth/register", "/api/auth/resend-code", "/api/auth/forgot-password"],
         limits.mailByIp, limits.mailByEmail);
     app.use(["/api/auth/verify-email", "/api/auth/reset-password"], limits.code);
-    app.use("/api/auth/change-password", limits.changePassword);
+    app.use(["/api/auth/change-password", "/api/auth/account"], limits.changePassword);
     app.post("/api/share/:memberId", limits.shareCreate);
     app.use("/api/push/test", limits.pushTest);
 }
