@@ -24,6 +24,7 @@ function checkEnv(env = process.env) {
 
     if (isDeployed(env)) {
         if (!env.DATABASE_URL) errors.push("DATABASE_URL مطلوب على الخادم المنشور");
+        if (!env.DATABASE_CA) warnings.push("DATABASE_CA فارغ: الاتصال بالقاعدة مشفّر لكن شهادتها لا يُتحقق منها (server/.env.example)");
         if (!env.TRUST_PROXY && !env.RENDER) warnings.push("TRUST_PROXY فارغ: حدّ المحاولات يرى كل المستخدمين عنواناً واحداً (عنوان الوكيل)");
         if (!env.CLIENT_ORIGINS) warnings.push("CLIENT_ORIGINS فارغ: الواجهة المنشورة لن تستطيع الاتصال بالخادم");
         if (!env.MAIL_RELAY_URL && !env.BREVO_API_KEY) warnings.push("لا MAIL_RELAY_URL ولا BREVO_API_KEY: لن تُرسل رسائل البريد");
