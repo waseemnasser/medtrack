@@ -10,6 +10,7 @@ const { todayStr } = require("../supply");
 const auth = require("../middleware/auth");
 
 const router = express.Router();
+const sha256 = (s) => crypto.createHash("sha256").update(String(s)).digest("hex");
 
 /* ========== 1) إنشاء رابط مشاركة — يتطلب تسجيل دخول ========== */
 router.post("/:memberId", auth, async (req, res) => {
@@ -27,13 +28,14 @@ router.post("/:memberId", auth, async (req, res) => {
             return res.status(404).json({ error: "هذا الفرد غير موجود" });
         }
 
+        // الرابط يحمل الرمز، والقاعدة تحفظ بصمته فقط (SHA-256)
         const token = crypto.randomBytes(16).toString("hex");
 
         const result = await pool.query(
             `INSERT INTO share_links (member_id, user_id, token, expires_at)
        VALUES ($1, $2, $3, NOW() + ($4 || ' hours')::interval)
-       RETURNING token, expires_at`,
-            [memberId, req.userId, token, String(hours)]
+       RETURNING expires_at`,
+            [memberId, req.userId, sha256(token), String(hours)]
         );
 
         const base = process.env.PUBLIC_URL || "http://localhost:5173";
@@ -56,7 +58,7 @@ router.get("/:token", shareLimiter, async (req, res) => {
     try {
         const link = await pool.query(
             "SELECT * FROM share_links WHERE token = $1",
-            [req.params.token]
+            [sha256(req.params.token)]
         );
         if (link.rows.length === 0) {
             return res.status(404).json({ error: "رابط غير صحيح" });
