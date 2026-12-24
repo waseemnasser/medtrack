@@ -23,12 +23,13 @@ function signSession(user, loginAt = Math.floor(Date.now() / 1000)) {
 }
 
 async function auth(req, res, next) {
-    const header = req.headers.authorization;
-    if (!header) return res.status(401).json({ error: "غير مصرح" });
+    const [scheme, token] = String(req.headers.authorization || "").split(" ");
+    if (scheme !== "Bearer" || !token) return res.status(401).json({ error: "غير مصرح" });
 
     let decoded;
     try {
-        decoded = jwt.verify(header.split(" ")[1], process.env.JWT_SECRET);
+        // الخوارزمية مثبّتة: لا يُقبل توكن يحدد خوارزميته بنفسه
+        decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ["HS256"] });
     } catch {
         return res.status(401).json({ error: "الجلسة منتهية، سجل دخول من جديد" });
     }

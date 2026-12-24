@@ -20,7 +20,7 @@ function signDoseAction({ userId, medicationId, scheduledAt }) {
 
 // يرمي خطأً إن كان التوكن مزوّراً أو منتهياً أو لغرض آخر
 function verifyDoseAction(token) {
-    const p = jwt.verify(String(token || ""), actionKey());
+    const p = jwt.verify(String(token || ""), actionKey(), { algorithms: ["HS256"] });
     if (p.purpose !== PURPOSE) throw new Error("wrong purpose");
     return { userId: p.uid, medicationId: p.mid, scheduledAt: p.at };
 }
