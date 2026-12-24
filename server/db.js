@@ -51,9 +51,20 @@ function config() {
 // (Database Settings ← SSL Configuration ← Download certificate، نص الملف كاملاً)
 // يتحقق أيضاً أن الطرف الآخر هو Supabase فعلاً لا وسيط ينتحل صفته
 function tls() {
-    // على Render تُلصق الشهادة سطراً واحداً أحياناً: «\n» المكتوبة تعود سطراً جديداً
-    const ca = process.env.DATABASE_CA?.replace(/\\n/g, "\n").trim();
+    const ca = normalizePem(process.env.DATABASE_CA);
     return ca ? { ca, rejectUnauthorized: true } : { rejectUnauthorized: false };
+}
+
+// الشهادة كما لُصقت في Render: بأسطرها، أو سطراً واحداً بمسافات أو بـ «\n» مكتوبة.
+// نعيد بناءها بالشكل الذي تقبله Node: رأس، ثم النص كل ٦٤ حرفاً في سطر، ثم ذيل
+function normalizePem(raw) {
+    const text = String(raw || "").replace(/\\n/g, "\n");
+    const blocks = [...text.matchAll(/-----BEGIN CERTIFICATE-----([\s\S]*?)-----END CERTIFICATE-----/g)];
+    if (!blocks.length) return text.trim() || null;
+    return blocks.map(([, body]) => {
+        const b64 = body.replace(/\s+/g, "");
+        return `-----BEGIN CERTIFICATE-----\n${b64.match(/.{1,64}/g).join("\n")}\n-----END CERTIFICATE-----`;
+    }).join("\n") + "\n";
 }
 
 const pool = new Pool({
@@ -84,3 +95,4 @@ pool.on("connect", (client) => {
 });
 
 module.exports = pool;
+module.exports.normalizePem = normalizePem;
