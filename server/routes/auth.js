@@ -16,6 +16,8 @@ const tooShort = (p) => typeof p !== "string" || p.length < MIN_PASSWORD;
 const SHORT_MSG = "كلمة المرور لازم تكون 8 أحرف على الأقل";
 // رمز الاستعادة لا يُحفظ كما هو: من يقرأ القاعدة لا يستطيع استعماله
 const sha256 = (s) => crypto.createHash("sha256").update(String(s)).digest("hex");
+// بريد غير مسجّل يُقارَن بهذا الهاش أيضاً، فلا يكشف زمن الرد أي البُرُد لها حسابات
+const DUMMY_HASH = bcrypt.hashSync("nabd-no-such-user", 10);
 
 router.post("/register", async (req, res) => {
     const { name, password } = req.body;
@@ -106,12 +108,9 @@ router.post("/login", async (req, res) => {
             "SELECT * FROM users WHERE LOWER(email) = LOWER($1) ORDER BY id LIMIT 1",
             [String(email || "").trim()]
         );
-        if (!result.rows.length)
-            return res.status(400).json({ error: "البريد أو كلمة المرور غير صحيحة" });
-
         const user = result.rows[0];
-        const match = await bcrypt.compare(password, user.password_hash);
-        if (!match)
+        const match = await bcrypt.compare(String(password || ""), user ? user.password_hash : DUMMY_HASH);
+        if (!user || !match)
             return res.status(400).json({ error: "البريد أو كلمة المرور غير صحيحة" });
 
         // كلمة المرور صحيحة لكن البريد لم يُؤكَّد: رمز جديد (إن مضت دقيقة) وصفحة التأكيد
