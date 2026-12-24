@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { flushSync } from "react-dom";
 import { Link } from "react-router-dom";
-import { Monitor, Sun, Moon, Accessibility, Bell, ShieldCheck, Info, LogOut, Palette, ChevronLeft, KeyRound } from "lucide-react";
+import { Monitor, Sun, Moon, Accessibility, Bell, ShieldCheck, Info, LogOut, Palette, ChevronLeft, KeyRound, MonitorSmartphone, Trash2 } from "lucide-react";
 import PushToggle from "../components/PushToggle";
 import ChangePassword from "../components/ChangePassword";
+import LogoutEverywhere from "../components/LogoutEverywhere";
+import DeleteAccount from "../components/DeleteAccount";
 import Logo from "../components/Logo";
 import { getTheme, setTheme } from "../utils/theme";
 import { getEasyMode, setEasyMode } from "../utils/easyMode";
@@ -56,7 +58,7 @@ export default function Account() {
         <div className="max-w-3xl space-y-6">
             <div>
                 <h1 className="text-2xl lg:text-3xl font-extrabold text-forest-950">الحساب</h1>
-                <p className="text-forest-700/60 mt-1">العرض والإشعارات وكلمة المرور والخصوصية</p>
+                <p className="text-forest-700/60 mt-1">العرض والإشعارات وكلمة المرور والأجهزة والخصوصية</p>
             </div>
 
             <Section icon={Palette} color="text-forest-600" title="العرض">
@@ -105,6 +107,10 @@ export default function Account() {
                 <ChangePassword />
             </Section>
 
+            <Section icon={MonitorSmartphone} color="text-forest-600" title="الأجهزة">
+                <LogoutEverywhere />
+            </Section>
+
             <Section icon={ShieldCheck} color="text-teal-500" title="الخصوصية">
                 <div className="space-y-2 text-forest-800">
                     <p>
@@ -112,6 +118,7 @@ export default function Account() {
                         من بطاقة الطوارئ، وينتهي تلقائياً.
                     </p>
                     <p>الأدوية المعلّمة «خاصة» لا تظهر في روابط المشاركة أبداً.</p>
+                    <p>تستطيع حذف حسابك وكل بياناته متى شئت، من «حذف الحساب» أسفل هذه الصفحة.</p>
                 </div>
             </Section>
 
@@ -130,6 +137,10 @@ export default function Account() {
                         </Link>
                     </div>
                 </div>
+            </Section>
+
+            <Section icon={Trash2} color="text-red-500" title="حذف الحساب">
+                <DeleteAccount />
             </Section>
 
             <button onClick={logout}

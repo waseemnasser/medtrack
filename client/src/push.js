@@ -99,6 +99,15 @@ export async function disablePushForThisDevice() {
     }
 }
 
+// بعد «الخروج من كل الأجهزة» أو حذف الحساب: الخادم فكّ ربط كل الأجهزة بنفسه،
+// والتوكن لم يعد صالحاً، فنلغي اشتراك هذا المتصفح محلياً فقط بلا طلب إلى الخادم
+export async function forgetPushOnThisDevice() {
+    if (!pushSupported()) return;
+    const reg = await navigator.serviceWorker.getRegistration();
+    const sub = await reg?.pushManager.getSubscription();
+    await sub?.unsubscribe();
+}
+
 export async function sendTestPush() {
     // الخادم ينتظر خدمة الإشعارات حتى ٢٠ ثانية — نعطيه هامشاً فوقها
     const { data } = await api.post("/push/test", null, { timeout: 30000 });

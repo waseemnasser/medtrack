@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { disablePushForThisDevice } from "../push";
+import { disablePushForThisDevice, forgetPushOnThisDevice } from "../push";
 import { useFeedback } from "../feedback/context";
 import { clearSetup } from "./setup";
 
@@ -16,6 +16,19 @@ export async function logout(navigate) {
     localStorage.removeItem("token");
     clearSetup();
     navigate("/login", { replace: true });
+}
+
+// بعد أن أنهى الخادم كل الجلسات (الخروج من كل الأجهزة، حذف الحساب):
+// التوكن ميت، فننظّف هذا الجهاز دون أي طلب آخر ونعود إلى الدخول برسالة
+export async function endSessionLocally(navigate, notice) {
+    localStorage.removeItem("token");
+    clearSetup();
+    try {
+        await forgetPushOnThisDevice();
+    } catch {
+        // متصفح بلا إشعارات أو رفض الإلغاء: لا شيء يمنع الخروج
+    }
+    navigate("/login", { replace: true, state: { notice } });
 }
 
 // زر الخروج يسأل أولاً: الخروج بالخطأ يوقف التذكيرات على هذا الجهاز
