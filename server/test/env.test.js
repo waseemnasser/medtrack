@@ -20,5 +20,5 @@ test("missing VAPID keys is an error", () => {
 test("deployed server needs DATABASE_URL and warns on missing origins and mail", () => {
     const r = checkEnv({ ...base, PUBLIC_URL: "https://nabd.example" });
     assert.strictEqual(r.errors.length, 1);
-    assert.strictEqual(r.warnings.length, 2);
+    assert.strictEqual(r.warnings.length, 3);
 });

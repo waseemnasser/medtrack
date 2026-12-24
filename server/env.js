@@ -21,6 +21,7 @@ function checkEnv(env = process.env) {
     const deployed = env.PUBLIC_URL && !/localhost|127\.0\.0\.1/.test(env.PUBLIC_URL);
     if (deployed) {
         if (!env.DATABASE_URL) errors.push("DATABASE_URL مطلوب على الخادم المنشور");
+        if (!env.TRUST_PROXY) warnings.push("TRUST_PROXY فارغ: حدّ المحاولات يرى كل المستخدمين عنواناً واحداً (عنوان الوكيل)");
         if (!env.CLIENT_ORIGINS) warnings.push("CLIENT_ORIGINS فارغ: الواجهة المنشورة لن تستطيع الاتصال بالخادم");
         if (!env.MAIL_RELAY_URL && !env.BREVO_API_KEY) warnings.push("لا MAIL_RELAY_URL ولا BREVO_API_KEY: لن تُرسل رسائل البريد");
         if (env.MAIL_RELAY_URL && !env.MAIL_RELAY_SECRET) errors.push("MAIL_RELAY_URL بدون MAIL_RELAY_SECRET");
