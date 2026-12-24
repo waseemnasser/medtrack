@@ -5,6 +5,7 @@ const { findRefills } = require("./supply");
 const { courses } = require("./course");
 const { signDoseAction } = require("./doseConfirm");
 const { purgeExpired } = require("./cleanup");
+const { pushSubscriptionError } = require("./pushEndpoint");
 
 webpush.setVapidDetails(
     process.env.VAPID_SUBJECT || "mailto:admin@example.com",
@@ -48,6 +49,11 @@ async function sendToUser(userId, payload, kind = "other") {
             endpoint: s.endpoint,
             keys: { p256dh: s.p256dh, auth: s.auth },
         };
+        // عنوان حُفظ قبل فحص pushEndpoint.js ولا يتبع خدمة إشعارات: يُحذف ولا يُرسل إليه
+        if (pushSubscriptionError(subscription)) {
+            await pool.query("DELETE FROM push_subscriptions WHERE id = $1", [s.id]);
+            throw new Error("push endpoint not allowed");
+        }
         try {
             await webpush.sendNotification(subscription, JSON.stringify(payload), {
                 timeout: SEND_TIMEOUT_MS,

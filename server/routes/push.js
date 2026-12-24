@@ -2,6 +2,7 @@ const express = require("express");
 const pool = require("../db");
 const auth = require("../middleware/auth");
 const { sendToUser } = require("../push");
+const { pushSubscriptionError } = require("../pushEndpoint");
 
 const router = express.Router();
 
@@ -17,6 +18,9 @@ router.post("/subscribe", async (req, res) => {
     const { endpoint, keys } = req.body;
     if (!endpoint || !keys?.p256dh || !keys?.auth)
         return res.status(400).json({ error: "بيانات الاشتراك ناقصة" });
+    // عناوين خدمات الإشعارات الحقيقية فقط (pushEndpoint.js)
+    const invalid = pushSubscriptionError(req.body);
+    if (invalid) return res.status(400).json({ error: invalid });
 
     try {
         await pool.query(
