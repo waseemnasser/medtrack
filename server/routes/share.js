@@ -15,7 +15,8 @@ const router = express.Router();
 router.post("/:memberId", auth, async (req, res) => {
     try {
         const { memberId } = req.params;
-        const hours = Number(req.body.hours) || 24;
+        // المدد التي تعرضها الواجهة فقط (Emergency.jsx): لا رابط عام يعيش سنوات
+        const hours = [24, 72, 168].includes(Number(req.body.hours)) ? Number(req.body.hours) : 24;
 
         // تأكد أن هذا الفرد يتبع للمستخدم الحالي
         const own = await pool.query(
