@@ -11,6 +11,21 @@ applySecurity(app);
 // لا نقبل طلبات ضخمة: أكبر نموذج في التطبيق أقل من هذا بكثير
 app.use(express.json({ limit: "100kb" }));
 
+// نص أخطاء قاعدة البيانات (أسماء جداول، أعمدة، قيود) لا يصل إلى المتصفح:
+// يُسجَّل في سجل الخادم، والمستخدم يرى رسالة عامة
+const SERVER_ERROR = "حدث خطأ في الخادم، حاول مرة أخرى";
+app.use((req, res, next) => {
+    const json = res.json.bind(res);
+    res.json = (body) => {
+        if (res.statusCode === 500 && body?.error && body.error !== SERVER_ERROR) {
+            console.error(`[${req.method} ${req.baseUrl}${req.path}]`, body.error);
+            body = { error: SERVER_ERROR };
+        }
+        return json(body);
+    };
+    next();
+});
+
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/members", require("./routes/members"));
 app.use("/api/medications", require("./routes/medications"));
@@ -24,6 +39,13 @@ app.use("/api/notifications", require("./routes/notifications"));
 app.get("/api/health", async (req, res) => {
     const result = await pool.query("SELECT NOW()");
     res.json({ ok: true, time: result.rows[0].now });
+});
+
+// أي خطأ لم يُلتقط في مسار (مثل رقم غير صالح في الرابط): JSON بلا تفاصيل داخلية
+app.use((err, req, res, next) => {
+    const status = err.status >= 400 && err.status < 500 ? err.status : 500;
+    if (status === 500) console.error(`[${req.method} ${req.baseUrl}${req.path}]`, err.message);
+    res.status(status).json({ error: status === 500 ? SERVER_ERROR : "طلب غير صالح" });
 });
 
 // تحديثات قاعدة البيانات أولاً، ثم المجدول والخادم
