@@ -34,6 +34,12 @@ function checkEnv(env = process.env) {
 }
 
 function assertEnv() {
+    // على الخادم المنشور: وضع الإنتاج دائماً (Express ومكتباته تخفي تفاصيل
+    // الأخطاء وتعمل بلا أدوات التطوير). يُضبط قبل إنشاء التطبيق في index.js
+    if (isDeployed() && !process.env.NODE_ENV) process.env.NODE_ENV = "production";
+    if (isDeployed() && process.env.NODE_ENV !== "production")
+        console.warn(`[env] تحذير: NODE_ENV=${process.env.NODE_ENV} على الخادم المنشور، والمطلوب production`);
+
     const { errors, warnings } = checkEnv();
     for (const w of warnings) console.warn(`[env] تحذير: ${w}`);
     if (errors.length) {

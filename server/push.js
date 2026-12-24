@@ -111,7 +111,8 @@ function startScheduler() {
                 if (sentToday.has(key)) continue;   // أُرسل سابقاً اليوم
                 sentToday.add(key);
 
-                console.log(`[push] تذكير: ${d.medication_name} — ${d.member_name} (${d.time_of_day})`);
+                // في السجل أرقام فقط: سجلّ الاستضافة ليس مكاناً لأسماء الأدوية والمرضى
+                console.log(`[push] تذكير جرعة: جدول ${d.schedule_id} للمستخدم ${d.user_id}`);
                 await sendToUser(d.user_id, {
                     title: "حان وقت الجرعة",
                     body: `${iso(d.medication_name + (d.strength ? " " + d.strength : ""))} — ${d.member_name}`,
@@ -173,7 +174,7 @@ async function checkAppointments() {
         [DAY_BEFORE_HOUR]
     );
     for (const a of dayBefore.rows) {
-        console.log(`[push] تذكير موعد الغد: ${a.title} — ${a.member_name}`);
+        console.log(`[push] تذكير موعد الغد: موعد ${a.id}`);
         await sendToUser(a.user_id, { title: "موعد غداً", body: apptBody(a, false), url: "/appointments" }, "appointment");
     }
 
@@ -187,7 +188,7 @@ async function checkAppointments() {
          RETURNING a.*, mem.name AS member_name, mem.user_id`
     );
     for (const a of soon.rows) {
-        console.log(`[push] تذكير موعد قريب: ${a.title} — ${a.member_name}`);
+        console.log(`[push] تذكير موعد قريب: موعد ${a.id}`);
         await sendToUser(a.user_id, { title: "موعد بعد قليل", body: apptBody(a, true), url: "/appointments" }, "appointment");
     }
 }
