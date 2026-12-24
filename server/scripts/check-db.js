@@ -43,8 +43,14 @@ const one = async (sql, params) => (await pool.query(sql, params)).rows[0];
 
     const plain = await one("SELECT count(*)::int n FROM share_links WHERE length(token) <> 64");
     check(plain.n === 0, "روابط المشاركة محفوظة كبصمات فقط", `${plain.n} رابطاً بنص صريح`);
-    const weak = await one("SELECT count(*)::int n FROM users WHERE password_hash !~ '^\\$2[aby]\\$'");
-    check(weak.n === 0, "كل كلمات المرور مخزّنة بـ bcrypt", `${weak.n} حساباً بغير bcrypt`);
+    // Argon2id هو الحالي؛ bcrypt مقبول ويُرقّى وحده عند أول دخول (passwords.js)
+    const hashes = await one(`SELECT
+        count(*) FILTER (WHERE password_hash LIKE '$argon2id$%')::int AS argon2,
+        count(*) FILTER (WHERE password_hash ~ '^\\$2[aby]\\$')::int AS bcrypt,
+        count(*) FILTER (WHERE password_hash NOT LIKE '$argon2id$%' AND password_hash !~ '^\\$2[aby]\\$')::int AS other
+        FROM users`);
+    check(hashes.other === 0, "كل كلمات المرور مخزّنة ببصمة قوية (Argon2id أو bcrypt)", `${hashes.other} حساباً ببصمة غير معروفة`);
+    console.log(`   Argon2id: ${hashes.argon2} — bcrypt ينتظر أول دخول ليُرقّى: ${hashes.bcrypt}`);
 
     const stale = await one(`SELECT
         (SELECT count(*) FROM share_links WHERE expires_at < now())::int AS share_links,

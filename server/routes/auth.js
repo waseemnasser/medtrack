@@ -1,23 +1,18 @@
 const express = require("express");
 const crypto = require("crypto");
-const bcrypt = require("bcryptjs");
 const pool = require("../db");
 const auth = require("../middleware/auth");
 const { signSession } = require("../middleware/auth");
 const { sendMail } = require("../mailer");
 const { checkEmail, normalizeEmail } = require("../emailCheck");
 const { issueCode, verifyCode } = require("../emailVerify");
+const { hashPassword, verifyPassword, passwordLengthError, dummyHash } = require("../passwords");
 
 const router = express.Router();
 
-const MIN_PASSWORD = 8;
 const RESET_MINUTES = 30;
-const tooShort = (p) => typeof p !== "string" || p.length < MIN_PASSWORD;
-const SHORT_MSG = "كلمة المرور لازم تكون 8 أحرف على الأقل";
 // رمز الاستعادة لا يُحفظ كما هو: من يقرأ القاعدة لا يستطيع استعماله
 const sha256 = (s) => crypto.createHash("sha256").update(String(s)).digest("hex");
-// بريد غير مسجّل يُقارَن بهذا الهاش أيضاً، فلا يكشف زمن الرد أي البُرُد لها حسابات
-const DUMMY_HASH = bcrypt.hashSync("nabd-no-such-user", 10);
 
 router.post("/register", async (req, res) => {
     const { name, password } = req.body;
@@ -25,8 +20,8 @@ router.post("/register", async (req, res) => {
 
     if (!name || !email || !password)
         return res.status(400).json({ error: "كل الحقول مطلوبة" });
-    if (tooShort(password))
-        return res.status(400).json({ error: SHORT_MSG });
+    const badPassword = passwordLengthError(password);
+    if (badPassword) return res.status(400).json({ error: badPassword });
 
     // صيغة، خطأ كتابة في نطاق مشهور، بريد مؤقت، نطاق لا يستقبل بريداً (emailCheck.js)
     const bad = await checkEmail(email, { allowTypo: req.body.keep_email === true });
@@ -37,7 +32,7 @@ router.post("/register", async (req, res) => {
             "SELECT id, email_verified_at FROM users WHERE LOWER(email) = $1 ORDER BY id LIMIT 1",
             [email]
         );
-        const hash = await bcrypt.hash(password, 10);
+        const hash = await hashPassword(password);
         let user;
         if (exists.rows.length && exists.rows[0].email_verified_at) {
             return res.status(400).json({ error: "هذا البريد مسجل مسبقاً" });
@@ -109,9 +104,16 @@ router.post("/login", async (req, res) => {
             [String(email || "").trim()]
         );
         const user = result.rows[0];
-        const match = await bcrypt.compare(String(password || ""), user ? user.password_hash : DUMMY_HASH);
-        if (!user || !match)
+        const { ok, needsRehash } = await verifyPassword(String(password || ""), user ? user.password_hash : await dummyHash());
+        if (!user || !ok)
             return res.status(400).json({ error: "البريد أو كلمة المرور غير صحيحة" });
+
+        // بصمة قديمة (bcrypt، أو Argon2 بإعدادات أضعف): كلمة المرور الصحيحة بين يدينا
+        // الآن فقط، فنعيد كتابتها بالطريقة الحالية. لا تُمسّ إن تغيّرت في الأثناء
+        if (needsRehash) {
+            await pool.query("UPDATE users SET password_hash = $2 WHERE id = $1 AND password_hash = $3",
+                [user.id, await hashPassword(String(password)), user.password_hash]);
+        }
 
         // كلمة المرور صحيحة لكن البريد لم يُؤكَّد: رمز جديد (إن مضت دقيقة) وصفحة التأكيد
         if (!user.email_verified_at) {
@@ -143,7 +145,7 @@ router.get("/me", auth, async (req, res) => {
 // كلمة مرور جديدة: تُحفظ، ويرتفع الإصدار فتخرج الجلسات الأخرى، وتُلغى روابط
 // الاستعادة المعلّقة. يُرجع المستخدم ليصنع منه توكن هذا الجهاز.
 async function setPassword(client, userId, password) {
-    const hash = await bcrypt.hash(password, 10);
+    const hash = await hashPassword(password);
     const r = await client.query(
         `UPDATE users SET password_hash = $2, password_version = password_version + 1
           WHERE id = $1 RETURNING id, password_version`,
@@ -158,15 +160,15 @@ router.post("/change-password", auth, async (req, res) => {
     const { current_password, new_password } = req.body;
     if (!current_password || !new_password)
         return res.status(400).json({ error: "كل الحقول مطلوبة" });
-    if (tooShort(new_password))
-        return res.status(400).json({ error: SHORT_MSG });
+    const badPassword = passwordLengthError(new_password);
+    if (badPassword) return res.status(400).json({ error: badPassword });
     if (new_password === current_password)
         return res.status(400).json({ error: "كلمة المرور الجديدة هي نفسها الحالية" });
 
     try {
         const r = await pool.query("SELECT password_hash FROM users WHERE id = $1", [req.userId]);
         if (!r.rows.length) return res.status(404).json({ error: "الحساب غير موجود" });
-        if (!(await bcrypt.compare(current_password, r.rows[0].password_hash)))
+        if (!(await verifyPassword(String(current_password), r.rows[0].password_hash)).ok)
             return res.status(400).json({ error: "كلمة المرور الحالية غير صحيحة" });
 
         const user = await setPassword(pool, req.userId, new_password);
@@ -226,7 +228,8 @@ router.post("/forgot-password", async (req, res) => {
 router.post("/reset-password", async (req, res) => {
     const { token, new_password } = req.body;
     if (!token) return res.status(400).json({ error: "الرابط ناقص. اطلب رابطاً جديداً." });
-    if (tooShort(new_password)) return res.status(400).json({ error: SHORT_MSG });
+    const badPassword = passwordLengthError(new_password);
+    if (badPassword) return res.status(400).json({ error: badPassword });
 
     const client = await pool.connect();
     try {
@@ -281,7 +284,7 @@ router.delete("/account", auth, async (req, res) => {
         const r = await pool.query("SELECT name, email, password_hash FROM users WHERE id = $1", [req.userId]);
         const user = r.rows[0];
         if (!user) return res.status(404).json({ error: "الحساب غير موجود" });
-        if (!(await bcrypt.compare(String(password), user.password_hash)))
+        if (!(await verifyPassword(String(password), user.password_hash)).ok)
             return res.status(400).json({ error: "كلمة المرور غير صحيحة" });
 
         await pool.query("DELETE FROM users WHERE id = $1", [req.userId]);

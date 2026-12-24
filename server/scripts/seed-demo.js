@@ -11,7 +11,7 @@
 //
 // الأسماء والأدوية أمثلة للعرض فقط، لا بيانات مرضى حقيقيين.
 
-const bcrypt = require("bcryptjs");
+const { hashPassword } = require("../passwords");
 const pool = require("../db");
 const migrate = require("../migrate");
 const { replaceAllergies } = require("../allergy");
@@ -135,7 +135,7 @@ async function main() {
         await pool.query("DELETE FROM users WHERE id = $1", [id]);
     }
 
-    const hash = await bcrypt.hash(DEMO.password, 10);
+    const hash = await hashPassword(DEMO.password);
     const userId = (await pool.query(
         // حساب العرض مؤكَّد البريد سلفاً: لا رمز تحقق لبريد .test وهمي
         "INSERT INTO users (name, email, password_hash, email_verified_at) VALUES ($1, $2, $3, now()) RETURNING id",
