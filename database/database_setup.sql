@@ -64,43 +64,6 @@ ALTER SEQUENCE public.appointments_id_seq OWNED BY public.appointments.id;
 
 
 --
--- Name: attachments; Type: TABLE; Schema: public; Owner: postgres
---
-
-CREATE TABLE public.attachments (
-    id integer NOT NULL,
-    member_id integer,
-    kind character varying(30),
-    file_path text NOT NULL,
-    uploaded_at timestamp without time zone DEFAULT now()
-);
-
-
-ALTER TABLE public.attachments OWNER TO postgres;
-
---
--- Name: attachments_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
---
-
-CREATE SEQUENCE public.attachments_id_seq
-    AS integer
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
-ALTER SEQUENCE public.attachments_id_seq OWNER TO postgres;
-
---
--- Name: attachments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
---
-
-ALTER SEQUENCE public.attachments_id_seq OWNED BY public.attachments.id;
-
-
---
 -- Name: dose_logs; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -258,43 +221,6 @@ ALTER SEQUENCE public.medicines_catalog_id_seq OWNER TO postgres;
 --
 
 ALTER SEQUENCE public.medicines_catalog_id_seq OWNED BY public.medicines_catalog.id;
-
-
---
--- Name: member_shares; Type: TABLE; Schema: public; Owner: postgres
---
-
-CREATE TABLE public.member_shares (
-    id integer NOT NULL,
-    member_id integer,
-    shared_with_user_id integer,
-    permission character varying(20) DEFAULT 'view'::character varying,
-    created_at timestamp without time zone DEFAULT now()
-);
-
-
-ALTER TABLE public.member_shares OWNER TO postgres;
-
---
--- Name: member_shares_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
---
-
-CREATE SEQUENCE public.member_shares_id_seq
-    AS integer
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
-ALTER SEQUENCE public.member_shares_id_seq OWNER TO postgres;
-
---
--- Name: member_shares_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
---
-
-ALTER SEQUENCE public.member_shares_id_seq OWNED BY public.member_shares.id;
 
 
 --
@@ -457,13 +383,6 @@ ALTER TABLE ONLY public.appointments ALTER COLUMN id SET DEFAULT nextval('public
 
 
 --
--- Name: attachments id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.attachments ALTER COLUMN id SET DEFAULT nextval('public.attachments_id_seq'::regclass);
-
-
---
 -- Name: dose_logs id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -489,13 +408,6 @@ ALTER TABLE ONLY public.medications ALTER COLUMN id SET DEFAULT nextval('public.
 --
 
 ALTER TABLE ONLY public.medicines_catalog ALTER COLUMN id SET DEFAULT nextval('public.medicines_catalog_id_seq'::regclass);
-
-
---
--- Name: member_shares id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.member_shares ALTER COLUMN id SET DEFAULT nextval('public.member_shares_id_seq'::regclass);
 
 
 --
@@ -535,14 +447,6 @@ ALTER TABLE ONLY public.appointments
 
 
 --
--- Name: attachments attachments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.attachments
-    ADD CONSTRAINT attachments_pkey PRIMARY KEY (id);
-
-
---
 -- Name: dose_logs dose_logs_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -572,14 +476,6 @@ ALTER TABLE ONLY public.medications
 
 ALTER TABLE ONLY public.medicines_catalog
     ADD CONSTRAINT medicines_catalog_pkey PRIMARY KEY (id);
-
-
---
--- Name: member_shares member_shares_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.member_shares
-    ADD CONSTRAINT member_shares_pkey PRIMARY KEY (id);
 
 
 --
@@ -668,14 +564,6 @@ ALTER TABLE ONLY public.appointments
 
 
 --
--- Name: attachments attachments_member_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.attachments
-    ADD CONSTRAINT attachments_member_id_fkey FOREIGN KEY (member_id) REFERENCES public.members(id) ON DELETE CASCADE;
-
-
---
 -- Name: dose_logs dose_logs_medication_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -705,22 +593,6 @@ ALTER TABLE ONLY public.medications
 
 ALTER TABLE ONLY public.medications
     ADD CONSTRAINT medications_member_id_fkey FOREIGN KEY (member_id) REFERENCES public.members(id) ON DELETE CASCADE;
-
-
---
--- Name: member_shares member_shares_member_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.member_shares
-    ADD CONSTRAINT member_shares_member_id_fkey FOREIGN KEY (member_id) REFERENCES public.members(id) ON DELETE CASCADE;
-
-
---
--- Name: member_shares member_shares_shared_with_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.member_shares
-    ADD CONSTRAINT member_shares_shared_with_user_id_fkey FOREIGN KEY (shared_with_user_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
 
 --

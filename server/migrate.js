@@ -70,6 +70,18 @@ const MIGRATIONS = [
         attempts INTEGER NOT NULL DEFAULT 0,
         sent_at TIMESTAMPTZ NOT NULL DEFAULT now()
     )`,
+    // جدولان من المخطط الأول لم يستعملهما التطبيق قط (مرفقات، مشاركة فرد مع حساب آخر).
+    // يُحذفان فقط إن كانا فارغين: لا يضيع صف واحد مهما كان مصدره
+    `DO $$
+     DECLARE t TEXT; n BIGINT;
+     BEGIN
+       FOREACH t IN ARRAY ARRAY['attachments', 'member_shares'] LOOP
+         IF to_regclass('public.' || t) IS NOT NULL THEN
+           EXECUTE format('SELECT count(*) FROM public.%I', t) INTO n;
+           IF n = 0 THEN EXECUTE format('DROP TABLE public.%I', t); END IF;
+         END IF;
+       END LOOP;
+     END $$`,
 ];
 
 async function migrate() {
