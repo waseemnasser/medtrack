@@ -1,4 +1,5 @@
 const pool = require("./db");
+const { lockDownDatabase } = require("./dbLockdown");
 const { ensureArabicNames } = require("./catalogData");
 const { applyCatalogClean } = require("./catalogClean");
 const { applyCatalogExtras } = require("./catalogExtras");
@@ -82,6 +83,10 @@ const MIGRATIONS = [
          END IF;
        END LOOP;
      END $$`,
+    // روابط المشاركة: بصمتها فقط في القاعدة، كروابط الاستعادة. من يقرأ القاعدة لا
+    // يفتح بها صفحة أحد. الرمز القديم ٣٢ حرفاً والبصمة ٦٤، فالتكرار لا يغيّر شيئاً
+    `UPDATE share_links SET token = encode(sha256(convert_to(token, 'UTF8')), 'hex')
+      WHERE length(token) = 32`,
 ];
 
 async function migrate() {
@@ -95,6 +100,8 @@ async function migrate() {
     await syncDrugClasses(pool);
     // حساسية الأفراد كصفوف منظّمة، وترحيل النص القديم (allergy.js)
     await setupAllergyTables(pool);
+    // آخر خطوة، فتشمل كل جدول أُنشئ أعلاه: لا طريق إلى القاعدة إلا الخادم (dbLockdown.js)
+    await lockDownDatabase(pool);
 }
 
 module.exports = migrate;
