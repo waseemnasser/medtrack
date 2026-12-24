@@ -48,8 +48,10 @@ app.use((err, req, res, next) => {
     res.status(status).json({ error: status === 500 ? SERVER_ERROR : "طلب غير صالح" });
 });
 
-// تحديثات قاعدة البيانات أولاً، ثم المجدول والخادم
-require("./migrate")()
+module.exports = app;   // الاختبارات تشغّل التطبيق بنفسها (test/isolation.test.js)
+
+// تحديثات قاعدة البيانات أولاً، ثم المجدول والخادم — عند التشغيل المباشر فقط
+if (require.main === module) require("./migrate")()
     .then(() => {
         require("./push").startScheduler();
         // الاستضافة تحدد المنفذ بنفسها (PORT)، ومحلياً ٥٠٠٠
