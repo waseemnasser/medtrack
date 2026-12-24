@@ -2,6 +2,11 @@
 //
 // JWT_SECRET إلزامي: بدونه يُوقَّع توكن تأكيد الجرعة بمفتاح معروف
 // ("undefined:dose-confirm") فيستطيع أي أحد تزويره. لذلك نوقف الخادم بدل أن يعمل ناقصاً.
+// خادم منشور: على Render (يضع RENDER بنفسه)، أو PUBLIC_URL ليس localhost
+function isDeployed(env = process.env) {
+    return Boolean(env.RENDER) || Boolean(env.PUBLIC_URL && !/localhost|127\.0\.0\.1/.test(env.PUBLIC_URL));
+}
+
 function checkEnv(env = process.env) {
     const errors = [];
     const warnings = [];
@@ -17,11 +22,9 @@ function checkEnv(env = process.env) {
         warnings.push("لا DATABASE_URL ولا DB_PASSWORD: الاتصال بقاعدة medtrack المحلية بلا كلمة مرور");
     }
 
-    // على خادم منشور (PUBLIC_URL ليس localhost)
-    const deployed = env.PUBLIC_URL && !/localhost|127\.0\.0\.1/.test(env.PUBLIC_URL);
-    if (deployed) {
+    if (isDeployed(env)) {
         if (!env.DATABASE_URL) errors.push("DATABASE_URL مطلوب على الخادم المنشور");
-        if (!env.TRUST_PROXY) warnings.push("TRUST_PROXY فارغ: حدّ المحاولات يرى كل المستخدمين عنواناً واحداً (عنوان الوكيل)");
+        if (!env.TRUST_PROXY && !env.RENDER) warnings.push("TRUST_PROXY فارغ: حدّ المحاولات يرى كل المستخدمين عنواناً واحداً (عنوان الوكيل)");
         if (!env.CLIENT_ORIGINS) warnings.push("CLIENT_ORIGINS فارغ: الواجهة المنشورة لن تستطيع الاتصال بالخادم");
         if (!env.MAIL_RELAY_URL && !env.BREVO_API_KEY) warnings.push("لا MAIL_RELAY_URL ولا BREVO_API_KEY: لن تُرسل رسائل البريد");
         if (env.MAIL_RELAY_URL && !env.MAIL_RELAY_SECRET) errors.push("MAIL_RELAY_URL بدون MAIL_RELAY_SECRET");
@@ -40,4 +43,4 @@ function assertEnv() {
     }
 }
 
-module.exports = { checkEnv, assertEnv };
+module.exports = { checkEnv, assertEnv, isDeployed };
