@@ -53,6 +53,20 @@ describe("security middleware", () => {
         assert.equal(pre.headers.get("access-control-max-age"), "600");
     });
 
+    test("every API response carries the security headers and is never cached", async () => {
+        const r = await fetch(`${base}/health`, { headers: { Origin: APP } });
+        const h = (k) => r.headers.get(k);
+        assert.equal(h("content-security-policy"), "default-src 'none';frame-ancestors 'none';base-uri 'none';form-action 'none'");
+        assert.equal(h("x-frame-options"), "DENY");
+        assert.equal(h("x-content-type-options"), "nosniff");
+        assert.equal(h("referrer-policy"), "no-referrer");
+        assert.match(h("strict-transport-security"), /max-age=63072000; includeSubDomains/);
+        assert.equal(h("cache-control"), "no-store");
+        assert.match(h("permissions-policy"), /camera=\(\)/);
+        assert.equal(h("x-powered-by"), null);
+        assert.equal(h("etag"), null);
+    });
+
     test("localhost is allowed only on a development machine", () => {
         assert.ok(allowedOrigins({}).has("http://localhost:5173"));
         assert.ok(!allowedOrigins({ RENDER: "true" }).has("http://localhost:5173"));

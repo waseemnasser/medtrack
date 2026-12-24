@@ -104,9 +104,26 @@ function applySecurity(app) {
     // بدونه يرى حدّ الطلبات كل المستخدمين عنواناً واحداً
     if (process.env.TRUST_PROXY || process.env.RENDER) app.set("trust proxy", 1);
 
-    // ترويسات أمان قياسية. الخادم يعيد JSON فقط، والواجهة على عنوان آخر،
-    // فنسمح بقراءة الردود من عنوان مختلف
-    app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+    // ترويسات أمان. الخادم يعيد JSON فقط، فلا يحتاج أي مورد آخر ولا يُعرض داخل
+    // إطار أبداً. الواجهة على عنوان آخر، فنسمح بقراءة الردود من عنوان مختلف (CORP)
+    app.use(helmet({
+        contentSecurityPolicy: {
+            useDefaults: false,
+            directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"], baseUri: ["'none'"], formAction: ["'none'"] },
+        },
+        crossOriginResourcePolicy: { policy: "cross-origin" },
+        frameguard: { action: "deny" },
+        referrerPolicy: { policy: "no-referrer" },
+        strictTransportSecurity: { maxAge: 2 * 365 * 24 * 60 * 60, includeSubDomains: true },
+    }));
+    // الردود فيها بيانات صحية: لا تُحفظ في المتصفح ولا في أي وسيط (Cloudflare أمام Render)
+    app.set("etag", false);
+    app.use((req, res, next) => {
+        res.set("Cache-Control", "no-store");
+        // ميزات المتصفح التي لا يحتاجها رد JSON أبداً
+        res.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()");
+        next();
+    });
 
     // موقع غير مسموح: رفض صريح قبل أي مسار، لا مجرد رد بلا ترويسات CORS.
     // بلا Origin (curl، الخادم نفسه) مسموح: الحماية هناك توكن الدخول
