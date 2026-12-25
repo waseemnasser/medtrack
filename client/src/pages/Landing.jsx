@@ -385,10 +385,10 @@ function Services() {
 
 /* ================= الأرقام ================= */
 
-// من استبيان ٢٥ صيدلانياً أجراه فريق المشروع، ومن التطبيق نفسه
+// من استبيان أجراه فريق المشروع على ٢٥ من الصيادلة وطلاب الصيدلة (١٣–٢٣ تشرين الأول ٢٠٢٦)، ومن التطبيق نفسه
 const STATS = [
-    { value: 20, suffix: "/25", label: "صيدلانياً: المرضى يوقفون الكورس قبل نهايته", icon: Activity },
-    { value: 11, suffix: "/25", label: "صيدلانياً: المرضى ينسون الجرعات", icon: Clock },
+    { value: 20, suffix: "/25", label: "قالوا إن المرضى يوقفون الكورس قبل نهايته", icon: Activity },
+    { value: 11, suffix: "/25", label: "قالوا إن المرضى ينسون الجرعات", icon: Clock },
     { value: 19, suffix: "", label: "عائلة دوائية يفحصها تنبيه الحساسية", icon: ShieldCheck },
     { value: 2, suffix: "", label: "تذكيران لكل موعد طبيب", icon: Calendar },
 ];
@@ -435,8 +435,8 @@ function StatsSection() {
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white text-balance">
                         لماذا بنينا نبض
                     </h2>
-                    <p className="mt-4 text-lg text-white/70">
-                        سألنا ٢٥ صيدلانياً: ما أكثر ما يخطئ فيه المرضى مع أدويتهم؟
+                    <p className="mt-4 text-lg text-white/70 text-balance">
+                        سألنا ٢٥ من الصيادلة وطلاب الصيدلة في سوريا: ما أكثر المشاكل التي يواجهها المرضى مع أدويتهم؟
                     </p>
                 </Reveal>
 
