@@ -110,6 +110,12 @@ describe("user B cannot reach user A's data", () => {
 
     test("share link for A's member", async () => {
         denied(await asB("POST", `/share/${a.member}`, { hours: 24 }), "share A's member");
+        // رابط قائم لـ«أ»: لا يراه «ب» ولا يلغيه
+        const [link] = await q(`INSERT INTO share_links (member_id, user_id, token, expires_at)
+                                VALUES ($1, $2, md5(random()::text) || md5(random()::text), now() + interval '1 day') RETURNING id`, [a.member, A.id]);
+        assert.equal((await asB("GET", `/share/member/${a.member}`)).text, "[]", "B sees A's links");
+        denied(await asB("DELETE", `/share/${link.id}`), "cancel A's link");
+        assert.equal((await q("DELETE FROM share_links WHERE id = $1 RETURNING id", [link.id])).length, 1, "A's link was cancelled by B");
     });
 
     test("B's own lists never include A's data", async () => {

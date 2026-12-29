@@ -2,10 +2,11 @@ import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
     Siren, AlertTriangle, Droplet, Heart, Phone, Pill, Clock, QrCode, ShieldAlert, HeartPulse,
-    Edit2, Plus, FileText, Copy, CheckCircle, Send, Link as LinkIcon, Lock,
+    Edit2, Plus, FileText, Copy, CheckCircle, Send, Link as LinkIcon, Lock, Link2Off,
 } from "lucide-react";
 import api from "../api";
 import Skeleton from "../components/Skeleton";
+import { useFeedback } from "../feedback/context";
 import { calcAge, initial, formatDate, formatTime } from "../utils/format";
 
 /*
@@ -44,6 +45,8 @@ export default function Emergency() {
     const [making, setMaking] = useState(false);
     const [hours, setHours] = useState(24);
     const [copied, setCopied] = useState(false);
+    const [links, setLinks] = useState([]);   // الروابط السارية لهذا الفرد
+    const { confirm, toast } = useFeedback();
     const [error, setError] = useState("");
 
     // ?member= من رابط قديم لفرد محذوف؟ نرجع إلى أول فرد بدل صفحة فارغة
@@ -64,6 +67,37 @@ export default function Emergency() {
             .catch(() => alive && setError("تعذّر تحميل بطاقة الطوارئ"));
         return () => { alive = false; };
     }, [selectedId]);
+
+    // تتجدّد عند إنشاء رابط. فشلها لا يعطّل البطاقة: هي قائمة إضافية
+    const newLinkId = qr?.id;
+    useEffect(() => {
+        if (!selectedId) return;
+        let alive = true;
+        api.get(`/share/member/${selectedId}`)
+            .then((r) => alive && setLinks(r.data))
+            .catch(() => alive && setLinks([]));
+        return () => { alive = false; };
+    }, [selectedId, newLinkId]);
+
+    const cancelLink = async (link) => {
+        const ok = await confirm({
+            title: "إلغاء الرابط؟",
+            message: "يتوقف الرابط ورمز QR الخاص به فوراً، ولا يمكن إعادة تشغيله. من يحتاجه بعد ذلك أرسل له رابطاً جديداً.",
+            confirmLabel: "إلغاء الرابط",
+            cancelLabel: "تراجع",
+            danger: true,
+        });
+        if (!ok) return;
+        try {
+            await api.delete(`/share/${link.id}`);
+        } catch (err) {
+            // 404: أُلغي من جهاز آخر أو انتهى، فالنتيجة هي المطلوبة نفسها
+            if (err.response?.status !== 404) return toast("تعذّر إلغاء الرابط، وما زال يعمل. حاول مجدداً.", "error");
+        }
+        setLinks((all) => all.filter((x) => x.id !== link.id));
+        setQr((cur) => (cur?.id === link.id ? null : cur));
+        toast("أُلغي الرابط");
+    };
 
     // يُنشأ عند الطلب فقط: كل رمز رابط مشاركة جديد
     const makeQr = async () => {
@@ -321,7 +355,7 @@ export default function Emergency() {
                         </h2>
                         <p className="text-sm text-forest-700/60 mb-5">
                             رمز QR ورابط يفتحان الملف الكامل على أي هاتف بلا حساب: كل ما في هذه البطاقة،
-                            مع الالتزام وتقدّم الكورسات والمواعيد. للقراءة فقط، وينتهي وحده.
+                            مع الالتزام وتقدّم الكورسات والمواعيد. للقراءة فقط، وينتهي وحده، ويمكنك إلغاؤه قبل ذلك.
                         </p>
 
                         {memberQr ? (
@@ -380,6 +414,27 @@ export default function Emergency() {
                                     <QrCode className="w-5 h-5" /> {making ? "جارٍ الإنشاء..." : "إنشاء رمز QR ورابط"}
                                 </button>
                             </>
+                        )}
+
+                        {links.length > 0 && (
+                            <div className="mt-6 pt-5 border-t border-sage-200">
+                                <h3 className="text-sm font-bold text-forest-700 mb-3">الروابط التي تعمل الآن ({links.length})</h3>
+                                <ul className="space-y-2">
+                                    {links.map((l) => (
+                                        <li key={l.id} className="flex items-center gap-3 bg-sage-50 dark:bg-forest-800/40 rounded-xl p-3">
+                                            <LinkIcon className="w-4 h-4 text-forest-600 flex-shrink-0" />
+                                            <div className="min-w-0 flex-1 text-sm">
+                                                <p className="font-medium text-forest-950">أُنشئ {when(l.created_at)}</p>
+                                                <p className="text-forest-700/60">ينتهي {when(l.expires_at)}</p>
+                                            </div>
+                                            <button type="button" onClick={() => cancelLink(l)}
+                                                className="flex items-center gap-1.5 flex-shrink-0 rounded-lg px-3 py-2 text-sm font-semibold text-red-600 hover:bg-red-50 transition-colors">
+                                                <Link2Off className="w-4 h-4" /> إلغاء الرابط
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
                         )}
                     </section>
                 </>

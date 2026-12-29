@@ -45,6 +45,22 @@ describe("stored data protection", () => {
         assert.equal((await fetch(`${base}/share/${token}`, { headers: APP })).status, 200);
         // من قرأ القاعدة لا يفتح الصفحة بالبصمة
         assert.equal((await fetch(`${base}/share/${row.token}`, { headers: APP })).status, 404);
+
+        // الإلغاء: رابط ثانٍ يظهر في القائمة بلا رمزه، ثم يتوقف وحده ويبقى الأول
+        const mine = { ...APP, Authorization: `Bearer ${signSession(user)}`, "Content-Type": "application/json" };
+        const second = await (await fetch(`${base}/share/${member.id}`, {
+            method: "POST", headers: mine, body: JSON.stringify({ hours: 72 }),
+        })).json();
+        const list = () => fetch(`${base}/share/member/${member.id}`, { headers: mine }).then((r) => r.json());
+        const links = await list();
+        assert.equal(links.length, 2);
+        assert.deepEqual(Object.keys(links[0]).sort(), ["created_at", "expires_at", "id"], "token exposed");
+        assert.equal(links[0].id, second.id);
+        assert.equal((await fetch(`${base}/share/${second.id}`, { method: "DELETE", headers: APP })).status, 401, "cancelled without login");
+        assert.equal((await fetch(`${base}/share/${second.id}`, { method: "DELETE", headers: mine })).status, 200);
+        assert.equal((await fetch(second.url.replace(/^.*\/share\//, `${base}/share/`), { headers: APP })).status, 404, "cancelled link still opens");
+        assert.equal((await fetch(`${base}/share/${token}`, { headers: APP })).status, 200, "another link was cancelled too");
+        assert.equal((await list()).length, 1);
     });
 
     test("old plain tokens are converted at startup and keep working", async () => {
