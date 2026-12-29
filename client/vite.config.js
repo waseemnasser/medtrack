@@ -24,8 +24,8 @@ function contentSecurityPolicy(apiUrl) {
           "default-src 'self'",
           `script-src 'self' ${hashes.join(' ')}`.trim(),
           // style-src يسمح بالمضمَّن: React وGSAP يكتبان style، وخطره أقل بكثير من السكربت
-          "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-          "font-src 'self' https://fonts.gstatic.com",
+          "style-src 'self' 'unsafe-inline'",
+          "font-src 'self'",
           // data: لصورة رمز QR في بطاقة الطوارئ
           "img-src 'self' data: blob:",
           `connect-src 'self' ${api}`,

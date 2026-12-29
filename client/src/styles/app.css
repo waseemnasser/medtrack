@@ -14,7 +14,7 @@
     -webkit-font-smoothing: antialiased;
   }
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Cairo Variable', system-ui, sans-serif;
     background-color: #F2FAFA;
     color: #042F2E;
     transition: background-color 0.3s ease, color 0.3s ease;
@@ -22,9 +22,6 @@
   html.dark body {
     background-color: #0B1F1E;
     color: #D1FAE5;
-  }
-  html[lang="ar"] body {
-    font-family: 'Cairo', system-ui, sans-serif;
   }
   /* «الوضع المريح» (utils/easyMode.js): كل مقاسات Tailwind بالـ rem،
      فتكبير خط الجذر يكبّر النص والأزرار والمسافات معاً، في كل الصفحات */

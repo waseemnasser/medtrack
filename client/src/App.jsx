@@ -21,6 +21,7 @@ import Account from "./pages/Account";
 import Emergency from "./pages/Emergency";
 import NotFound from "./pages/NotFound";
 import FeedbackProvider from "./feedback/FeedbackProvider";
+import "@fontsource-variable/cairo"; // الخط من ملفات التطبيق لا من Google: يعمل بلا إنترنت
 import "./styles/app.css";
 
 // الصفحة التعريفية تُحمَّل وحدها عند فتحها: حركاتها (GSAP مع ScrollTrigger)

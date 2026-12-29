@@ -12,6 +12,7 @@
     "deploy:pages": "npm run build:pages && gh-pages -d dist --dotfiles -m \"Publish the site\""
   },
   "dependencies": {
+    "@fontsource-variable/cairo": "^6.0.0",
     "@gsap/react": "2.1.2",
     "axios": "^1.20.0",
     "gsap": "^3.15.1",
