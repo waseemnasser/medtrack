@@ -1039,6 +1039,12 @@ sequenceDiagram
     A-->>C: read-only profile
     C-->>R: medical profile page
   end
+  opt cancel before it expires
+    U->>C: cancel link + confirm
+    C->>A: DELETE /api/share/:id
+    A->>D: DELETE share_links (owner only)
+    A-->>C: 200, the link now answers 404
+  end
 </pre>
 <figcaption>الشكل 10 — المشاركة. الأدوية المعلّمة «خاصة» (is_private) لا تظهر للطبيب. الرمز نفسه في الرابط فقط، والقاعدة تحفظ بصمته.</figcaption>
 </figure>
@@ -1199,7 +1205,7 @@ flowchart LR
   SCH -->|"VAPID signed"| PUSH
   PUSH --> SWK
 </pre>
-<figcaption>الشكل 16 — المكوّنات. 50 مساراً في الـ API: 49 موزعة على 9 ملفات routes، و<span class="ltr">GET /api/health</span> في <span class="ltr">index.js</span>. المسارات العامة (الدخول، رابط الطبيب، زر الإشعار) لا تمرّ بفحص الجلسة.</figcaption>
+<figcaption>الشكل 16 — المكوّنات. 52 مساراً في الـ API: 51 موزعة على 9 ملفات routes، و<span class="ltr">GET /api/health</span> في <span class="ltr">index.js</span>. المسارات العامة (الدخول، رابط الطبيب، زر الإشعار) لا تمرّ بفحص الجلسة.</figcaption>
 </figure>
 
 <h3>مسارات الـ API (للمرجع)</h3>
@@ -1211,7 +1217,7 @@ flowchart LR
 <tr><td class="ltr">/api/catalog</td><td class="ltr">GET /search · GET /allergens</td></tr>
 <tr><td class="ltr">/api/doses</td><td class="ltr">GET /today · POST /confirm · POST /undo · POST /confirm-action (token, no login)</td></tr>
 <tr><td class="ltr">/api/appointments</td><td class="ltr">GET / · POST / · PUT /:id · DELETE /:id</td></tr>
-<tr><td class="ltr">/api/share</td><td class="ltr">POST /:memberId · GET /:token (public)</td></tr>
+<tr><td class="ltr">/api/share</td><td class="ltr">POST /:memberId · GET /member/:memberId · DELETE /:id · GET /:token (public)</td></tr>
 <tr><td class="ltr">/api/push</td><td class="ltr">GET /key (public) · POST /subscribe · POST /unsubscribe · POST /test</td></tr>
 <tr><td class="ltr">/api/notifications</td><td class="ltr">GET / · GET /unread · POST /read-all · POST /:id/read</td></tr>
 <tr><td class="ltr">/api/health</td><td class="ltr">GET / (public)</td></tr>
