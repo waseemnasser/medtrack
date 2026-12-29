@@ -9,6 +9,7 @@ const pool = require("../db");
 const migrate = require("../migrate");
 const { cleanBrand, cleanIngredientText, nearDuplicateForm } = require("../catalogClean");
 const { searchCatalog } = require("../catalogSearch");
+const { MOH_STRENGTHS } = require("../catalogMoh");
 
 describe("catalog name cleaning (no database)", () => {
     const row = (brand_name, name_ar, active_ingredient, id = 0) => ({ id, brand_name, name_ar, active_ingredient });
@@ -147,6 +148,35 @@ describe("catalog search on the real catalog", () => {
         assert.ok((await searchCatalog(pool, "ديكساميثازون")).some((r) => /^DEXAMETHASONE /.test(r.brand_name)));
     });
 
+    test("an Arabic name of several words is found with a vowel missing", async () => {
+        await setup();
+        for (const [q, brand] of [["دكلوفيناك إلساد", "DICLOFENAC ELSAAD"], ["ستيريزين هومان", "CETIRIZINE HUMAN"], ["زنكو سي", "ZINKO-C"]]) {
+            const found = brands(await searchCatalog(pool, q));
+            assert.ok(found.has(brand), `${q} → ${brand}, got ${[...found].join(", ")}`);
+        }
+        assert.equal((await searchCatalog(pool, "دكلوفيناك قمرط")).length, 0, "a word that matches nothing must not be ignored");
+    });
+
+    test("medicines from the Ministry of Health list are found, in Arabic and Latin", async () => {
+        await setup();
+        for (const [q, brand] of [["septrin", "SEPTRIN"], ["سبترين", "SEPTRIN"], ["باكتريم", "BACTRIM"], ["quinorin", "QUINORIN"], ["hydroxychloroquine", "BLACO"], ["ospenine", "OSPENINE"], ["نيتروغليسيرين", "NITROGLYCERINE"]]) {
+            assert.ok((await searchCatalog(pool, q)).some((r) => r.brand_name === brand), `${q} → ${brand}`);
+        }
+    });
+
+    test("strengths lost in the source carry their full number, and a second start changes nothing", async () => {
+        await setup();
+        for (const [id, wrong, right] of MOH_STRENGTHS) {
+            assert.ok(right.endsWith(wrong), `${id}: ${right} must only add a number to ${wrong}`);
+            const { rows } = await pool.query("SELECT strength FROM medicines_catalog WHERE id = $1", [id]);
+            assert.equal(rows[0].strength, right);
+        }
+        const sum = "SELECT count(*)::int AS n, md5(string_agg(id || brand_name || coalesce(strength, ''), ',' ORDER BY id)) AS h FROM medicines_catalog";
+        const before = (await pool.query(sum)).rows[0];
+        await migrate();
+        assert.deepEqual((await pool.query(sum)).rows[0], before);
+    });
+
     test("cleaned names are what the catalog serves", async () => {
         await setup();
         const bad = (await pool.query(
@@ -162,14 +192,14 @@ describe("catalog search on the real catalog", () => {
         assert.equal(dupes, 0);
     });
 
-    test("strengths that lost their leading digits keep only their unit", async () => {
+    test("no strength starts with a lost number, and different forms stay separate rows", async () => {
         await setup();
         const broken = (await pool.query("SELECT count(*)::int c FROM medicines_catalog WHERE strength ~ '^\\s*000'")).rows[0].c;
         assert.equal(broken, 0);
         const nystatin = await searchCatalog(pool, "nystatin");
         assert.ok(nystatin.length > 0, "nystatin products must still be searchable");
-        // الوحدة باقية، فالأقراص الفموية والمهبلية صفّان منفصلان
+        // الأقراص الفموية والمهبلية صفّان منفصلان، ولكل منهما عياره
         const kana = (await pool.query("SELECT strength FROM medicines_catalog WHERE brand_name = 'KANASTATIN' ORDER BY strength")).rows.map((r) => r.strength);
-        assert.deepEqual(kana, ["IU/100G.", "IU/100G.", "IU/TAB.", "IU/VAG."]);
+        assert.deepEqual(kana, ["100000 IU/VAG.", "10000000 IU/100G.", "10000000 IU/100G.", "500000 IU/TAB."]);
     });
 });

@@ -14,5 +14,7 @@ App copy is Arabic. Live branch is `redesign-bolt`; `main` is behind it.
   - After adding rows, bump `INGREDIENTS_VERSION` in `server/ingredients.js` (allergy check mapping).
 - Never blank a strength to NULL/"": rows that differ only by strength would then merge as duplicates.
 - Never guess a strength. Pending values are listed in `data/audit/_strengths_to_verify.csv`.
+- Official source for strengths and missing products: `https://moh.gov.sy/drugs?search=NAME`; rows taken from it live in
+  `server/catalogMoh.js`. A new ingredient that belongs to an allergy family must also be added in `server/drugClasses.js`.
 - Check: `cd server && npm run check:catalog` (reads the DB; `DATABASE_URL` for the hosted one).
 - `data/audit/` holds the reference lists and the pending worksheets; see its README.

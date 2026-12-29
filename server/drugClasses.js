@@ -16,18 +16,19 @@ const CLASSES = [
     {
         code: "J01C", name: "Penicillins", name_ar: "البنسلينات",
         aliases: ["بنسلين", "البنسلين", "penicillin", "penicillins"],
-        members: ["AMOXICILLIN", "AMPICILLIN", "CLOXACILLIN", "FLUCLOXACILLIN", "SULTAMICILLIN"],
+        members: ["AMOXICILLIN", "AMPICILLIN", "BENZATHINE BENZYLPENICILLIN", "CLOXACILLIN", "FLUCLOXACILLIN",
+            "PHENOXYMETHYLPENICILLIN", "SULTAMICILLIN"],
     },
     {
         code: "J01D", name: "Cephalosporins", name_ar: "السيفالوسبورينات",
         aliases: ["سيفالوسبورين", "cephalosporin", "cephalosporins"],
         members: ["CEFACLOR", "CEFADROXIL", "CEFDINIR", "CEFDITOREN", "CEFIXIME", "CEFPODOXIME",
-            "CEFPROZIL", "CEFTRIAXONE", "CEFUROXIME", "CEPHRADINE"],
+            "CEFPROZIL", "CEFTAZIDIME", "CEFTRIAXONE", "CEFUROXIME", "CEPHRADINE"],
     },
     {
         code: "J01E", name: "Sulfonamides", name_ar: "السلفوناميدات (السلفا)",
         aliases: ["سلفا", "السلفا", "sulfa", "sulfonamide"],
-        members: ["SULFASALAZINE"],
+        members: ["SULFAMETHOXAZOLE", "SULFASALAZINE"],
     },
     {
         code: "J01FA", name: "Macrolides", name_ar: "الماكروليدات",
@@ -104,7 +105,7 @@ const CLASSES = [
     {
         code: "D01-AZOLE", name: "Azole antifungals", name_ar: "مضادات الفطور الآزولية",
         aliases: ["azole"],
-        members: ["CLOTRIMAZOLE", "FLUCONAZOLE", "ISOCONAZOLE", "ITRACONAZOLE", "KETOCONAZOLE"],
+        members: ["CLOTRIMAZOLE", "FLUCONAZOLE", "ISOCONAZOLE", "ITRACONAZOLE", "KETOCONAZOLE", "VORICONAZOLE"],
     },
     {
         // ليس مضاداً حيوياً (داء ويلسون، الروماتويد)، لكنه مشتق من البنسلين

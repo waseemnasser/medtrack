@@ -13,6 +13,7 @@
 |---|---|
 | `server/catalogClean.js` | تنظيف عام للأسماء، ودمج الصفوف المكرّرة (مع نقل أدوية المستخدمين) |
 | `server/catalogExtras.js` | أدوية ناقصة (`EXTRAS`) وتصحيح صفوف بعينها (`FIXES`) |
+| `server/catalogMoh.js` | ما أُخذ من قائمة وزارة الصحة: 43 عياراً و112 منتجاً، يطبّقها `catalogExtras.js` |
 
 هكذا يصل التعديل إلى القاعدة المحلية وقواعد الفريق والقاعدة المستضافة بعد إعادة نشر Render.
 
@@ -34,24 +35,18 @@ npm run check:catalog
 | `eml_alternatives.csv` | مرجع: 20 زوج بدائل رسمية |
 | `_fix_log.csv` | سجل التصحيحات — **طُبّقت** في `FIXES` |
 | `_merge_log.csv` | سجل الدمج — **طُبّق** في `mergeDuplicates` |
-| `_strengths_to_verify.csv` | **عمل يدوي:** 45 عياراً ضاع رقمها |
-| `missing_medicines.csv` | **عمل يدوي:** 70 دواءً ناقصاً، 36 منها أولوية ١ |
+| `_strengths_to_verify.csv` | 43 عياراً من 45 **طُبّقت**؛ بقي NYSTATIN APHAMEA وANTIGUMBOIL FORT |
+| `moh_missing_draft.csv` | المنتجات الناقصة كما وردت في قائمة الوزارة — **طُبّقت** (عدا ANTI TUBRA: بلا عيار) |
+| `missing_medicines.csv` | القائمة الأصلية للأدوية الناقصة؛ ما زال أهمها: ISONIAZID، METHOTREXATE، AZATHIOPRINE، CEFALEXIN |
 
-### العيارات — `_strengths_to_verify.csv`
+### المصدر الرسمي
 
-المصدر كتب `500.000 IU` والاستيراد أسقط ما قبل النقطة. في القاعدة الآن الوحدة وحدها
-(`IU/CTD TAB.`) حتى يكتب المستخدم الرقم من العلبة. أكثرها نيستاتين وسبيرامايسين وفيتامين A
-وتريبسين، فابحث عن المادة مرة واستعمل الجواب لكل صفوفها.
+قائمة «الأدوية المحلية» في موقع وزارة الصحة: `https://moh.gov.sy/drugs?search=NYSTATIN`
+(الاسم التجاري، المعمل، التركيب، العيار، الشكل). طابِق الاسم والشركة والشكل معاً.
+**ما لم تجده اتركه فارغاً، ولا تخمّن.** والدواء الذي عياره «غير محدد» لا يُضاف حتى يُقرأ من علبته.
 
-املأ عمود `suggested` فقط، بالعيار كما في قائمة الأسعار ٣-١٢-٢٠٢٣ بالضبط.
-**ما لم تجده اتركه فارغاً، ولا تخمّن.**
-
-### الأدوية الناقصة — `missing_medicines.csv`
-
-الأولوية: أدوية السل (ISONIAZID ومركّباته)، ثم METHOTREXATE، HYDROXYCHLOROQUINE،
-AZATHIOPRINE، CEFALEXIN، SULFAMETHOXAZOLE + TRIMETHOPRIM. فيتامين د3 وب6 موجودان.
-
-لكل دواء: `الاسم_التجاري_من_قائمة_الأسعار`، `name_ar`، `strength`، `form`، `manufacturer`.
+إضافة مادة جديدة: ضعها أيضاً في عائلتها في `server/drugClasses.js` إن كانت من عائلة حساسية،
+وإلا فلن ينبّه الفحص إليها.
 
 بعد الملء: يُنقل كل سطر إلى `EXTRAS` أو `FIXES`، ويُرفع `INGREDIENTS_VERSION` في
 `server/ingredients.js` حتى تدخل الأدوية الجديدة فحص الحساسية، ثم `npm test` و`npm run check:catalog`.
