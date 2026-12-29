@@ -9,7 +9,7 @@ const {
 const { ingredientsByExactName } = require("../ingredients");
 const { courses, STOP_REASONS } = require("../course");
 const {
-    latinDigits, startDateError, endDateError, unitsPerDoseError, unitsTotalError, strengthError, timesError,
+    latinDigits, startDateError, endDateError, unitsPerDoseError, unitsTotalError, strengthError, cleanStrength, timesError,
 } = require("../validate");
 
 const router = express.Router();
@@ -27,8 +27,7 @@ async function medicationError(body, memberId) {
         || timesError(body.times);
 }
 
-// الأرقام كما تُحفظ: أرقام لاتينية، والعيار بلا مسافات زائدة
-const cleanStrength = (s) => (s ? latinDigits(s).trim().replace(/s+/g, " ") : null);
+// الأرقام كما تُحفظ: أرقام لاتينية (والعيار: cleanStrength في validate.js)
 const cleanNumber = (n) => (n === undefined || n === null || n === "" ? null : Number(latinDigits(n)));
 
 async function ownsMember(memberId, userId) {

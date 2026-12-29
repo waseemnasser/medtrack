@@ -112,6 +112,11 @@ function strengthError(value, { fromCatalog = false } = {}) {
     return null;
 }
 
+// العيار كما يُحفظ: أرقام لاتينية، ومسافة واحدة بين الكلمات. الحروف لا تُمسّ
+function cleanStrength(value) {
+    return value ? latinDigits(value).trim().replace(/\s+/g, " ") : null;
+}
+
 // أوقات الجرعات: «HH:MM» صحيحة، وأيام من ١ إلى ٧ (يوم واحد على الأقل)
 function timesError(times) {
     if (!Array.isArray(times) || !times.length) return "أضف موعد جرعة واحداً على الأقل";
@@ -127,5 +132,5 @@ function timesError(times) {
 module.exports = {
     latinDigits, dayNumber, parseLocalDateTime,
     birthDateError, startDateError, endDateError, appointmentTimeError,
-    unitsPerDoseError, unitsTotalError, strengthError, timesError,
+    unitsPerDoseError, unitsTotalError, strengthError, cleanStrength, timesError,
 };

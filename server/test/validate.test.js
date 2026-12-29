@@ -84,6 +84,11 @@ describe("numbers", () => {
     test("catalog strengths are kept as they are", () => {
         ok(v.strengthError("IU/TAB.", { fromCatalog: true }));
         ok(v.strengthError("", { fromCatalog: true }));
+        // ما يُحفظ: المسافات الزائدة فقط تُزال، والحرف s يبقى
+        assert.equal(v.cleanStrength("5 drops"), "5 drops");
+        assert.equal(v.cleanStrength(" 100  units/ml "), "100 units/ml");
+        assert.equal(v.cleanStrength("٥٠٠ ملغ"), "500 ملغ");
+        assert.equal(v.cleanStrength(""), null);
     });
 
     test("dose times: real HH:MM and weekdays 1 to 7", () => {
