@@ -66,6 +66,8 @@ async function loadCatalog() {
         row: r,
         brand: words(r.brand_name).map(latinSkeleton),
         ingredient: words(r.active_ingredient).map(latinSkeleton),
+        // كل كلمة من الاسم العربي على حدة، ولو قصيرة («نيو»، «د»)
+        arabic: String(r.name_ar || "").split(/[^؀-ۿ]+/).map(arabicSkeleton).filter(Boolean),
     }));
     return catalog;
 }
@@ -98,18 +100,32 @@ function distance(a, b) {
     return row[b.length];
 }
 
+// اسم من كلمتين أو أكثر: كل كلمة كُتبت يجب أن تبدأ بها كلمة مختلفة من الاسم العربي.
+// («دكلوفيناك إلساد» ← «ديكلوفيناك إلساد»؛ مقارنة الاسم كله كتلةً واحدة كانت لا تجد شيئاً)
+function matchesWordByWord(queryWords, nameWords) {
+    const left = [...nameWords];
+    return queryWords.every((q) => {
+        const i = left.findIndex((w) => w.startsWith(q));
+        if (i < 0) return false;
+        left.splice(i, 1);
+        return true;
+    });
+}
+
 async function searchArabic(query, limit = 15) {
     const compact = query.replace(/\s+/g, "");
     const q = arabicSkeleton(compact);
     if (q.length < 3) return [];
     const spelled = roughLatin(compact);
+    const queryWords = query.split(/[^؀-ۿ]+/).map(arabicSkeleton).filter(Boolean);
 
     const scored = [];
     for (const item of await loadCatalog()) {
         // الاسم التجاري أولاً، ثم المادة الفعّالة
         let tier = -1, word = "";
         const bi = item.brand.findIndex((s) => s.startsWith(q));
-        if (bi === 0) { tier = 0; word = words(item.row.brand_name)[0]; }
+        if (queryWords.length > 1 && matchesWordByWord(queryWords, item.arabic)) { tier = 0; word = item.row.brand_name; }
+        else if (bi === 0) { tier = 0; word = words(item.row.brand_name)[0]; }
         else if (bi > 0) { tier = 1; word = words(item.row.brand_name)[bi]; }
         else {
             const ii = item.ingredient.findIndex((s) => s.startsWith(q));
