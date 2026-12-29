@@ -45,7 +45,7 @@
 <section class="cover">
   <span class="kicker">مشروع تخرج — الجامعة الدولية الخاصة للعلوم والتكنولوجيا</span>
   <h1>نبض<br>مخططات التحليل والتصميم</h1>
-  <p>كل مخططات UML وERD وDFD التي يحتاجها التقرير والمناقشة، مأخوذة من الكود وقاعدة البيانات الفعلية في الفرع <span class="ltr">redesign-bolt</span> — تشرين الثاني 2026.</p>
+  <p>كل مخططات UML وERD وDFD التي يحتاجها التقرير والمناقشة، مأخوذة من الكود وقاعدة البيانات الفعلية في الفرع <span class="ltr">redesign-bolt</span> — كانون الأول 2026.</p>
   <p>الفريق: وسيم نصر · دارين النجم · بيسان أبو شهلا</p>
 </section>
 
@@ -103,13 +103,14 @@ flowchart LR
     U1(["Register / Log in&lt;br&gt;حساب جديد / دخول"])
     U1a(["Reset / change password&lt;br&gt;استعادة / تغيير كلمة المرور"])
     U1b(["Verify email with a code&lt;br&gt;تأكيد البريد برمز"])
+    U14(["Log out everywhere / delete account&lt;br&gt;الخروج من كل الأجهزة / حذف الحساب"])
     U2(["Manage family members&lt;br&gt;إدارة أفراد العائلة"])
     U3(["Record allergies&lt;br&gt;تسجيل الحساسية"])
     U4(["Add / edit medication&lt;br&gt;إضافة / تعديل دواء"])
     U4a(["Search Arabic catalog&lt;br&gt;البحث في الكتالوغ"])
     U4b(["Check allergy conflicts&lt;br&gt;فحص الحساسية"])
     U4c(["Save despite conflict&lt;br&gt;الحفظ رغم التعارض"])
-    U5(["Confirm dose&lt;br&gt;تأكيد جرعة"])
+    U5(["Confirm / undo a dose&lt;br&gt;تأكيد جرعة / تراجع"])
     U6(["Track / stop course&lt;br&gt;متابعة / إيقاف الكورس"])
     U7(["Renew supply&lt;br&gt;تجديد العلبة"])
     U8(["Manage appointments&lt;br&gt;إدارة المواعيد"])
@@ -123,6 +124,7 @@ flowchart LR
   CG --- U1
   CG --- U1a
   U1 -.->|«include»| U1b
+  CG --- U14
   CG --- U2
   CG --- U3
   CG --- U4
@@ -166,9 +168,9 @@ flowchart LR
   SYS -->|"read-only medical profile"| DR
   SYS -->|"reminder messages"| PS
   PS -->|"phone notification"| CG
-  CAT -->|"6,818 medicines + ingredients&lt;br&gt;(loaded once)"| SYS
+  CAT -->|"6,818 price-list rows, loaded once&lt;br&gt;(6,725 after cleaning)"| SYS
 </pre>
-<figcaption>الشكل 2 — مخطط السياق.</figcaption>
+<figcaption>الشكل 2 — مخطط السياق. خدمة البريد (رمز التأكيد ورابط الاستعادة) متروكة هنا للتبسيط، وتظهر في مخططَي المكوّنات والنشر.</figcaption>
 </figure>
 
 <!-- ======================================================= -->
@@ -182,13 +184,13 @@ flowchart LR
   PS["Push Service"]
 
   P1(("1.0&lt;br&gt;Manage account"))
-  P2(("2.0&lt;br&gt;Manage members&lt;br&gt;&amp; allergies"))
+  P2(("2.0&lt;br&gt;Manage members,&lt;br&gt;allergies &amp;&lt;br&gt;appointments"))
   P3(("3.0&lt;br&gt;Manage medications&lt;br&gt;+ allergy guard"))
   P4(("4.0&lt;br&gt;Track doses&lt;br&gt;&amp; courses"))
   P5(("5.0&lt;br&gt;Send reminders"))
   P6(("6.0&lt;br&gt;Reports &amp;&lt;br&gt;sharing"))
 
-  D1[("D1 users")]
+  D1[("D1 users, email codes,&lt;br&gt;reset links")]
   D2[("D2 members, allergies,&lt;br&gt;emergency contacts")]
   D3[("D3 medications,&lt;br&gt;dose schedules")]
   D4[("D4 dose logs")]
@@ -201,8 +203,9 @@ flowchart LR
   P1 <--> D1
   P1 -->|JWT token| CG
 
-  CG -->|member data, allergies| P2
+  CG -->|member data, allergies, appointments| P2
   P2 <--> D2
+  P2 <--> D6
   D5 -->|ingredients, classes| P2
 
   CG -->|medication, times| P3
@@ -211,7 +214,7 @@ flowchart LR
   P3 -->|conflict warning| CG
   P3 --> D3
 
-  CG -->|dose confirmation| P4
+  CG -->|dose confirmation, undo| P4
   D3 --> P4
   P4 <--> D4
   P4 -->|today, course progress| CG
@@ -227,10 +230,11 @@ flowchart LR
   D2 --> P6
   D3 --> P6
   D4 -->|adherence| P6
+  D6 -->|upcoming| P6
   DR -->|token| P6
   P6 -->|read-only profile| DR
 </pre>
-<figcaption>الشكل 3 — DFD المستوى 1: ست عمليات وثمانية مخازن بيانات.</figcaption>
+<figcaption>الشكل 3 — DFD المستوى 1: ست عمليات وثمانية مخازن بيانات. المخزن D5 يُملأ مرة واحدة من قائمة الأدوية (الشكل 2)، ثم يصحّحه الخادم عند التشغيل.</figcaption>
 </figure>
 
 <!-- ======================================================= -->
@@ -269,7 +273,7 @@ erDiagram
     int id PK
     varchar name
     varchar email UK
-    text password_hash "bcrypt"
+    text password_hash "Argon2id"
     int password_version "in every login token"
     timestamptz email_verified_at "null until the code is entered"
     timestamp created_at
@@ -412,7 +416,7 @@ erDiagram
     int id PK
     int member_id FK
     int user_id
-    varchar token UK "random 32 hex"
+    varchar token UK "sha256 of the link token"
     timestamp expires_at
     timestamp created_at
   }
@@ -459,7 +463,7 @@ erDiagram
     int id PK
     varchar name
     varchar email UK
-    text password_hash "bcrypt"
+    text password_hash "Argon2id"
     int password_version "in every login token"
     timestamptz email_verified_at "null until the code is entered"
     timestamp created_at
@@ -546,7 +550,7 @@ erDiagram
     int id PK
     int member_id FK
     int user_id
-    varchar token UK "random 32 hex"
+    varchar token UK "sha256 of the link token"
     timestamp expires_at
     timestamp created_at
   }
@@ -693,7 +697,8 @@ erDiagram
 <tr><td>«الفائتة» ليست صفاً</td><td>لا يُحفظ صف للجرعة الفائتة. الفائتة تُحسب: موعد مجدول مرّت عليه ساعة دون صف <span class="ltr">taken</span> في <span class="ltr">dose_logs</span>.</td></tr>
 <tr><td>members.allergies</td><td>نص ملخّص مشتق للعرض فقط. الحقيقة في <span class="ltr">member_allergies</span> (هذا تطبيع: لا تكرار للبيانات).</td></tr>
 </table>
-<div class="box warn"><b>جداول موجودة في القاعدة ولا يستخدمها الكود:</b> <span class="ltr">attachments</span> و<span class="ltr">member_shares</span> بقيا من التصميم الأول، ولذلك تُركا خارج المخطط. وهناك جدول تقني صغير <span class="ltr">app_meta</span> (مفتاح/قيمة لرقم نسخة البيانات). إن سُئلتم: «أُلغيت ميزة المرفقات والمشاركة بين الحسابات، وحلّ محلها رابط المشاركة المؤقت».</div>
+<div class="box"><b>كم جدولاً في القاعدة؟</b> 22: جداول التطبيق الـ 21 الظاهرة في المخطط، وجدول تقني صغير <span class="ltr">app_meta</span> (مفتاح/قيمة لرقم نسخة البيانات) تُرك خارجه. الجدولان <span class="ltr">attachments</span> و<span class="ltr">member_shares</span> من التصميم الأول لم يستعملهما التطبيق، فحذفتهما <span class="ltr">server/migrate.js</span>. إن سُئلتم: «أُلغيت ميزة المرفقات والمشاركة بين الحسابات، وحلّ محلها رابط المشاركة المؤقت».</div>
+<div class="box"><b>الأسرار تُحفظ كبصمات فقط:</b> كلمة المرور بـ Argon2id (وبصمات bcrypt القديمة تُستبدل عند أول دخول ناجح)، ورمز البريد ورابط الاستعادة ورابط المشاركة بـ SHA-256. من يقرأ القاعدة لا يستطيع استعمال أيّ منها.</div>
 
 <!-- ======================================================= -->
 <h2 id="class" class="page">5. مخطط الأصناف (Class Diagram)</h2>
@@ -713,6 +718,8 @@ classDiagram
     +verifyEmail(code)
     +changePassword(old, new)
     +resetPassword(token, new)
+    +logoutEverywhere()
+    +deleteAccount(password)
   }
   class Member {
     +int id
@@ -753,6 +760,7 @@ classDiagram
     +DateTime confirmedAt
     +string status
     +confirm()
+    +undo()
   }
   class Course {
     &lt;&lt;computed&gt;&gt;
@@ -804,7 +812,7 @@ classDiagram
     +string relation
   }
   class ShareLink {
-    +string token
+    -string tokenHash
     +DateTime expiresAt
     +isValid() bool
   }
@@ -848,7 +856,7 @@ classDiagram
 <p><b>ماذا تُظهر:</b> ترتيب الرسائل بين الأجزاء خلال عملية واحدة، مع أكواد الرد الفعلية من الخادم. اخترنا أهم 5 عمليات.</p>
 
 <h3>6.1 تسجيل الدخول</h3>
-<p><b>المصدر:</b> <span class="ltr">server/routes/auth.js</span>، <span class="ltr">server/security.js</span>، <span class="ltr">client/src/pages/Login.jsx</span></p>
+<p><b>المصدر:</b> <span class="ltr">server/routes/auth.js</span>، <span class="ltr">server/security.js</span>، <span class="ltr">server/passwords.js</span>، <span class="ltr">server/middleware/auth.js</span>، <span class="ltr">client/src/pages/Login.jsx</span></p>
 <figure>
 <pre class="mermaid">
 sequenceDiagram
@@ -858,22 +866,29 @@ sequenceDiagram
   participant D as PostgreSQL
   U->>C: email + password
   C->>A: POST /api/auth/login
-  A->>A: rate limit (10 tries / 15 min)
+  A->>A: rate limits (failed tries in 15 min: 20 per address, 10 per account)
   A->>D: SELECT user WHERE email
-  D-->>A: user row (password_hash)
-  A->>A: bcrypt.compare(password, hash)
-  alt password correct
-    A->>A: jwt.sign(user id, 7 days)
+  D-->>A: user row (password_hash) or nothing
+  A->>A: Argon2id verify (dummy hash if no user)
+  alt wrong email or password
+    A-->>C: 400 (same message in both cases)
+    C-->>U: show error
+  else email not verified yet
+    A-->>C: 403 (code EMAIL_UNVERIFIED), new code emailed
+    C-->>U: enter the emailed code
+  else correct
+    opt old bcrypt hash
+      A->>D: UPDATE password_hash (Argon2id)
+    end
+    A->>A: sign JWT (user id, password version, login time), 1 day
     A-->>C: 200 (token, user)
     C->>C: save token in localStorage
     C-->>U: Today page
-  else wrong email or password
-    A-->>C: 400 error message
-    C-->>U: show error
   end
   Note over C,A: every later request sends Authorization: Bearer token
+  Note over C,A: after 12 h the API returns a renewed token&lt;br&gt;(X-Session-Token), up to 7 days from login
 </pre>
-<figcaption>الشكل 6 — تسجيل الدخول.</figcaption>
+<figcaption>الشكل 6 — تسجيل الدخول وتجديد الجلسة. تغيير كلمة المرور أو «الخروج من كل الأجهزة» يرفع <span class="ltr">password_version</span>، فتسقط كل التوكنات الأقدم.</figcaption>
 </figure>
 
 <h3>6.2 إضافة دواء مع حارس الحساسية</h3>
@@ -916,7 +931,7 @@ sequenceDiagram
 </figure>
 
 <h3>6.3 تأكيد الجرعة</h3>
-<p><b>المصدر:</b> <span class="ltr">client/src/pages/Today.jsx</span> (confirm)، <span class="ltr">server/routes/doses.js</span> (POST /confirm)</p>
+<p><b>المصدر:</b> <span class="ltr">client/src/pages/Today.jsx</span> (confirm)، <span class="ltr">server/routes/doses.js</span> (POST /confirm و/undo)، <span class="ltr">server/doseConfirm.js</span></p>
 <figure>
 <pre class="mermaid">
 sequenceDiagram
@@ -943,8 +958,18 @@ sequenceDiagram
       A-->>C: updated day and status
     end
   end
+  opt pressed by mistake
+    U->>C: press "undo"
+    C->>A: POST /api/doses/undo (medication_id, scheduled_at)
+    A->>D: DELETE dose_logs row confirmed less than 15 min ago
+    alt row deleted
+      A-->>C: 200, dose is open again
+    else too late
+      A-->>C: 409
+    end
+  end
 </pre>
-<figcaption>الشكل 8 — تأكيد الجرعة. تأكيد الجرعة نفسها مرتين لا يُنشئ صفاً ثانياً، بل يحدّث الصف الموجود.</figcaption>
+<figcaption>الشكل 8 — تأكيد الجرعة. تأكيد الجرعة نفسها مرتين لا يُنشئ صفاً ثانياً، بل يحدّث الصف الموجود. «تراجع» يعمل خلال 15 دقيقة من التأكيد فقط، فلا يُعدَّل سجل الالتزام القديم.</figcaption>
 </figure>
 
 <h3>6.4 تذكير الجرعة (يعمل وحده كل دقيقة)</h3>
@@ -997,13 +1022,14 @@ sequenceDiagram
   U->>C: emergency card - create link (1, 3 or 7 days)
   C->>A: POST /api/share/:memberId (hours)
   A->>A: token = 16 random bytes (32 hex)
-  A->>D: INSERT share_links (expires_at)
-  A-->>C: token
+  A->>D: INSERT share_links (SHA-256 of token, expires_at)
+  A-->>C: 201 (url, QR image, expires_at)
   C-->>U: QR code + copy + send
   U-->>R: sends link or shows QR
   R->>C: open /share/:token (no login)
   C->>A: GET /api/share/:token
-  A->>D: find link
+  A->>A: rate limit (30 per minute)
+  A->>D: find link by SHA-256 of token
   alt link not found
     A-->>C: 404
   else link expired
@@ -1014,7 +1040,7 @@ sequenceDiagram
     C-->>R: medical profile page
   end
 </pre>
-<figcaption>الشكل 10 — المشاركة. الأدوية المعلّمة «خاصة» (is_private) لا تظهر للطبيب.</figcaption>
+<figcaption>الشكل 10 — المشاركة. الأدوية المعلّمة «خاصة» (is_private) لا تظهر للطبيب. الرمز نفسه في الرابط فقط، والقاعدة تحفظ بصمته.</figcaption>
 </figure>
 
 <!-- ======================================================= -->
@@ -1108,6 +1134,8 @@ stateDiagram-v2
   Due --> TakenOnTime : confirmed within 1 hour
   Due --> Missed : 1 hour passed without confirmation
   Missed --> TakenLate : confirmed later the same day
+  TakenOnTime --> Due : undone within 15 min
+  TakenLate --> Missed : undone within 15 min
   TakenOnTime --> [*]
   TakenLate --> [*]
   Missed --> [*]
@@ -1123,9 +1151,9 @@ stateDiagram-v2
   [*] --> Active : created for 1, 3 or 7 days
   Active --> Active : opened by doctor (read only)
   Active --> Expired : expires_at passes
-  Expired --> [*]
+  Expired --> [*] : row deleted by the nightly cleanup at 3 am
 </pre>
-<figcaption>الشكل 15 — رابط المشاركة. بعد الانتهاء يرجع الخادم 410.</figcaption>
+<figcaption>الشكل 15 — رابط المشاركة. بعد الانتهاء يرجع الخادم 410، وبعد أن يحذف التنظيف الليلي (<span class="ltr">server/cleanup.js</span>) صفّه يرجع 404.</figcaption>
 </figure>
 
 <!-- ======================================================= -->
@@ -1142,22 +1170,27 @@ flowchart LR
   end
 
   subgraph SV["Server - Node.js + Express 5"]
-    SEC["security.js&lt;br&gt;helmet, CORS, rate limits"]
-    AU["middleware/auth.js&lt;br&gt;JWT check"]
+    SEC["security.js, sanitize.js&lt;br&gt;helmet, CORS, rate limits,&lt;br&gt;JSON only, clean input"]
+    AU["middleware/auth.js&lt;br&gt;JWT check + renewal"]
     RT["routes&lt;br&gt;auth, members, medications, catalog,&lt;br&gt;doses, appointments, share,&lt;br&gt;push, notifications"]
-    BL["domain logic&lt;br&gt;allergy.js, drugClasses.js, ingredients.js,&lt;br&gt;drugmatch.js, course.js, adherence.js, supply.js"]
-    SCH["push.js&lt;br&gt;node-cron scheduler + web-push"]
-    MG["migrate.js&lt;br&gt;schema updates at startup"]
+    BL["domain logic&lt;br&gt;allergy.js, drugClasses.js, ingredients.js,&lt;br&gt;drugmatch.js, course.js, adherence.js, supply.js,&lt;br&gt;catalogSearch.js, doseConfirm.js"]
+    ACC["account logic&lt;br&gt;passwords.js (Argon2id),&lt;br&gt;emailCheck.js, emailVerify.js, mailer.js"]
+    SCH["push.js&lt;br&gt;node-cron scheduler + web-push&lt;br&gt;+ nightly cleanup.js"]
+    MG["migrate.js&lt;br&gt;schema, catalog fixes and&lt;br&gt;database lockdown at startup"]
   end
 
-  DB[("PostgreSQL&lt;br&gt;21 tables")]
+  DB[("PostgreSQL&lt;br&gt;22 tables")]
   PUSH["Push services&lt;br&gt;FCM / Mozilla / WNS"]
+  MAIL["Mail relay&lt;br&gt;Google Apps Script"]
 
   PG --> CM
   PG --> UT
   UT -->|"HTTPS JSON /api"| SEC
   SEC --> AU --> RT
   RT --> BL
+  RT --> ACC
+  ACC --> DB
+  ACC -->|"HTTPS"| MAIL
   RT --> DB
   BL --> DB
   SCH --> DB
@@ -1166,21 +1199,22 @@ flowchart LR
   SCH -->|"VAPID signed"| PUSH
   PUSH --> SWK
 </pre>
-<figcaption>الشكل 16 — المكوّنات. 46 مساراً في الـ API موزعة على 9 ملفات routes.</figcaption>
+<figcaption>الشكل 16 — المكوّنات. 50 مساراً في الـ API: 49 موزعة على 9 ملفات routes، و<span class="ltr">GET /api/health</span> في <span class="ltr">index.js</span>. المسارات العامة (الدخول، رابط الطبيب، زر الإشعار) لا تمرّ بفحص الجلسة.</figcaption>
 </figure>
 
 <h3>مسارات الـ API (للمرجع)</h3>
 <table>
 <tr><th>الملف</th><th>المسارات</th></tr>
-<tr><td class="ltr">/api/auth</td><td class="ltr">POST /register · POST /login · GET /me · POST /verify-email · POST /resend-code · POST /change-password · POST /forgot-password · POST /reset-password</td></tr>
+<tr><td class="ltr">/api/auth</td><td class="ltr">POST /register · POST /login · GET /me · POST /verify-email · POST /resend-code · POST /change-password · POST /forgot-password · POST /reset-password · POST /logout-all · DELETE /account</td></tr>
 <tr><td class="ltr">/api/members</td><td class="ltr">GET / · POST / · PUT /:id · DELETE /:id · GET|PUT /:id/allergies · GET|PUT /:id/contacts · GET /:id/emergency · GET /:id/adherence</td></tr>
 <tr><td class="ltr">/api/medications</td><td class="ltr">GET /allergy-check · GET /member/:memberId · GET /courses · POST / · PUT /:id · PATCH /:id/stop · GET /refills · GET /:id/supply · POST /:id/refill</td></tr>
 <tr><td class="ltr">/api/catalog</td><td class="ltr">GET /search · GET /allergens</td></tr>
-<tr><td class="ltr">/api/doses</td><td class="ltr">GET /today · POST /confirm · POST /confirm-action (token, no login)</td></tr>
+<tr><td class="ltr">/api/doses</td><td class="ltr">GET /today · POST /confirm · POST /undo · POST /confirm-action (token, no login)</td></tr>
 <tr><td class="ltr">/api/appointments</td><td class="ltr">GET / · POST / · PUT /:id · DELETE /:id</td></tr>
 <tr><td class="ltr">/api/share</td><td class="ltr">POST /:memberId · GET /:token (public)</td></tr>
 <tr><td class="ltr">/api/push</td><td class="ltr">GET /key (public) · POST /subscribe · POST /unsubscribe · POST /test</td></tr>
 <tr><td class="ltr">/api/notifications</td><td class="ltr">GET / · GET /unread · POST /read-all · POST /:id/read</td></tr>
+<tr><td class="ltr">/api/health</td><td class="ltr">GET / (public)</td></tr>
 </table>
 
 <!-- ======================================================= -->
@@ -1202,16 +1236,18 @@ flowchart LR
     PGS[("«database» PostgreSQL&lt;br&gt;session pooler")]
   end
   PUSH["«external» Web Push services"]
+  MAIL["«external» Google Apps Script&lt;br&gt;mail relay (Gmail)"]
   UR["«external» UptimeRobot&lt;br&gt;ping every 5 min"]
 
   BR -->|"HTTPS: download site"| STAT
   BR -->|"HTTPS REST + JWT"| NODE
-  NODE -->|"TCP 5432 / SSL"| PGS
+  NODE -->|"TCP 5432, TLS with&lt;br&gt;verified certificate"| PGS
   NODE -->|"HTTPS + VAPID"| PUSH
   PUSH -->|"push"| BR
+  NODE -->|"HTTPS + secret"| MAIL
   UR -->|"GET /api/health"| NODE
 </pre>
-<figcaption>الشكل 17 — النشر. UptimeRobot يُبقي الخادم المجاني مستيقظاً حتى لا تتأخر التذكيرات.</figcaption>
+<figcaption>الشكل 17 — النشر. UptimeRobot يُبقي الخادم المجاني مستيقظاً حتى لا تتأخر التذكيرات. البريد يمرّ عبر Google Apps Script لأن الخطة المجانية في Render تمنع منافذ SMTP.</figcaption>
 </figure>
 
 <!-- ======================================================= -->
@@ -1222,8 +1258,13 @@ flowchart LR
 flowchart LR
   W["/welcome&lt;br&gt;Landing"] --> L["/login"]
   W --> R["/register"]
+  R --> V["/verify-email&lt;br&gt;6-digit code"]
+  L -->|"email not verified"| V
+  L --> FP["/forgot-password"]
+  FP -->|"link by email"| RP["/reset-password"]
+  RP --> L
   L --> T
-  R --> T
+  V --> T
   subgraph APP["After login (sidebar / phone menu)"]
     T["/&lt;br&gt;Today"]
     M["/members&lt;br&gt;Family"]
@@ -1235,21 +1276,23 @@ flowchart LR
   M --> MP["/members/:id&lt;br&gt;Profile"]
   MP --> ME["/members/:id/edit"]
   MP --> MF["/members/:id/medications/new&lt;br&gt;Medication form"]
+  MP --> MM["/members/:id/medications/:medId/edit"]
   MP --> E
   AP --> AF["/appointments/new"]
+  AP --> AE["/appointments/:id/edit"]
   E -->|"QR / link"| DV["/share/:token&lt;br&gt;Doctor view (public)"]
 </pre>
-<figcaption>الشكل 18 — التنقل بين الشاشات.</figcaption>
+<figcaption>الشكل 18 — التنقل بين الشاشات. أول دخول بعد تأكيد حساب جديد يفتح <span class="ltr">/members/new</span> مباشرةً.</figcaption>
 </figure>
 
 <!-- ======================================================= -->
 <h2 id="checklist">12. قائمة تحقق قبل التسليم</h2>
 <ul>
   <li>كل مخطط له <b>رقم وعنوان</b> في التقرير (الشكل 1، الشكل 2، ...) ويُذكر في النص قبله.</li>
-  <li>الـ ERD في التقرير = <b>21 جدولاً</b> بنفس الأسماء الموجودة في القاعدة. لا تترجموا أسماء الجداول والأعمدة.</li>
+  <li>الـ ERD في التقرير = <b>21 جدولاً</b> (والجدول الـ 22 تقني: <span class="ltr">app_meta</span>) بنفس الأسماء الموجودة في القاعدة. لا تترجموا أسماء الجداول والأعمدة.</li>
   <li>Use Case: الفاعلون <b>خارج</b> إطار النظام، والحالات <b>داخله</b>. لا تربطوا فاعلاً بفاعل.</li>
-  <li>Sequence: الرسائل المتقطعة (-->>) ردود، والمتصلة طلبات. أكواد الرد (200، 201، 400، 409، 410) حقيقية من الكود.</li>
-  <li>DFD: كل مخزن بيانات تدخله بيانات وتخرج منه. لا توجد عملية بلا مدخلات أو بلا مخرجات.</li>
+  <li>Sequence: الرسائل المتقطعة (-->>) ردود، والمتصلة طلبات. أكواد الرد (200، 201، 400، 403، 404، 409، 410) حقيقية من الكود.</li>
+  <li>DFD: كل مخزن بيانات تدخله بيانات وتخرج منه (عدا D5: يُملأ مرة واحدة من قائمة الأدوية). لا توجد عملية بلا مدخلات أو بلا مخرجات.</li>
   <li>إن عدّلتم شكلاً في draw.io، أبقوا العلاقات كما هي هنا. الألوان والترتيب حرّية.</li>
   <li>كل عضو في الفريق يستطيع شرح <b>مخططين على الأقل</b> وفتح الملف المقابل في الكود.</li>
 </ul>
