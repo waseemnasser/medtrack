@@ -14,6 +14,7 @@
 | `server/catalogClean.js` | تنظيف عام للأسماء، ودمج الصفوف المكرّرة (مع نقل أدوية المستخدمين) |
 | `server/catalogExtras.js` | أدوية ناقصة (`EXTRAS`) وتصحيح صفوف بعينها (`FIXES`) |
 | `server/catalogMoh.js` | ما أُخذ من قائمة وزارة الصحة: 43 عياراً و112 منتجاً، يطبّقها `catalogExtras.js` |
+| `server/catalogPharmacy.js` | ما كتبته الصيدلانية على ورقتنا: عياران و6 منتجات، يطبّقها `catalogExtras.js` |
 
 هكذا يصل التعديل إلى القاعدة المحلية وقواعد الفريق والقاعدة المستضافة بعد إعادة نشر Render.
 
@@ -35,9 +36,9 @@ npm run check:catalog
 | `eml_alternatives.csv` | مرجع: 20 زوج بدائل رسمية |
 | `_fix_log.csv` | سجل التصحيحات — **طُبّقت** في `FIXES` |
 | `_merge_log.csv` | سجل الدمج — **طُبّق** في `mergeDuplicates` |
-| `_strengths_to_verify.csv` | 43 عياراً من 45 **طُبّقت**؛ بقي NYSTATIN APHAMEA وANTIGUMBOIL FORT |
-| `moh_missing_draft.csv` | المنتجات الناقصة كما وردت في قائمة الوزارة — **طُبّقت** (عدا ANTI TUBRA: بلا عيار) |
-| `missing_medicines.csv` | القائمة الأصلية للأدوية الناقصة؛ ما زال أهمها: ISONIAZID، METHOTREXATE، AZATHIOPRINE، CEFALEXIN |
+| `_strengths_to_verify.csv` | العيارات الـ45 كلها **طُبّقت**: 43 من قائمة الوزارة و2 من الصيدلانية |
+| `moh_missing_draft.csv` | المنتجات الناقصة كما وردت في قائمة الوزارة — **طُبّقت**؛ عيار ANTI TUBRA من الصيدلانية |
+| `missing_medicines.csv` | القائمة الأصلية للأدوية الناقصة؛ أهمها (ISONIAZID، METHOTREXATE، AZATHIOPRINE، CEFALEXIN) **أُضيف** من الصيدلانية |
 
 ### المصدر الرسمي
 
