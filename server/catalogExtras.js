@@ -4,12 +4,14 @@
 // وإلى أي تثبيت جديد دون استيراد يدوي. آمنة للتكرار: الصف يُضاف مرة
 // واحدة (يُعرف باسمه وعياره وشكله)، والتصحيح يُعاد كتابته بالقيمة نفسها.
 //
-// الأسماء المكتوبة هنا عامة (اسم المادة)؛ أما التجارية فمن قائمة وزارة الصحة (catalogMoh.js).
+// الأسماء المكتوبة هنا عامة (اسم المادة)؛ أما التجارية فمن قائمة وزارة الصحة
+// (catalogMoh.js) ومن ورقة الصيدلانية (catalogPharmacy.js).
 // لإضافة دواء: سطر جديد في EXTRAS، ثم ارفع INGREDIENTS_VERSION في
 // ingredients.js ليُعاد ربط الكتالوغ بالمواد الفعّالة (أساس فحص الحساسية).
 
 const { mergeDuplicates } = require("./catalogClean");
 const { MOH_EXTRAS, MOH_STRENGTHS } = require("./catalogMoh");
+const { PHARMACY_EXTRAS, PHARMACY_STRENGTHS } = require("./catalogPharmacy");
 
 // [الاسم، المادة الفعّالة كما يكتبها الكتالوغ، العيار، الشكل، الاسم العربي، الشركة إن عُرفت]
 const EXTRAS = [
@@ -21,6 +23,7 @@ const EXTRAS = [
     ["VITAMIN D3", "VITAMIN D3", "400 IU/DROP", "قطرة", "فيتامين د3"],
     ["VITAMIN D3", "VITAMIN D3", "200000 IU/AMP.", "حبابات", "فيتامين د3"],
     ...MOH_EXTRAS,
+    ...PHARMACY_EXTRAS,
 ];
 
 // تصحيحات صفوف المصدر: { id: { عمود: [القيمة الخاطئة، الصحيحة] } }.
@@ -76,8 +79,8 @@ const FIXES = {
     ...rows([5532, 5533, 5535, 5536, 5538, 5539, 5542, 5543, 5544, 5546, 5547, 5548], () => ({ form: ["", "أقراص مديدة التحرر"] })),
 };
 
-// العيارات التي ضاع رقمها، من قائمة وزارة الصحة. تُكتب فقط ما دام الباقي وحدةً بلا رقم
-for (const [id, wrong, right] of MOH_STRENGTHS) FIXES[id] = { ...FIXES[id], strength: [wrong, right] };
+// العيارات التي ضاع رقمها، من قائمة وزارة الصحة وورقة الصيدلانية. تُكتب فقط ما دام الباقي وحدةً بلا رقم
+for (const [id, wrong, right] of [...MOH_STRENGTHS, ...PHARMACY_STRENGTHS]) FIXES[id] = { ...FIXES[id], strength: [wrong, right] };
 
 function rows(ids, make) { return Object.fromEntries(ids.map((id) => [id, make()])); }
 function glifolong(brand, nameAr) {

@@ -10,6 +10,7 @@ const migrate = require("../migrate");
 const { cleanBrand, cleanIngredientText, nearDuplicateForm } = require("../catalogClean");
 const { searchCatalog } = require("../catalogSearch");
 const { MOH_STRENGTHS } = require("../catalogMoh");
+const { PHARMACY_STRENGTHS } = require("../catalogPharmacy");
 
 describe("catalog name cleaning (no database)", () => {
     const row = (brand_name, name_ar, active_ingredient, id = 0) => ({ id, brand_name, name_ar, active_ingredient });
@@ -164,9 +165,16 @@ describe("catalog search on the real catalog", () => {
         }
     });
 
+    test("medicines from the pharmacist's sheet are found, in Arabic and Latin", async () => {
+        await setup();
+        for (const [q, brand] of [["tubozid", "TUBOZID"], ["توبوزيد", "TUBOZID"], ["isoniazid", "TUBOZID"], ["anti tubra", "ANTI TUBRA"], ["ميتوتريكسات", "METHOTREXATE SANDOZ"], ["imuran", "IMURAN"], ["إيموران", "IMURAN"], ["كيفلكسين", "KEFLEXIN"], ["cefalexin", "KEFLEXIN"]]) {
+            assert.ok((await searchCatalog(pool, q)).some((r) => r.brand_name === brand), `${q} → ${brand}`);
+        }
+    });
+
     test("strengths lost in the source carry their full number, and a second start changes nothing", async () => {
         await setup();
-        for (const [id, wrong, right] of MOH_STRENGTHS) {
+        for (const [id, wrong, right] of [...MOH_STRENGTHS, ...PHARMACY_STRENGTHS]) {
             assert.ok(right.endsWith(wrong), `${id}: ${right} must only add a number to ${wrong}`);
             const { rows } = await pool.query("SELECT strength FROM medicines_catalog WHERE id = $1", [id]);
             assert.equal(rows[0].strength, right);

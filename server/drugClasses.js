@@ -22,7 +22,7 @@ const CLASSES = [
     {
         code: "J01D", name: "Cephalosporins", name_ar: "السيفالوسبورينات",
         aliases: ["سيفالوسبورين", "cephalosporin", "cephalosporins"],
-        members: ["CEFACLOR", "CEFADROXIL", "CEFDINIR", "CEFDITOREN", "CEFIXIME", "CEFPODOXIME",
+        members: ["CEFACLOR", "CEFADROXIL", "CEFALEXIN", "CEFDINIR", "CEFDITOREN", "CEFIXIME", "CEFPODOXIME",
             "CEFPROZIL", "CEFTAZIDIME", "CEFTRIAXONE", "CEFUROXIME", "CEPHRADINE"],
     },
     {

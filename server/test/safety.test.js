@@ -106,6 +106,7 @@ describe("allergy check against the real catalog", () => {
         ["quinolone class → ciprofloxacin", () => [{ class_id: cls.J01M }], () => ids("CIPROFLOXACIN"), "class"],
         ["ibuprofen → diclofenac (same family)", () => [{ ingredient_id: ing.IBUPROFEN }], () => ids("DICLOFENAC"), "family"],
         ["amoxicillin → ampicillin (same family)", () => [{ ingredient_id: ing.AMOXICILLIN }], () => ids("AMPICILLIN", "CLOXACILLIN"), "family"],
+        ["penicillins → cefalexin (cross-reaction)", () => [{ class_id: cls.J01C }], () => ids("CEFALEXIN"), "cross"],
         ["penicillins → cefuroxime (cross-reaction)", () => [{ class_id: cls.J01C }], () => ids("CEFUROXIME"), "cross"],
         ["ceftriaxone → amoxicillin (cross-reaction)", () => [{ ingredient_id: ing.CEFTRIAXONE }], () => ids("AMOXICILLIN"), "cross"],
         ["penicillins → penicillamine (cross-reaction, per its label)", () => [{ class_id: cls.J01C }], () => catalogIngredients("PENICILLAMINE"), "cross"],
